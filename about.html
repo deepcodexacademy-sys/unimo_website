@@ -133,7 +133,6 @@ tailwind.config = {
     animation: spinSlow 24s linear infinite;
   }
 
-  /* Custom Modal Scrollbar */
   .custom-modal-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -794,28 +793,23 @@ tailwind.config = {
   </div>
 </footer>
 
-<!-- =====================================================================
-     8-STEP PROCESS MODAL POPUP
-     ===================================================================== -->
 <div id="processModal" 
      class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 opacity-0 pointer-events-none transition-all duration-300 ease-out" 
      role="dialog" 
      aria-modal="true" 
      aria-labelledby="processModalTitle" 
-     aria-hidden="true">
+     aria-hidden="true"
+     data-lenis-prevent="true">
   
-  <!-- Backdrop Blur Overlay -->
   <div id="modalBackdrop" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md transition-opacity duration-300 cursor-pointer"></div>
 
-  <!-- Modal Dialog Window -->
   <div id="modalDialog" 
-       class="relative w-full max-w-7xl max-h-[92vh] flex flex-col bg-[#070b18]/95 border border-white/15 rounded-3xl md:rounded-[32px] shadow-2xl shadow-black/80 overflow-hidden transform scale-95 transition-all duration-300 ease-out tech-grid">
+       class="relative w-full max-w-7xl max-h-[90vh] flex flex-col bg-[#070b18]/95 border border-white/15 rounded-3xl md:rounded-[32px] shadow-2xl shadow-black/80 overflow-hidden transform scale-95 transition-all duration-300 ease-out tech-grid"
+       data-lenis-prevent="true">
     
-    <!-- Subtle Ambient Glows -->
     <div class="pointer-events-none absolute -top-32 -left-32 w-80 h-80 bg-signal/15 rounded-full blur-[100px]"></div>
     <div class="pointer-events-none absolute -bottom-32 -right-32 w-80 h-80 bg-electric/20 rounded-full blur-[100px]"></div>
 
-    <!-- Modal Sticky Header -->
     <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-5 sm:py-6 border-b border-white/10 bg-[#070b18]/90 backdrop-blur-md flex items-start justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2">
@@ -827,12 +821,11 @@ tailwind.config = {
         <h2 id="processModalTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
           Our 8-Step <span class="font-serif italic font-normal text-signal">Engineering</span> Process
         </h2>
-        <p class="text-slate-400 text-xs sm:text-sm md:text-base mt-1.5 max-w-3xl leading-relaxed">
-          Complete turnkey solutions from concept to commissioning under one roof—delivering technologically advanced, energy-efficient, and cost-effective process plants.
+        <p class="text-slate-400 text-xs sm:text-sm md:text-base mt-1.5 max-w-2xl leading-relaxed">
+          From concept to commissioning under one roof.
         </p>
       </div>
 
-      <!-- Close Button -->
       <button type="button" 
               id="closeProcessModalBtn" 
               class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-signal hover:border-signal transition-all duration-200 flex items-center justify-center cursor-pointer shadow-md group" 
@@ -843,284 +836,143 @@ tailwind.config = {
       </button>
     </div>
 
-    <!-- Modal Scrollable Content -->
-    <div class="relative z-10 flex-1 overflow-y-auto px-6 sm:px-8 md:px-10 py-6 sm:py-8 custom-modal-scrollbar space-y-6 sm:space-y-8">
+    <div id="modalScrollContent" 
+         class="relative z-10 flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 md:px-10 py-6 sm:py-8 custom-modal-scrollbar"
+         data-lenis-prevent="true"
+         style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch;">
       
-      <!-- Visual Pipeline Progress Bar (Large Screens) -->
-      <div class="hidden xl:block p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-        <div class="flex items-center justify-between text-[11px] font-mono tracking-wider text-slate-400">
-          <span class="text-signal font-bold">01 CONCEPT</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">02 DESIGN</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">03 MANUFACTURING</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">04 INSPECTION</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">05 LOGISTICS</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">06 INSTALLATION</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-white font-medium">07 COMMISSIONING</span>
-          <span class="text-slate-600">→</span>
-          <span class="text-signal font-bold">08 SUPPORT</span>
-        </div>
-        <div class="w-full h-1.5 bg-white/10 rounded-full mt-3 overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-signal via-electric to-signal w-full"></div>
-        </div>
-      </div>
-
-      <!-- 8-Step Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         
-        <!-- STEP 01 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">01</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">01</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 01 · Discovery</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Concept &amp; Consultation
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Understanding your requirements and providing the best solutions through expert consultation.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Concept &amp; Consultation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Understanding your requirements and providing the best solutions through expert consultation.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Client Evaluation</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 02</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 01</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 02 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">02</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">02</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 02 · Engineering</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Process Design &amp; Engineering
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Advanced process design, engineering and 3D modelling for efficient and optimized solutions.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Process Design &amp; Engineering</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Advanced process design, engineering and 3D modelling for efficient and optimized solutions.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>P&amp;ID &amp; 3D Models</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 03</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 02</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 03 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">03</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">03</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 03 · Fabrication</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Equipment Manufacturing
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Precision manufacturing of high-quality equipment using modern technology.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Equipment Manufacturing</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Precision manufacturing of high-quality equipment using modern technology.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>High-Precision Fab</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 04</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 03</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 04 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">04</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">04</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 04 · Quality Control</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Quality Inspection
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Rigorous quality checks at every stage to ensure reliability, safety and long-term performance.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Quality Inspection</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Rigorous quality checks at every stage to ensure reliability, safety and long-term performance.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Multi-Stage QA &amp; NDT</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 05</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 04</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 05 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">05</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25h2.25M14.25 7.5V18.75m0-11.25H3.375c-.621 0-1.125.504-1.125 1.125v6.75c0 .621.504 1.125 1.125 1.125h1.125m9.75-9H3.375"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">05</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 05 · Logistics</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Supply &amp; Logistics
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Timely supply and secure delivery of equipment and materials worldwide.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Supply &amp; Logistics</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Timely supply and secure delivery of equipment and materials worldwide.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Worldwide Transit</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 06</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 05</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 06 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">06</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.017l4.022-4.022a1.5 1.5 0 000-2.121l-.879-.879a1.5 1.5 0 00-2.121 0l-4.022 4.022c-.171-.58-.147-1.193.017-1.743"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">06</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 06 · On-Site Execution</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Installation
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Expert installation by our skilled team with strict adherence to safety and quality standards.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Installation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Expert installation by our skilled team with strict adherence to safety and quality standards.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Safety &amp; Precision</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 07</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 06</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 07 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">07</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">07</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 07 · Startup</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Commissioning
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Commissioning</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Trial Runs &amp; Yield</span>
-            <span class="text-signal group-hover:translate-x-1 transition-transform">→ Step 08</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 07</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
 
-        <!-- STEP 08 -->
-        <div class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-signal/50 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-signal/10">
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-signal/15 text-signal border border-signal/30">08</span>
-              <div class="w-10 h-10 rounded-xl bg-cobalt/40 border border-electric/30 flex items-center justify-center text-signal group-hover:bg-signal group-hover:text-white transition-all duration-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5"/>
-                </svg>
-              </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">08</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
             </div>
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">Stage 08 · Lifetime Support</div>
-            <h3 class="text-lg font-bold text-white tracking-tight mt-1 group-hover:text-signal transition-colors uppercase">
-              Training &amp; After-Sales Support
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">
-              Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.
-            </p>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Training &amp; After-Sales Support</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>Uptime Guarantee</span>
-            <span class="text-signal">Complete ✦</span>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 08</span>
+            <span class="text-signal">✦</span>
           </div>
         </div>
 
-      </div>
-
-      <!-- Turnkey Strengths Strip from Brochure -->
-      <div class="rounded-2xl bg-gradient-to-r from-cobalt/40 via-slatecard to-obsidian border border-white/10 p-5 sm:p-6 grid sm:grid-cols-3 gap-5">
-        <div class="flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-signal/15 border border-signal/30 flex items-center justify-center shrink-0 text-signal font-bold text-sm mt-0.5">✦</div>
-          <div>
-            <div class="text-sm font-bold text-white">Under One Roof</div>
-            <div class="text-xs text-slate-400 mt-1 leading-relaxed">Complete turnkey project responsibility from initial engineering to final hand-over.</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-electric/20 border border-electric/40 flex items-center justify-center shrink-0 text-blue-400 font-bold text-sm mt-0.5">✦</div>
-          <div>
-            <div class="text-sm font-bold text-white">International Standards</div>
-            <div class="text-xs text-slate-400 mt-1 leading-relaxed">Designed and manufactured to stringent international safety and quality benchmarks.</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-signal/15 border border-signal/30 flex items-center justify-center shrink-0 text-signal font-bold text-sm mt-0.5">✦</div>
-          <div>
-            <div class="text-sm font-bold text-white">Uptime &amp; Efficiency</div>
-            <div class="text-xs text-slate-400 mt-1 leading-relaxed">Energy-efficient systems engineered for high productivity and minimum lifecycle costs.</div>
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Modal Sticky Footer -->
-    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-4 border-t border-white/10 bg-[#070b18]/95 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-2 sm:gap-4 text-center sm:text-left">
-        <span>Turnkey Plants &amp; Modernization</span>
-        <span class="hidden sm:inline text-slate-600">·</span>
-        <span>Edible Oil · Oleochemical · Renewable Energy</span>
-      </div>
-      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-        <button type="button" 
-                id="closeProcessModalFooterBtn" 
-                class="px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-slate-300 hover:text-white hover:bg-white/10 text-xs font-mono font-semibold transition-colors cursor-pointer">
-          Close
-        </button>
-        <a href="index.html#contact" 
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signal hover:bg-orange-500 text-white text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-lg shadow-signal/25">
-          <span>Request Consultation</span>
-          <span>→</span>
-        </a>
-      </div>
+    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-4 border-t border-white/10 bg-[#070b18]/95 backdrop-blur-md flex items-center justify-between gap-4">
+      <div class="text-xs font-mono text-slate-400">UNIMO Process Tech Pvt. Ltd. · Turnkey Execution</div>
+      <button type="button" 
+              id="closeProcessModalFooterBtn" 
+              class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-white text-xs font-mono font-semibold transition-colors cursor-pointer">
+        Close
+      </button>
     </div>
   </div>
 </div>
@@ -1296,9 +1148,9 @@ tailwind.config = {
     });
   }
 
-  // 9. Process Modal Popup Controller
   const processModal = document.getElementById('processModal');
   const modalDialog = document.getElementById('modalDialog');
+  const modalScrollContent = document.getElementById('modalScrollContent');
   const modalBackdrop = document.getElementById('modalBackdrop');
   const openModalBtn = document.getElementById('openProcessModalBtn');
   const closeModalBtn = document.getElementById('closeProcessModalBtn');
@@ -1339,6 +1191,13 @@ tailwind.config = {
     document.body.classList.remove('overflow-hidden');
   }
 
+  if (modalDialog && modalScrollContent) {
+    modalDialog.addEventListener('wheel', (e) => {
+      e.stopPropagation();
+      modalScrollContent.scrollTop += e.deltaY;
+    }, { passive: false });
+  }
+
   if (openModalBtn) {
     openModalBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1364,7 +1223,6 @@ tailwind.config = {
     }
   });
 
-  // Open modal if accessed with #processModal or #process
   if (window.location.hash === '#processModal' || window.location.hash === '#process') {
     setTimeout(openProcessModal, 400);
   }
