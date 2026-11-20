@@ -132,6 +132,22 @@ tailwind.config = {
   .spin-slow {
     animation: spinSlow 24s linear infinite;
   }
+
+  .custom-modal-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-modal-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 9999px;
+  }
+  .custom-modal-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(249, 99, 2, 0.45);
+    border-radius: 9999px;
+  }
+  .custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(249, 99, 2, 0.85);
+  }
 </style>
 </head>
 <body>
@@ -157,7 +173,7 @@ tailwind.config = {
       </a>
       <a href="index.html#expertise" class="hover:text-white transition-colors">Expertise</a>
       <a href="index.html#services" class="hover:text-white transition-colors">Services</a>
-      <a href="index.html#process" class="hover:text-white transition-colors">Process</a>
+      <a href="#processModal" class="open-process-trigger hover:text-white transition-colors cursor-pointer">Process</a>
       <a href="index.html#industries" class="hover:text-white transition-colors">Industries</a>
       <a href="#location" class="hover:text-white transition-colors">Location</a>
     </nav>
@@ -181,7 +197,7 @@ tailwind.config = {
     <a href="about.html" class="text-signal">About UNIMO</a>
     <a href="index.html#expertise" class="text-slate-400 hover:text-white">Expertise</a>
     <a href="index.html#services" class="text-slate-400 hover:text-white">Services</a>
-    <a href="index.html#process" class="text-slate-400 hover:text-white">Process</a>
+    <a href="#processModal" class="open-process-trigger text-slate-400 hover:text-white cursor-pointer">Process</a>
     <a href="index.html#industries" class="text-slate-400 hover:text-white">Industries</a>
     <a href="#location" class="text-slate-400 hover:text-white">Location</a>
   </div>
@@ -499,9 +515,12 @@ tailwind.config = {
           Eight distinct competitive strengths that make UNIMO the preferred partner for greenfield turnkey installations and plant modernization projects worldwide.
         </p>
         <div class="pt-2">
-          <a href="index.html#process" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-obsidian text-white font-bold text-sm hover:bg-signal transition-colors">
-            View Our 8-Step Process →
-          </a>
+          <button type="button" 
+                  id="openProcessModalBtn" 
+                  class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-obsidian text-white font-bold text-sm hover:bg-signal transition-all duration-300 shadow-lg hover:shadow-signal/25 cursor-pointer">
+            <span>View Our 8-Step Process</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </button>
         </div>
       </div>
 
@@ -690,7 +709,7 @@ tailwind.config = {
         </h2>
       </div>
       <div class="shrink-0">
-        <a href="index.html#contact" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-obsidian text-white font-bold text-sm hover:bg-white hover:text-obsidian transition-all shadow-xl">
+        <a href="https://wa.me/919159052879" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-obsidian text-white font-bold text-sm hover:bg-white hover:text-obsidian transition-all shadow-xl">
           Request Consultation <span>→</span>
         </a>
       </div>
@@ -736,6 +755,190 @@ tailwind.config = {
   </div>
 </footer>
 
+<div id="processModal" 
+     class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 opacity-0 pointer-events-none transition-all duration-300 ease-out" 
+     role="dialog" 
+     aria-modal="true" 
+     aria-labelledby="processModalTitle" 
+     aria-hidden="true"
+     data-lenis-prevent="true">
+  
+  <div id="modalBackdrop" class="absolute inset-0 bg-obsidian/85 backdrop-blur-md transition-opacity duration-300 cursor-pointer"></div>
+
+  <div id="modalDialog" 
+       class="relative w-full max-w-7xl max-h-[90vh] flex flex-col bg-[#070b18]/95 border border-white/15 rounded-3xl md:rounded-[32px] shadow-2xl shadow-black/80 overflow-hidden transform scale-95 transition-all duration-300 ease-out tech-grid"
+       data-lenis-prevent="true">
+    
+    <div class="pointer-events-none absolute -top-32 -left-32 w-80 h-80 bg-signal/15 rounded-full blur-[100px]"></div>
+    <div class="pointer-events-none absolute -bottom-32 -right-32 w-80 h-80 bg-electric/20 rounded-full blur-[100px]"></div>
+
+    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-5 sm:py-6 border-b border-white/10 bg-[#070b18]/90 backdrop-blur-md flex items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2">
+          <span class="px-3 py-1 rounded-full bg-signal/15 border border-signal/30 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-signal font-bold">
+            Turnkey Methodology
+          </span>
+          <span class="font-mono text-xs text-slate-400">UNIMO Process Tech Pvt. Ltd.</span>
+        </div>
+        <h2 id="processModalTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          Our 8-Step <span class="font-serif italic font-normal text-signal">Engineering</span> Process
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm md:text-base mt-1.5 max-w-2xl leading-relaxed">
+          From concept to commissioning under one roof.
+        </p>
+      </div>
+
+      <button type="button" 
+              id="closeProcessModalBtn" 
+              class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-signal hover:border-signal transition-all duration-200 flex items-center justify-center cursor-pointer shadow-md group" 
+              aria-label="Close modal">
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="modalScrollContent" 
+         class="relative z-10 flex-1 min-h-0 overflow-y-auto px-6 sm:px-8 md:px-10 py-6 sm:py-8 custom-modal-scrollbar"
+         data-lenis-prevent="true"
+         style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch;">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">01</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Concept &amp; Consultation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Understanding your requirements and providing the best solutions through expert consultation.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 01</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">02</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Process Design &amp; Engineering</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Advanced process design, engineering and 3D modelling for efficient and optimized solutions.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 02</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">03</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Equipment Manufacturing</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Precision manufacturing of high-quality equipment using modern technology.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 03</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">04</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Quality Inspection</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Rigorous quality checks at every stage to ensure reliability, safety and long-term performance.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 04</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">05</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Supply &amp; Logistics</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Timely supply and secure delivery of equipment and materials worldwide.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 05</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">06</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Installation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Expert installation by our skilled team with strict adherence to safety and quality standards.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 06</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">07</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Commissioning</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 07</span>
+            <span class="text-signal group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl bg-[#0c1224] hover:bg-[#111933] border border-white/10 hover:border-signal/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-3xl font-extrabold text-signal tracking-tight">08</span>
+              <span class="w-2 h-2 rounded-full bg-signal/60 group-hover:scale-150 transition-transform"></span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight uppercase group-hover:text-signal transition-colors mt-4">Training &amp; After-Sales Support</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mt-2.5">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+            <span>Stage 08</span>
+            <span class="text-signal">✦</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-4 border-t border-white/10 bg-[#070b18]/95 backdrop-blur-md flex items-center justify-between gap-4">
+      <div class="text-xs font-mono text-slate-400">UNIMO Process Tech Pvt. Ltd. · Turnkey Execution</div>
+      <button type="button" 
+              id="closeProcessModalFooterBtn" 
+              class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 hover:text-white text-xs font-mono font-semibold transition-colors cursor-pointer">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -761,6 +964,12 @@ tailwind.config = {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
+      if (targetId === '#processModal') {
+        e.preventDefault();
+        closeMobileMenu();
+        openProcessModal();
+        return;
+      }
       if (targetId.length > 1) {
         const el = document.querySelector(targetId);
         if (el) {
@@ -899,6 +1108,85 @@ tailwind.config = {
       repeat: -1,
       ease: 'none'
     });
+  }
+
+  const processModal = document.getElementById('processModal');
+  const modalDialog = document.getElementById('modalDialog');
+  const modalScrollContent = document.getElementById('modalScrollContent');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const openModalBtn = document.getElementById('openProcessModalBtn');
+  const closeModalBtn = document.getElementById('closeProcessModalBtn');
+  const closeModalFooterBtn = document.getElementById('closeProcessModalFooterBtn');
+  const modalTriggers = document.querySelectorAll('.open-process-trigger');
+
+  let isModalOpen = false;
+
+  function openProcessModal() {
+    if (!processModal) return;
+    isModalOpen = true;
+    processModal.classList.remove('opacity-0', 'pointer-events-none');
+    processModal.classList.add('opacity-100', 'pointer-events-auto');
+    processModal.setAttribute('aria-hidden', 'false');
+
+    if (modalDialog) {
+      modalDialog.classList.remove('scale-95', 'translate-y-4');
+      modalDialog.classList.add('scale-100', 'translate-y-0');
+    }
+
+    if (lenis) lenis.stop();
+    document.body.classList.add('overflow-hidden');
+  }
+
+  function closeProcessModal() {
+    if (!processModal) return;
+    isModalOpen = false;
+    processModal.classList.add('opacity-0', 'pointer-events-none');
+    processModal.classList.remove('opacity-100', 'pointer-events-auto');
+    processModal.setAttribute('aria-hidden', 'true');
+
+    if (modalDialog) {
+      modalDialog.classList.add('scale-95', 'translate-y-4');
+      modalDialog.classList.remove('scale-100', 'translate-y-0');
+    }
+
+    if (lenis) lenis.start();
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  if (modalDialog && modalScrollContent) {
+    modalDialog.addEventListener('wheel', (e) => {
+      e.stopPropagation();
+      modalScrollContent.scrollTop += e.deltaY;
+    }, { passive: false });
+  }
+
+  if (openModalBtn) {
+    openModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openProcessModal();
+    });
+  }
+
+  modalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      openProcessModal();
+    });
+  });
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeProcessModal);
+  if (closeModalFooterBtn) closeModalFooterBtn.addEventListener('click', closeProcessModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeProcessModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isModalOpen) {
+      closeProcessModal();
+    }
+  });
+
+  if (window.location.hash === '#processModal' || window.location.hash === '#process') {
+    setTimeout(openProcessModal, 400);
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
