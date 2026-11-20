@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIMO Process Tech — Turnkey Process Plants</title>
+<meta name="description" content="UNIMO Process Tech Pvt. Ltd. designs, manufactures, installs and commissions complete turnkey plants for edible oil, oleochemical and renewable energy industries.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper: '#F5F3EE',
+        ink: '#0B1633',
+        navy: '#0A2463',
+        brand: '#F96302',
+        cobalt: '#0022EE'
+      },
+      fontFamily: {
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root { --brand:#F96302; --ink:#0B1633; --paper:#F5F3EE; }
+  html { scroll-behavior: auto; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--brand); color: #fff; }
+
+  .display { font-stretch: 88%; font-weight: 700; letter-spacing: -0.03em; line-height: .95; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* word mask reveal */
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .wi { display: inline-block; will-change: transform; }
+  html.js [data-reveal] .wi, html.js [data-hero] .wi { transform: translateY(110%); }
+  html.js [data-fade] { opacity: 0; transform: translateY(28px); }
+  .scrub-w { opacity: .14; }
+
+  .rule { height: 1px; background: currentColor; transform-origin: left; opacity: .2; }
+
+  /* progress */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
+
+  /* loader */
+  #loader { position: fixed; inset: 0; background: #0A1330; z-index: 100; color: #fff; }
+  #loader .curtain { position: absolute; inset: 0; background: #0A1330; }
+
+  /* cursor */
+  #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
+  #cursor.on { opacity: 1; }
+  #cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .22; }
+  @media (hover: none) { #cursor { display: none; } }
+
+  /* nav */
+  #nav { transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s; }
+  #nav.hide { transform: translateY(-110%); }
+  #nav.solid { background: rgba(245,243,238,.82); backdrop-filter: blur(14px); }
+  .navlink { position: relative; }
+  .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background: var(--brand); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .navlink:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* buttons */
+  .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.5rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
+  .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
+  .btn:hover::before { transform: translateY(0); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-line { border: 1px solid rgba(11,22,51,.25); }
+  .btn-line:hover { color:#fff; border-color: var(--brand); }
+  .btn-light { background:#fff; color: var(--ink); }
+  .btn-light:hover { color:#fff; }
+
+  /* expertise rows */
+  .xrow { position: relative; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 1rem; border-top: 1px solid rgba(11,22,51,.14); overflow: hidden; isolation: isolate; transition: color .45s, padding .45s cubic-bezier(.2,.7,.2,1); cursor: default; }
+  .xrow::before { content:''; position:absolute; inset:0; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index:-1; }
+  .xrow:hover { color:#fff; padding-left: 2rem; }
+  .xrow:hover::before { transform: scaleY(1); }
+  .xrow:hover .xarrow { transform: translateX(0) rotate(0); opacity: 1; }
+  .xrow:hover .xnum { color: var(--brand); }
+  .xarrow { transform: translateX(-12px); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+
+  /* service cards */
+  .scard { position: sticky; top: 12vh; transform-origin: center top; }
+
+  /* process cards */
+  .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
+
+  /* industry cells */
+  .icell { position: relative; overflow: hidden; isolation: isolate; transition: color .45s; }
+  .icell::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .55s cubic-bezier(.2,.7,.2,1); z-index:-1; }
+  .icell:hover { color:#fff; }
+  .icell:hover::before { transform: translateY(0); }
+  .icell:hover .iarrow { transform: translate(0,0); opacity:1; }
+  .iarrow { transform: translate(-10px,10px); opacity:0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+
+  .marquee { display:flex; width:max-content; animation: mq 38s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  input, textarea { background: transparent; border-bottom: 1px solid rgba(255,255,255,.25); padding: .9rem 0; width: 100%; color:#fff; outline: none; transition: border-color .3s; border-radius: 0; font-size: 15px; }
+  input:focus, textarea:focus { border-color: var(--brand); }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.45); }
+
+  /* paper grain */
+  body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+  /* blueprint grid in hero */
+  #hero::before { content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
+    background-size: 72px 72px; background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); }
+
+  /* expertise side panel */
+  #xnum { -webkit-text-stroke: 1.5px var(--ink); color: transparent; transition: color .4s, -webkit-text-stroke-color .4s; }
+  #xnum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
+
+  .flare { animation: flare 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes flare { from { transform: scale(.8); opacity:.7 } to { transform: scale(1.15); opacity:1 } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee, .flare { animation: none; }
+  }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="curtain"></div>
+  <div class="absolute inset-0 grid place-items-center">
+    <svg id="loaderGear" viewBox="-130 -130 260 260" class="w-[min(46vw,220px)]" fill="none" stroke-linejoin="round"></svg>
+  </div>
+  <div class="absolute left-6 bottom-6 md:left-10 md:bottom-10">
+    <div class="eyebrow opacity-60 mb-3">Unimo Process Tech</div>
+    <div class="display text-[22vw] md:text-[11vw] leading-none"><span id="count">0</span><span class="text-brand">%</span></div>
+  </div>
+  <div class="absolute right-6 bottom-6 md:right-10 md:bottom-10 eyebrow opacity-60 text-right hidden sm:block">Design · Engineering<br>Manufacturing · Commissioning</div>
+</div>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<!-- NAV -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 h-[72px] flex items-center justify-between">
+    <a href="#top" class="flex items-center" aria-label="UNIMO home">
+      <img src="assets/logo.png" alt="UNIMO" class="h-14 w-auto">
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#expertise">Expertise</a>
+      <a class="navlink" href="#services">Services</a>
+      <a class="navlink" href="#process">Process</a>
+      <a class="navlink" href="#industries">Industries</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn btn-dark mag hidden sm:inline-flex">Get in touch</a>
+      <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
+        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+  <a href="#about" class="py-2">About</a>
+  <a href="#expertise" class="py-2">Expertise</a>
+  <a href="#services" class="py-2">Services</a>
+  <a href="#process" class="py-2">Process</a>
+  <a href="#industries" class="py-2">Industries</a>
+  <a href="#contact" class="py-2 text-brand">Contact</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-[100svh] pt-[72px] flex flex-col overflow-hidden">
+  <div class="absolute -right-[22vw] md:-right-[8vw] top-1/2 -translate-y-1/2 w-[92vw] md:w-[min(54vw,780px)] aspect-square opacity-25 md:opacity-100 pointer-events-none" id="heroGearWrap">
+    <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
+  </div>
+
+  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-16">
+    <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-ink"></span>UNIMO Process Tech Pvt. Ltd.</div>
+    <h1 class="display text-[15vw] sm:text-[11vw] md:text-[8.6vw] lg:text-[7.8vw] max-w-[13ch] md:max-w-[11ch]" data-hero>
+      Process technologies &amp; turnkey solutions.
+    </h1>
+    <p class="mt-8 max-w-md text-[17px] leading-relaxed text-ink/70" data-fade data-hero-fade>
+      Complete turnkey solutions. Design, engineering, manufacturing, installation and commissioning — under one roof.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3" data-fade data-hero-fade>
+      <a href="#contact" class="btn btn-dark mag">Start a project <span aria-hidden="true">→</span></a>
+      <a href="#expertise" class="btn btn-line mag">Our expertise</a>
+    </div>
+  </div>
+
+  <div class="relative border-t border-ink/15 overflow-hidden py-5" data-fade data-hero-fade>
+    <div class="marquee display text-[28px] md:text-[34px] whitespace-nowrap">
+      <div class="flex items-center gap-10 pr-10" id="mq1">
+        <span>Edible oil industries</span><i class="text-brand not-italic">✦</i>
+        <span>Solvent extraction plants</span><i class="text-brand not-italic">✦</i>
+        <span>Vegetable oil refineries</span><i class="text-brand not-italic">✦</i>
+        <span>Biodiesel plants</span><i class="text-brand not-italic">✦</i>
+        <span>Oleochemical industries</span><i class="text-brand not-italic">✦</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-28 md:py-44">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-3">
+        <div class="eyebrow flex items-center gap-3"><span class="text-brand">01</span> About us</div>
+      </div>
+      <div class="md:col-span-9">
+        <p class="display text-[34px] sm:text-5xl md:text-6xl lg:text-[76px] !leading-[1.02]" data-scrub>
+          UNIMO is a leading engineering company in the design, manufacturing, supply, installation and commissioning of complete turnkey processing plants for the edible oil, oleochemical and renewable energy industries.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-10 mt-20 md:mt-32">
+      <div class="md:col-start-4 md:col-span-4" data-fade>
+        <div class="rule mb-6"></div>
+        <h3 class="eyebrow mb-4">Who we are</h3>
+        <p class="text-[16px] leading-[1.7] text-ink/75">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
+      </div>
+      <div class="md:col-span-4" data-fade>
+        <div class="rule mb-6"></div>
+        <h3 class="eyebrow mb-4">Our commitment</h3>
+        <p class="text-[16px] leading-[1.7] text-ink/75">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="relative py-24 md:py-36 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 mb-16">
+      <div class="md:col-span-3">
+        <div class="eyebrow flex items-center gap-3"><span class="text-brand">02</span> Our expertise</div>
+      </div>
+      <div class="md:col-span-9">
+        <h2 class="display text-5xl md:text-7xl lg:text-[96px]" data-reveal>Fourteen plant types. One engineering team.</h2>
+      </div>
+    </div>
+
+    <div class="relative">
+    <aside class="hidden md:block absolute left-0 top-0 h-full w-[22%]" aria-hidden="true">
+      <div class="sticky top-[22vh]">
+        <div id="xnum" class="display text-[clamp(110px,13vw,200px)] leading-none">01</div>
+        <div class="eyebrow mt-4 text-ink/55">of 14 plant types</div>
+        <svg id="xgear" viewBox="-60 -60 120 120" class="w-20 mt-8 text-brand" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      </div>
+    </aside>
+    <div class="md:ml-[25%] border-b border-ink/14" id="xlist">
+      <div class="xrow"><span class="xnum eyebrow">01</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Vegetable oil refining plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">02</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Solvent extraction plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">03</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Oil milling plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">04</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Biodiesel plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">05</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Hydrogenation plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">06</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fat splitting plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">07</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid distillation plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">08</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Glycerine recovery plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">09</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Winterization &amp; dewaxing plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">10</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Dry fractionation plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">11</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Miscella fractionation plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">12</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Inter-esterification plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">13</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid hydrogenation plants</span><span class="xarrow text-2xl">→</span></div>
+      <div class="xrow"><span class="xnum eyebrow">14</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Castor oil processing &amp; derivative plants</span><span class="xarrow text-2xl">→</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24 md:py-36">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 mb-16 md:mb-24">
+      <div class="md:col-span-3">
+        <div class="eyebrow flex items-center gap-3"><span class="text-brand">03</span> Our services</div>
+      </div>
+      <div class="md:col-span-9">
+        <h2 class="display text-5xl md:text-7xl lg:text-[96px]" data-reveal>From drawing board to running plant.</h2>
+      </div>
+    </div>
+
+    <div class="space-y-6 pb-[10vh]" id="stack">
+      <article class="scard rounded-[28px] bg-ink text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <span class="display text-[96px] md:text-[160px] text-brand leading-none">01</span>
+          <h3 class="display text-3xl md:text-5xl mt-8">Process design &amp; engineering</h3>
+        </div>
+        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/15">
+          <li class="py-4">Process design</li><li class="py-4">Plant layout</li><li class="py-4">P&amp;ID development</li><li class="py-4">3D engineering</li><li class="py-4">Utility design</li>
+        </ul>
+      </article>
+
+      <article class="scard rounded-[28px] bg-brand text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <span class="display text-[96px] md:text-[160px] text-ink leading-none">02</span>
+          <h3 class="display text-3xl md:text-5xl mt-8">Manufacturing of process equipment</h3>
+        </div>
+        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/30">
+          <li class="py-3">Pressure vessels</li><li class="py-3">Reactors</li><li class="py-3">Heat exchangers</li><li class="py-3">Storage tanks</li><li class="py-3">Columns</li><li class="py-3">Process equipment</li><li class="py-3">Stainless steel fabrication</li>
+        </ul>
+      </article>
+
+      <article class="scard rounded-[28px] bg-navy text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <span class="display text-[96px] md:text-[160px] text-brand leading-none">03</span>
+          <h3 class="display text-3xl md:text-5xl mt-8">Turnkey project execution</h3>
+        </div>
+        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/15">
+          <li class="py-3.5">Turnkey project management</li><li class="py-3.5">Equipment supply</li><li class="py-3.5">Site installation</li><li class="py-3.5">Commissioning</li><li class="py-3.5">Operator training</li><li class="py-3.5">After-sales support</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS (horizontal) -->
+<section id="process" class="relative bg-white overflow-hidden">
+  <div id="pin" class="md:h-screen flex flex-col justify-center py-24 md:py-0">
+    <div class="mx-auto max-w-[1440px] w-full px-5 md:px-10 mb-10 md:mb-14 grid md:grid-cols-12 gap-6 items-end">
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">04</span> Our process</div>
+      <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Eight steps. Concept to commissioning.</h2>
+    </div>
+
+    <div id="track" class="flex flex-col md:flex-row gap-5 px-5 md:px-10 will-change-transform">
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">01</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Concept &amp; consultation</h3><p class="text-ink/70 leading-relaxed">Understanding your requirements and providing the best solutions through expert consultation.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">02</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Process design &amp; engineering</h3><p class="text-ink/70 leading-relaxed">Advanced process design and 3D modelling for efficient and optimized solutions.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">03</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Equipment manufacturing</h3><p class="text-ink/70 leading-relaxed">Precision manufacturing of high-quality equipment using modern technology.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">04</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Quality inspection</h3><p class="text-ink/70 leading-relaxed">Rigorous quality checks at every stage, with strict adherence to safety and long-term performance.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">05</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Supply &amp; logistics</h3><p class="text-ink/70 leading-relaxed">Timely supply and secure delivery of equipment and materials worldwide.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">06</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Installation</h3><p class="text-ink/70 leading-relaxed">Expert installation by our skilled team with strict adherence to safety and quality standards.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">07</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Commissioning</h3><p class="text-ink/70 leading-relaxed">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p></div>
+      </div>
+      <div class="pcard rounded-3xl p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-ink text-white">
+        <span class="display text-7xl text-brand">08</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Training &amp; after-sales support</h3><p class="text-white/70 leading-relaxed">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p></div>
+      </div>
+    </div>
+
+    <div class="hidden md:block mx-auto max-w-[1440px] w-full px-10 mt-12">
+      <div class="eyebrow mb-4 flex justify-between text-ink/60"><span>Step <b id="pnum" class="text-brand font-medium">01</b> / 08</span><span>Scroll →</span></div>
+      <div class="h-[2px] bg-ink/10 relative"><div id="pbar" class="absolute inset-0 bg-brand origin-left" style="transform:scaleX(0)"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY + STRENGTHS -->
+<section id="why" class="relative py-24 md:py-40">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-3">
+      <div class="eyebrow flex items-center gap-3"><span class="text-brand">05</span> Why choose UNIMO</div>
+    </div>
+    <div class="md:col-span-9">
+      <h2 class="display text-5xl md:text-7xl lg:text-[96px] mb-16" data-reveal>Built to run for decades.</h2>
+      <ul class="grid sm:grid-cols-2 gap-x-12 text-xl md:text-2xl font-medium" data-stagger>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Complete turnkey solutions</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Experienced engineering team</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Customized plant designs</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>International quality standards</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Energy efficient systems</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Timely project execution</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Reliable after-sales service</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Cost-effective solutions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="strengths" class="relative bg-ink text-white py-24 md:py-36 overflow-hidden">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 mb-16">
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">06</span> Our strengths</div>
+      <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Five things we don’t compromise on.</h2>
+    </div>
+    <div class="grid md:grid-cols-5 gap-px bg-white/15 rounded-3xl overflow-hidden" data-stagger>
+      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Quality</span><p class="text-lg leading-snug text-white/85">Designed and manufactured to international quality standards.</p></div>
+      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Innovation</span><p class="text-lg leading-snug text-white/85">Modern process technology for maximum efficiency.</p></div>
+      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Experience</span><p class="text-lg leading-snug text-white/85">Extensive expertise in domestic and overseas projects.</p></div>
+      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Customer satisfaction</span><p class="text-lg leading-snug text-white/85">Dedicated technical support throughout the project lifecycle.</p></div>
+      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Complete responsibility</span><p class="text-lg leading-snug text-white/85">From concept to commissioning, under one roof.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" class="relative pt-24 md:pt-40">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 mb-16">
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">07</span> Industries we serve</div>
+      <h2 class="display text-5xl md:text-7xl lg:text-[96px] md:col-span-9" data-reveal>Wherever oils and fats are processed.</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 border-l border-t border-ink/14" data-stagger>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">01</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Edible oil</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">02</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Vegetable processing</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">03</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Oleochemical</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">04</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Biodiesel</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">05</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Specialty fats</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">06</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Castor oil</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">07</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Food processing</span><span class="iarrow text-3xl">↗</span></span></a>
+      <a href="#contact" class="icell border-r border-b border-ink/14 p-6 md:p-8 aspect-[4/3] md:aspect-[5/4] flex flex-col justify-between"><span class="eyebrow opacity-60">08</span><span class="flex items-end justify-between"><span class="display text-2xl md:text-4xl">Chemical</span><span class="iarrow text-3xl">↗</span></span></a>
+    </div>
+  </div>
+  <div class="mt-20 md:mt-28 overflow-hidden" aria-hidden="true">
+    <svg id="skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" class="block w-full h-[150px] sm:h-[210px] md:h-auto"></svg>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" class="relative bg-navy text-white overflow-hidden">
+  <div class="absolute -right-[18vw] -bottom-[18vw] w-[60vw] max-w-[820px] aspect-square opacity-[.09] pointer-events-none">
+    <svg id="footGear" viewBox="-300 -300 600 600" class="w-full h-full"></svg>
+  </div>
+
+  <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-24 md:pt-40 pb-10">
+    <div class="eyebrow mb-8 text-white/60 flex items-center gap-3"><span class="text-brand">08</span> Contact</div>
+    <h2 class="display text-[13vw] sm:text-[9vw] md:text-[7.4vw] max-w-[16ch]" data-reveal>Your trusted partner for complete turnkey process plants.</h2>
+
+    <div class="grid md:grid-cols-12 gap-14 mt-20 md:mt-28">
+      <div class="md:col-span-5 space-y-10" data-fade>
+        <div>
+          <h3 class="eyebrow text-white/50 mb-3">Our commitment</h3>
+          <p class="text-lg leading-relaxed text-white/85 max-w-md">Delivering innovative engineering solutions with uncompromising quality, efficiency and customer satisfaction.</p>
+        </div>
+        <div>
+          <h3 class="eyebrow text-white/50 mb-3">Products &amp; solutions</h3>
+          <ul class="text-lg text-white/85 space-y-1">
+            <li>Turnkey projects</li><li>Process equipment</li><li>Engineering services</li><li>Plant modernization</li><li>Technical consultancy</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="eyebrow text-white/50 mb-3">Reach us</h3>
+          <!-- TODO: replace placeholder address + phone with real details -->
+          <ul class="text-lg text-white/85 space-y-1">
+            <li>City, State, Pin Code, India</li>
+            <li><a class="navlink" href="tel:+910000000000">+91 00000 00000</a></li>
+            <li><a class="navlink" href="mailto:info@unimoprocess.com">info@unimoprocess.com</a></li>
+            <li><a class="navlink" href="https://www.unimoprocess.com" target="_blank" rel="noopener">www.unimoprocess.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <form id="form" class="md:col-span-6 md:col-start-7 space-y-6" data-fade>
+        <h3 class="eyebrow text-white/50">Tell us about your plant</h3>
+        <input name="name" type="text" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="company" type="text" placeholder="Company">
+        <textarea name="msg" rows="3" placeholder="Project — plant type, capacity, location" required></textarea>
+        <button class="btn btn-light mag" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+
+    <div class="mt-24 pt-6 border-t border-white/15 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/55">
+      <span>© <span id="yr"></span> UNIMO Process Tech Pvt. Ltd.</span>
+      <span>Engineering innovation · Quality · Reliability</span>
+      <a href="#top" class="navlink w-fit">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* ---------- gear geometry ---------- */
+  const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+  function gearPath(n, ro, rr, hb = .30, ht = .17) {
+    const pitch = Math.PI * 2 / n; let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = i * pitch - Math.PI / 2;
+      const p1 = P(rr, a - hb * pitch), p2 = P(ro, a - ht * pitch), p3 = P(ro, a + ht * pitch), p4 = P(rr, a + hb * pitch);
+      const nx = P(rr, a + pitch - hb * pitch);
+      d += `${i ? 'L' : 'M'}${p1} L${p2} L${p3} L${p4} A${rr} ${rr} 0 0 1 ${nx} `;
+    }
+    return d + 'Z';
+  }
+  const el = (n, attrs = {}, parent) => { const e = document.createElementNS(NS, n); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  /* loader gear (outline, drawn) */
+  const lg = $('#loaderGear');
+  const l1 = el('path', { d: gearPath(8, 120, 92), stroke: '#F96302', 'stroke-width': 3 }, lg);
+  const l2 = el('circle', { r: 54, stroke: '#fff', 'stroke-width': 3, opacity: .9 }, lg);
+  const l3 = el('path', { d: gearPath(8, 46, 34), stroke: '#2f4bff', 'stroke-width': 3 }, lg);
+  [l1, l2, l3].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
+
+  /* hero gear: orange ring gear w/ logo gap + blue gear */
+  function buildHeroGear(svg, mono) {
+    const defs = el('defs', {}, svg);
+    const mask = el('mask', { id: 'gap-' + svg.id, maskUnits: 'userSpaceOnUse', x: -400, y: -400, width: 800, height: 800 }, defs);
+    el('rect', { x: -400, y: -400, width: 800, height: 800, fill: '#fff' }, mask);
+    // wedge from 12 o'clock clockwise to ~25deg below 3 o'clock (the logo's opening)
+    const a0 = -Math.PI / 2 + .02, a1 = .45;
+    el('path', { d: `M0 0 L${P(500, a0)} A500 500 0 0 1 ${P(500, a1)} Z`, fill: '#000' }, mask);
+    const g = el('g', { mask: `url(#gap-${svg.id})` }, svg);
+    const big = el('g', {}, g);
+    el('path', { d: gearPath(8, 285, 220, .3, .2) + 'M165 0 A165 165 0 1 0 -165 0 A165 165 0 1 0 165 0 Z', 'fill-rule': 'evenodd', fill: mono || '#F96302' }, big);
+    let small = null;
+    if (!mono) {
+      small = el('g', {}, svg);
+      el('path', { d: gearPath(8, 112, 80, .3, .18), fill: '#0022EE' }, small);
+      el('circle', { r: 56, fill: 'none', stroke: '#fff', 'stroke-width': 7 }, small);
+      el('circle', { r: 40, fill: '#fff' }, small);
+    }
+    return { big, small };
+  }
+  const hero = buildHeroGear($('#heroGear'));
+  const foot = buildHeroGear($('#footGear'), '#fff');
+
+  /* blueprint ring around hero gear */
+  const hs = $('#heroGear');
+  const bp = document.createElementNS(NS, 'g'); hs.insertBefore(bp, hs.firstChild);
+  const ringG = el('g', { stroke: '#0B1633', 'stroke-width': 1, fill: 'none' }, bp);
+  el('circle', { r: 300, opacity: .3, 'stroke-dasharray': '2 7' }, ringG);
+  for (let i = 0; i < 72; i++) {
+    const a = i * Math.PI / 36, major = i % 6 === 0;
+    const p1 = P(304, a), p2 = P(major ? 326 : 313, a);
+    el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], opacity: major ? .5 : .28 }, ringG);
+  }
+  const cross = el('g', { stroke: '#0B1633', 'stroke-width': 1, opacity: .2, 'stroke-dasharray': '4 6' }, bp);
+  el('line', { x1: -340, y1: 0, x2: 340, y2: 0 }, cross);
+  el('line', { x1: 0, y1: -340, x2: 0, y2: 340 }, cross);
+
+  /* industrial skyline, drawn on scroll */
+  const skyPaths = (function (svg) {
+    const G = 292, W = 1440, INK = '#0B1633', paths = [];
+    const add = (d, o = {}) => { const p = el('path', Object.assign({ d, fill: 'none', stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, o), svg); paths.push(p); return p; };
+    add(`M0 ${G} H${W}`);
+    const col = (x, w, h) => { const t = G - h, r = w / 2;
+      add(`M${x} ${G} V${t + r} A${r} ${r} 0 0 1 ${x + w} ${t + r} V${G}`);
+      for (let y = t + r + 16; y < G - 8; y += h / 7) add(`M${x} ${y} H${x + w}`, { opacity: .45 });
+      add(`M${x + w / 2} ${t} v-16`);
+      add(`M${x + w + 6} ${t + r + 4} V${G}`, { opacity: .35, 'stroke-dasharray': '3 4' }); };
+    const tank = (x, w, h) => { add(`M${x} ${G} V${G - h} Q${x + w / 2} ${G - h - 14} ${x + w} ${G - h} V${G}`); add(`M${x} ${G - h * .35} H${x + w}`, { opacity: .4 }); add(`M${x} ${G - h * .68} H${x + w}`, { opacity: .4 }); };
+    const sphere = (x, r) => { const cy = G - r - 20; add(`M${x - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`); add(`M${x - r} ${cy} H${x + r}`, { opacity: .35 }); add(`M${x - r * .7} ${cy + r * .7} L${x - r * .95} ${G} M${x + r * .7} ${cy + r * .7} L${x + r * .95} ${G}`); };
+    const stack = (x, h) => { add(`M${x} ${G} L${x + 4} ${G - h} H${x + 12} L${x + 16} ${G}`); add(`M${x + 8} ${G - h} v-10`, { stroke: '#F96302' });
+      const f = el('path', { d: `M${x + 8} ${G - h - 10} c-9 -10 -3 -19 0 -30 c3 9 9 19 0 30z`, fill: '#F96302', class: 'flare' }, svg); };
+    const bld = (x, w, h) => { add(`M${x} ${G} V${G - h} H${x + w} V${G}`); for (let i = 1; i < 4; i++) add(`M${x + (w / 4) * i} ${G - h + 10} V${G - 10}`, { opacity: .3 }); };
+    bld(14, 96, 54); col(132, 34, 186); col(180, 26, 138); tank(226, 84, 72); tank(322, 58, 54);
+    sphere(446, 36); col(506, 44, 232); col(562, 30, 168); stack(620, 214); tank(662, 112, 86);
+    col(800, 38, 204); sphere(906, 30); tank(960, 92, 66); col(1086, 48, 244); col(1148, 28, 162); stack(1206, 176); bld(1248, 112, 62); tank(1376, 50, 52);
+    // pipe rack
+    add(`M132 ${G - 34} H1150`, { stroke: '#F96302', 'stroke-width': 2 });
+    for (let x = 150; x < 1150; x += 72) add(`M${x} ${G - 34} V${G}`, { opacity: .25 });
+    add(`M166 ${G - 150} H180 M206 ${G - 120} H226`, { opacity: .6 });
+    add(`M550 ${G - 190} H562 M592 ${G - 130} H620`, { opacity: .6 });
+    add(`M838 ${G - 150} Q860 ${G - 150} 860 ${G - 120} V${G - 34}`, { opacity: .6 });
+    add(`M1134 ${G - 200} H1148`, { opacity: .6 });
+    paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = p.getAttribute('stroke-dasharray') ? '' : L; p.dataset.len = L; if (!p.getAttribute('stroke-dasharray')) p.style.strokeDashoffset = L; });
+    svg.querySelectorAll('.flare').forEach(f => f.style.opacity = 0);
+    return paths;
+  })($('#skyline'));
+
+  /* expertise side panel */
+  const xn = $('#xnum'), xg = $('#xgear');
+  el('path', { d: gearPath(8, 56, 42) }, xg); el('circle', { r: 20 }, xg);
+  $$('.xrow').forEach((r, i) => r.addEventListener('mouseenter', () => {
+    xn.textContent = String(i + 1).padStart(2, '0'); xn.classList.add('on');
+    gsap.fromTo(xn, { y: 24, opacity: .2 }, { y: 0, opacity: 1, duration: .45, ease: 'power3.out' });
+    gsap.to(xg, { rotation: (i + 1) * 51, duration: 1, ease: 'power3.out', transformOrigin: '50% 50%' });
+  }));
+  $('#xlist').addEventListener('mouseleave', () => xn.classList.remove('on'));
+
+  /* service card gears */
+  const svcGears = $$('.scard').map((c, i) => {
+    c.style.overflow = 'hidden';
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '-300 -300 600 600');
+    s.setAttribute('class', 'absolute -right-24 -top-24 w-[420px] pointer-events-none'); s.style.opacity = '.1';
+    const g = el('g', { fill: 'none', stroke: '#fff', 'stroke-width': 2 }, s);
+    el('path', { d: gearPath(8 + i * 2, 285, 235) }, g); el('circle', { r: 150 }, g);
+    c.prepend(s); return g;
+  });
+
+  /* strengths hover line */
+  $$('#strengths [data-stagger] > div').forEach(d => {
+    d.classList.add('relative', 'group');
+    const b = document.createElement('span'); b.className = 'absolute left-0 top-0 h-[2px] w-0 bg-brand transition-all duration-700 group-hover:w-full'; d.appendChild(b);
+  });
+
+  /* ---------- word splitting ---------- */
+  function splitWords(node, cls = 'w') {
+    const out = [];
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = cls;
+            const i = document.createElement('span'); i.className = 'wi'; i.textContent = t;
+            w.appendChild(i); frag.appendChild(w); out.push(i);
+          });
+          n.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    };
+    walk(node);
+    return out;
+  }
+  const heroWords = splitWords($('[data-hero]'));
+  $$('[data-reveal]').forEach(e => { e._w = splitWords(e); });
+
+  // scrub paragraph: words dim -> bright
+  const scrubEl = $('[data-scrub]');
+  const scrubWords = [];
+  (function () {
+    const txt = scrubEl.textContent.trim().split(/\s+/);
+    scrubEl.textContent = '';
+    txt.forEach((t, i) => {
+      const s = document.createElement('span'); s.className = 'scrub-w'; s.textContent = t;
+      scrubEl.appendChild(s); if (i < txt.length - 1) scrubEl.appendChild(document.createTextNode(' '));
+      scrubWords.push(s);
+    });
+  })();
+
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+  window.scrollTo(0, 0);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.body.style.overflow = 'hidden';
+
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return;
+    e.preventDefault();
+    closeMenu();
+    lenis ? lenis.scrollTo(t, { offset: id === '#top' ? 0 : -10, duration: 1.6 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  /* ---------- mobile menu ---------- */
+  const menu = $('#menu'); let open = false;
+  function closeMenu() { if (!open) return; open = false; gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'power3.inOut', onComplete: () => menu.style.visibility = 'hidden' }); lenis && lenis.start(); }
+  $('#menuBtn').addEventListener('click', () => {
+    if (open) return closeMenu();
+    open = true; menu.style.visibility = 'visible'; lenis && lenis.stop();
+    gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .7, ease: 'power3.inOut' });
+    gsap.from(menu.children, { y: 60, opacity: 0, stagger: .06, duration: .7, delay: .25, ease: 'power3.out' });
+  });
+
+  /* ---------- LOADER TIMELINE ---------- */
+  const count = $('#count');
+  const state = { v: 0 };
+  const loadTl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+  loadTl
+    .to(state, { v: 100, duration: reduce ? .3 : 2.6, ease: 'power1.inOut', onUpdate: () => count.textContent = Math.round(state.v) }, 0)
+    .to([l1, l2, l3], { strokeDashoffset: 0, duration: reduce ? .3 : 2.2, stagger: .25 }, 0)
+    .to(lg, { rotate: 90, duration: 2.8, ease: 'power1.inOut', transformOrigin: '50% 50%' }, 0)
+    .to(l1, { fill: '#F96302', stroke: '#F96302', duration: .4 }, '>-.1')
+    .to(l3, { fill: '#2f4bff', duration: .4 }, '<')
+    .to('#loader > div:not(.curtain)', { opacity: 0, y: -30, duration: .5, ease: 'power2.in' }, '+=.1')
+    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power4.inOut' }, '>-.1')
+    .add(() => { $('#loader').style.display = 'none'; document.body.style.overflow = ''; lenis && lenis.start(); }, '>')
+    .add(introHero, '>-.75');
+
+  function introHero() {
+    const tl = gsap.timeline();
+    tl.to(heroWords, { y: 0, duration: 1.2, stagger: .07, ease: 'power4.out' }, 0)
+      .to($$('[data-hero-fade]'), { opacity: 1, y: 0, duration: 1, stagger: .12, ease: 'power3.out' }, .35)
+      .from('#heroGearWrap', { scale: .7, opacity: 0, rotate: -40, duration: 1.8, ease: 'power3.out' }, 0)
+      .from('#nav > div', { y: -80, opacity: 0, duration: .9, ease: 'power3.out' }, .4);
+    initScroll();
+  }
+
+  /* ---------- SCROLL ANIMATIONS ---------- */
+  function initScroll() {
+    // progress bar
+    gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .2 } });
+
+    // nav hide/solid
+    const nav = $('#nav'); let last = 0;
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+      const y = s.scroll();
+      nav.classList.toggle('solid', y > 60);
+      nav.classList.toggle('hide', y > last && y > 300);
+      last = y;
+    } });
+
+    // gears rotate with scroll
+    gsap.to(hero.big, { rotation: 120, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(hero.small, { rotation: -180, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroGearWrap', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(ringG, { rotation: -70, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    svcGears.forEach((g, i) => gsap.to(g, { rotation: i % 2 ? -50 : 50, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: $$('.scard')[i], start: 'top bottom', end: 'bottom top', scrub: true } }));
+    gsap.to(skyPaths.filter(p => p.dataset.len && !p.getAttribute('stroke-dasharray')), { strokeDashoffset: 0, ease: 'none', stagger: { each: .02 }, scrollTrigger: { trigger: '#skyline', start: 'top 95%', end: 'bottom 62%', scrub: .6 } });
+    gsap.to('#skyline .flare', { opacity: 1, scrollTrigger: { trigger: '#skyline', start: 'bottom 75%', toggleActions: 'play none none reverse' } });
+    gsap.to(foot.big, { rotation: 90, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+    // headline reveals
+    $$('[data-reveal]').forEach(e => {
+      gsap.to(e._w, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: e, start: 'top 85%', once: true } });
+    });
+
+    // scrubbed paragraph
+    gsap.to(scrubWords, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: scrubEl, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+    // generic fades
+    $$('[data-fade]:not([data-hero-fade])').forEach(e => {
+      gsap.to(e, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } });
+    });
+    $$('.rule').forEach(r => gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } }));
+
+    // staggered groups
+    $$('[data-stagger]').forEach(g => {
+      gsap.from(g.children, { opacity: 0, y: 40, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: g, start: 'top 82%', once: true } });
+    });
+
+    // expertise rows slide in
+    gsap.from('.xrow', { opacity: 0, y: 30, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: '#xlist', start: 'top 80%', once: true } });
+
+    // service stack: scale back previous cards
+    const cards = $$('.scard');
+    cards.forEach((c, i) => {
+      if (i === cards.length - 1) return;
+      gsap.to(c, { scale: .94, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 80%', end: 'top 14%', scrub: true } });
+    });
+    cards.forEach((c, i) => { c.style.top = `calc(12vh + ${i * 18}px)`; });
+
+    // horizontal process
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      const track = $('#track');
+      const dist = () => track.scrollWidth - innerWidth + 80;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#process', start: 'top top', end: () => '+=' + dist(), pin: '#pin', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: s => { gsap.set('#pbar', { scaleX: s.progress }); $('#pnum').textContent = '0' + Math.min(8, Math.round(s.progress * 7) + 1); } } });
+      gsap.from('.pcard', { opacity: 0, y: 60, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#process', start: 'top 70%', once: true } });
+    });
+    mm.add('(max-width: 767px)', () => {
+      gsap.from('.pcard', { opacity: 0, y: 40, duration: .8, stagger: .08, scrollTrigger: { trigger: '#track', start: 'top 85%', once: true } });
+    });
+
+    // marquee speed reacts to scroll velocity
+    const mq = $('.marquee');
+    if (mq && !mq.dataset.dup) {
+      mq.appendChild($('#mq1').cloneNode(true)); mq.dataset.dup = 1;
+    }
+    ScrollTrigger.refresh();
+  }
+
+  /* ---------- cursor + magnetic ---------- */
+  const cur = $('#cursor');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const xTo = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    $$('a, button, .xrow, .icell').forEach(e => {
+      e.addEventListener('mouseenter', () => cur.classList.add('big'));
+      e.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+    $$('.mag').forEach(b => {
+      const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      b.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
+  }
+
+  /* ---------- form -> mailto ---------- */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\n\n${f.get('msg')}`;
+    location.href = `mailto:info@unimoprocess.com?subject=${encodeURIComponent('Enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
