@@ -83,7 +83,8 @@ tailwind.config = {
   .btn-light:hover { color:#fff; }
 
   /* expertise rows */
-  .xrow { position: relative; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 1rem; border-top: 1px solid rgba(11,22,51,.14); overflow: hidden; isolation: isolate; transition: color .45s, padding .45s cubic-bezier(.2,.7,.2,1); cursor: default; }
+  .xrow { position: relative; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 1rem; border-top: 1px solid rgba(11,22,51,.14); overflow: hidden; isolation: isolate; color: inherit; text-decoration: none; transition: color .45s, padding .45s cubic-bezier(.2,.7,.2,1); cursor: pointer; }
+  .xrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
   .xrow::before { content:''; position:absolute; inset:0; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index:-1; }
   .xrow:hover { color:#fff; padding-left: 2rem; }
   .xrow:hover::before { transform: scaleY(1); }
@@ -271,20 +272,20 @@ tailwind.config = {
       </div>
     </aside>
     <div class="md:ml-[25%] border-b border-ink/14" id="xlist">
-      <div class="xrow"><span class="xnum eyebrow">01</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Vegetable oil refining plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">02</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Solvent extraction plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">03</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Oil milling plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">04</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Biodiesel plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">05</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Hydrogenation plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">06</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fat splitting plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">07</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid distillation plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">08</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Glycerine recovery plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">09</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Winterization &amp; dewaxing plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">10</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Dry fractionation plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">11</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Miscella fractionation plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">12</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Inter-esterification plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">13</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid hydrogenation plants</span><span class="xarrow text-2xl">→</span></div>
-      <div class="xrow"><span class="xnum eyebrow">14</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Castor oil processing &amp; derivative plants</span><span class="xarrow text-2xl">→</span></div>
+      <a class="xrow" href="service-vegetable-oil-refining.html"><span class="xnum eyebrow">01</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Vegetable oil refining plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-solvent-extraction.html"><span class="xnum eyebrow">02</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Solvent extraction plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-oil-milling.html"><span class="xnum eyebrow">03</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Oil milling plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-biodiesel.html"><span class="xnum eyebrow">04</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Biodiesel plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-hydrogenation.html"><span class="xnum eyebrow">05</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Hydrogenation plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-fat-splitting.html"><span class="xnum eyebrow">06</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fat splitting plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-fatty-acid-distillation.html"><span class="xnum eyebrow">07</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid distillation plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-glycerine-recovery.html"><span class="xnum eyebrow">08</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Glycerine recovery plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-winterization-dewaxing.html"><span class="xnum eyebrow">09</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Winterization &amp; dewaxing plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-dry-fractionation.html"><span class="xnum eyebrow">10</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Dry fractionation plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-miscella-fractionation.html"><span class="xnum eyebrow">11</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Miscella fractionation plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-inter-esterification.html"><span class="xnum eyebrow">12</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Inter-esterification plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-fatty-acid-hydrogenation.html"><span class="xnum eyebrow">13</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Fatty acid hydrogenation plants</span><span class="xarrow text-2xl">→</span></a>
+      <a class="xrow" href="service-castor-oil-processing.html"><span class="xnum eyebrow">14</span><span class="text-xl md:text-3xl font-semibold tracking-tight">Castor oil processing &amp; derivative plants</span><span class="xarrow text-2xl">→</span></a>
     </div>
     </div>
   </div>
