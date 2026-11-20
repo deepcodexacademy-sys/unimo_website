@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatty Acid Hydrogenation Plants — UNIMO Process Tech</title>
+<meta name="description" content="Systems that saturate fatty acids to produce stable, high-melting products such as stearic acid. Used in soaps, cosmetics, lubricants, and other industrial appl">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper: '#F5F3EE',
+        ink: '#0B1633',
+        navy: '#0A2463',
+        brand: '#F96302',
+        cobalt: '#0022EE'
+      },
+      fontFamily: {
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root { --brand:#F96302; --ink:#0B1633; --paper:#F5F3EE; }
+  html { scroll-behavior: auto; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--brand); color: #fff; }
+
+  .display { font-stretch: 88%; font-weight: 700; letter-spacing: -0.03em; line-height: .95; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+  .wi { display: inline-block; will-change: transform; }
+  html.js [data-reveal] .wi, html.js [data-hero] .wi { transform: translateY(110%); }
+  html.js [data-fade] { opacity: 0; transform: translateY(28px); }
+
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
+
+  #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
+  #cursor.on { opacity: 1; }
+  #cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .22; }
+  @media (hover: none) { #cursor { display: none; } }
+
+  #nav { transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s; }
+  #nav.hide { transform: translateY(-110%); }
+  #nav.solid { background: rgba(245,243,238,.85); backdrop-filter: blur(14px); }
+  .navlink { position: relative; }
+  .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background: var(--brand); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .navlink:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.45rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
+  .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
+  .btn:hover::before { transform: translateY(0); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-line { border: 1px solid rgba(11,22,51,.25); }
+  .btn-line:hover { color:#fff; border-color: var(--brand); }
+
+  input, textarea { background: transparent; border-bottom: 1px solid rgba(255,255,255,.25); padding: .85rem 0; width: 100%; color:#fff; outline: none; transition: border-color .3s; border-radius: 0; font-size: 15px; }
+  input:focus, textarea:focus { border-color: var(--brand); }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.45); }
+
+  body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<header id="nav" class="fixed top-0 inset-x-0 z-50">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 h-[72px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center" aria-label="UNIMO home">
+      <img src="assets/logo.png" alt="UNIMO" class="h-14 w-auto">
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink text-brand font-semibold flex items-center gap-2" href="services.html">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Services
+      </a>
+      <a class="navlink" href="index.html#expertise">Expertise</a>
+      <a class="navlink" href="index.html#process">Process</a>
+      <a class="navlink" href="index.html#industries">Industries</a>
+      <a class="navlink" href="index.html#location">Location</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#quoteSection" class="btn btn-dark mag hidden sm:inline-flex">Request Quotation</a>
+      <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
+        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+  <a href="index.html" class="py-2">Home</a>
+  <a href="about.html" class="py-2">About</a>
+  <a href="services.html" class="py-2 text-brand">Services &amp; Plants</a>
+  <a href="index.html#expertise" class="py-2">Expertise</a>
+  <a href="index.html#process" class="py-2">Process</a>
+  <a href="index.html#industries" class="py-2">Industries</a>
+  <a href="index.html#location" class="py-2">Location</a>
+  <a href="#quoteSection" class="py-2 text-brand">Request Quotation</a>
+</div>
+
+<main id="top">
+
+<section class="relative pt-36 md:pt-44 pb-16 border-b border-ink/10">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8" data-fade>
+      <a href="services.html" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink/70 hover:text-brand transition-colors">
+        <span>←</span>
+        <span>Back to All 14 Plants</span>
+      </a>
+      <span class="px-3.5 py-1.5 rounded-full bg-brand/15 text-brand font-mono text-xs font-bold tracking-widest uppercase">
+        Plant 13 / 14 · Turnkey Solution
+      </span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-8">
+        <div class="display text-4xl sm:text-6xl md:text-7xl lg:text-[76px] text-ink leading-[0.98]" data-hero>
+          Fatty Acid Hydrogenation Plants
+        </div>
+      </div>
+      <div class="lg:col-span-4" data-fade>
+        <p class="text-base sm:text-lg text-ink/75 leading-relaxed">
+          Systems that saturate fatty acids to produce stable, high-melting products such as stearic acid. Used in soaps, cosmetics, lubricants, and other industrial applications.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-2.5 pt-4 border-t border-ink/10" data-fade>
+      <span class="px-3.5 py-1.5 rounded-full border border-ink/20 text-xs font-mono bg-white text-ink/85">Stearic acid</span><span class="px-3.5 py-1.5 rounded-full border border-ink/20 text-xs font-mono bg-white text-ink/85">Soaps</span><span class="px-3.5 py-1.5 rounded-full border border-ink/20 text-xs font-mono bg-white text-ink/85">Cosmetics</span><span class="px-3.5 py-1.5 rounded-full border border-ink/20 text-xs font-mono bg-white text-ink/85">Lubricants</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="py-16 md:py-24 border-b border-ink/10 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="eyebrow text-brand mb-4">Core Specifications</div>
+    <h2 class="display text-3xl sm:text-5xl text-ink mb-10" data-reveal>Engineering Benchmarks &amp; Parameters</h2>
+    
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+        <div class="p-5 rounded-2xl bg-paper/80 border border-ink/10">
+          <div class="eyebrow text-ink/60 mb-1">Final Iodine Value (IV)</div>
+          <div class="display text-xl sm:text-2xl text-ink font-bold">&lt; 1.0 (Triple-Pressed Stearic Grade)</div>
+        </div>
+        
+        <div class="p-5 rounded-2xl bg-paper/80 border border-ink/10">
+          <div class="eyebrow text-ink/60 mb-1">Titer / Melting Point</div>
+          <div class="display text-xl sm:text-2xl text-ink font-bold">55°C to 68°C depending on feedstock cut</div>
+        </div>
+        
+        <div class="p-5 rounded-2xl bg-paper/80 border border-ink/10">
+          <div class="eyebrow text-ink/60 mb-1">Reactor Material</div>
+          <div class="display text-xl sm:text-2xl text-ink font-bold">Solid SS316Ti / Hastelloy C276 for acid corrosion resistance</div>
+        </div>
+        
+        <div class="p-5 rounded-2xl bg-paper/80 border border-ink/10">
+          <div class="eyebrow text-ink/60 mb-1">Hydrogen Consumption</div>
+          <div class="display text-xl sm:text-2xl text-ink font-bold">Stoichiometric high-efficiency gas utilization</div>
+        </div>
+        
+    </div>
+  </div>
+</section>
+
+<section class="py-20 md:py-28 border-b border-ink/10">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="eyebrow text-brand mb-4">Process Architecture</div>
+    <h2 class="display text-3xl sm:text-5xl text-ink mb-12" data-reveal>Step-by-Step Processing Stages</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      
+        <div class="p-6 md:p-8 rounded-2xl border border-ink/10 bg-white hover:border-brand transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-brand bg-brand/10 px-2.5 py-1 rounded-md">Phase 01</span>
+            <span class="w-2 h-2 rounded-full bg-brand/40"></span>
+          </div>
+          <h3 class="display text-xl sm:text-2xl text-ink mb-2">Feed Preheating &amp; Drying</h3>
+          <p class="text-sm sm:text-base text-ink/75 leading-relaxed">Corrosion-resistant vacuum preheating of split distilled fatty acids to eliminate moisture and air.</p>
+        </div>
+        
+        <div class="p-6 md:p-8 rounded-2xl border border-ink/10 bg-white hover:border-brand transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-brand bg-brand/10 px-2.5 py-1 rounded-md">Phase 02</span>
+            <span class="w-2 h-2 rounded-full bg-brand/40"></span>
+          </div>
+          <h3 class="display text-xl sm:text-2xl text-ink mb-2">High-Pressure Catalytic Hydrogenation</h3>
+          <p class="text-sm sm:text-base text-ink/75 leading-relaxed">High-pressure autoclave (SS316Ti / Hastelloy) with specialized gas-sparging agitation and active nickel catalyst.</p>
+        </div>
+        
+        <div class="p-6 md:p-8 rounded-2xl border border-ink/10 bg-white hover:border-brand transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-brand bg-brand/10 px-2.5 py-1 rounded-md">Phase 03</span>
+            <span class="w-2 h-2 rounded-full bg-brand/40"></span>
+          </div>
+          <h3 class="display text-xl sm:text-2xl text-ink mb-2">Exothermic Heat Dissipation</h3>
+          <p class="text-sm sm:text-base text-ink/75 leading-relaxed">Internal cooling coil networks generating low-pressure steam from the intense hydrogenation reaction heat.</p>
+        </div>
+        
+        <div class="p-6 md:p-8 rounded-2xl border border-ink/10 bg-white hover:border-brand transition-colors">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-brand bg-brand/10 px-2.5 py-1 rounded-md">Phase 04</span>
+            <span class="w-2 h-2 rounded-full bg-brand/40"></span>
+          </div>
+          <h3 class="display text-xl sm:text-2xl text-ink mb-2">Hermetic Catalyst Filtration &amp; Recovery</h3>
+          <p class="text-sm sm:text-base text-ink/75 leading-relaxed">Enclosed pressure leaf filters recovering nickel catalyst for recycle, leaving clear hot stearic acid.</p>
+        </div>
+        
+    </div>
+  </div>
+</section>
+
+<section class="py-20 md:py-28 border-b border-ink/10 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-12">
+      
+      <div class="lg:col-span-6 space-y-8">
+        <div>
+          <div class="eyebrow text-brand mb-3">Feedstock Compatibility</div>
+          <h3 class="display text-2xl sm:text-4xl text-ink mb-6">Applicable Raw Materials</h3>
+          <ul class="space-y-1">
+            <li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✦</span><span>Tallow Fatty Acids</span></li><li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✦</span><span>Palm Fatty Acids (Distillate / Split)</span></li><li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✦</span><span>Distilled Oleic Acid Fractions</span></li><li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✦</span><span>Soya Fatty Acids</span></li>
+          </ul>
+        </div>
+
+        <div class="pt-6">
+          <div class="eyebrow text-brand mb-3">Target Outputs</div>
+          <h3 class="display text-2xl sm:text-4xl text-ink mb-6">Finished Products</h3>
+          <ul class="space-y-1">
+            <li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✔</span><span>High-Purity Stearic Acid (Rubber &amp; Cosmetic Grade)</span></li><li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✔</span><span>Hardened Oleochemicals</span></li><li class="flex items-center gap-3 py-2.5 border-b border-ink/10 text-sm sm:text-base"><span class="text-brand">✔</span><span>Industrial Palmitic / Stearic Cuts</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-paper rounded-3xl p-8 md:p-12 border border-ink/10 flex flex-col justify-between">
+        <div>
+          <div class="eyebrow text-brand mb-3">UNIMO Advantage</div>
+          <h3 class="display text-2xl sm:text-4xl text-ink mb-6">Why Choose Our Fatty Acid Hydrogenation Plants</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3 text-sm sm:text-base"><span class="w-6 h-6 rounded-full bg-brand/15 text-brand shrink-0 flex items-center justify-center font-bold text-xs mt-0.5">✦</span><span>Complete resistance to aggressive hot fatty acid corrosion</span></div><div class="flex items-start gap-3 text-sm sm:text-base"><span class="w-6 h-6 rounded-full bg-brand/15 text-brand shrink-0 flex items-center justify-center font-bold text-xs mt-0.5">✦</span><span>Exothermic energy generation for plant steam reduction</span></div><div class="flex items-start gap-3 text-sm sm:text-base"><span class="w-6 h-6 rounded-full bg-brand/15 text-brand shrink-0 flex items-center justify-center font-bold text-xs mt-0.5">✦</span><span>High-selectivity catalysts producing stable white flakes</span></div><div class="flex items-start gap-3 text-sm sm:text-base"><span class="w-6 h-6 rounded-full bg-brand/15 text-brand shrink-0 flex items-center justify-center font-bold text-xs mt-0.5">✦</span><span>Closed-loop catalyst recovery and safety containment</span></div>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-ink/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-ink">Turnkey Execution</div>
+            <div class="text-xs font-mono text-ink/60">From process P&amp;ID to commercial trial run</div>
+          </div>
+          <a href="#quoteSection" class="btn btn-dark mag">
+            <span>Enquire for This Plant</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="py-10 border-b border-ink/10 bg-paper">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <a href="service-inter-esterification.html" class="inline-flex items-center gap-3 text-ink/75 hover:text-brand font-semibold text-sm transition-colors">
+      <span>←</span>
+      <span>Previous: Inter-Esterification Plants</span>
+    </a>
+    <a href="services.html" class="btn btn-line mag text-xs font-mono">
+      <span>View All 14 Plants</span>
+    </a>
+    <a href="service-castor-oil-processing.html" class="inline-flex items-center gap-3 text-ink/75 hover:text-brand font-semibold text-sm transition-colors">
+      <span>Next: Castor Oil Processing &amp; Derivative Plants</span>
+      <span>→</span>
+    </a>
+  </div>
+</div>
+
+<section id="quoteSection" class="py-24 md:py-36 bg-ink text-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      
+      <div class="lg:col-span-5 space-y-6">
+        <div class="eyebrow text-brand flex items-center gap-3">
+          <span class="w-8 h-px bg-brand"></span>
+          Tailored Quotation
+        </div>
+        <h2 class="display text-4xl sm:text-6xl leading-tight">
+          Consult on Fatty Acid Hydrogenation Plants.
+        </h2>
+        <p class="text-white/75 text-base sm:text-lg leading-relaxed">
+          Provide your capacity requirements, location, and feedstock specifications. Our process engineering team will deliver a comprehensive proposal and P&amp;ID layout.
+        </p>
+        <div class="pt-6 border-t border-white/15 text-xs font-mono text-white/60 space-y-2">
+          <div>Direct Email: info@unimoprocess.com</div>
+          <div>Phone: +91 00000 00000</div>
+          <div>Turnkey Design · Fabrication · Commissioning</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md">
+        <form id="detailQuoteForm" class="space-y-6">
+          <input type="hidden" name="plant" value="Fatty Acid Hydrogenation Plants">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="eyebrow text-white/60 block mb-2" for="q_name">Your Name</label>
+              <input type="text" id="q_name" name="name" required placeholder="Full name">
+            </div>
+            <div>
+              <label class="eyebrow text-white/60 block mb-2" for="q_company">Company</label>
+              <input type="text" id="q_company" name="company" required placeholder="Company / Enterprise">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="eyebrow text-white/60 block mb-2" for="q_email">Email</label>
+              <input type="email" id="q_email" name="email" required placeholder="name@company.com">
+            </div>
+            <div>
+              <label class="eyebrow text-white/60 block mb-2" for="q_capacity">Target Capacity (TPD)</label>
+              <input type="text" id="q_capacity" name="capacity" placeholder="e.g. 200 TPD, 500 TPD">
+            </div>
+          </div>
+          <div>
+            <label class="eyebrow text-white/60 block mb-2" for="q_notes">Specific Technical Requirements</label>
+            <textarea id="q_notes" name="notes" rows="4" placeholder="Mention raw material quality, location, or utility availability..."></textarea>
+          </div>
+          <button type="submit" class="w-full btn bg-brand text-white hover:bg-orange-600 font-bold justify-center text-base py-4">
+            <span>Submit Proposal Request for Fatty Acid Hydrogenation Plants</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-ink text-white border-t border-white/15 py-16">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div class="md:col-span-5 space-y-4">
+        <div class="display text-3xl">UNIMO <span class="text-brand">PROCESS TECH</span></div>
+        <p class="text-sm text-white/70 max-w-sm leading-relaxed">
+          Leading engineering company specializing in turnkey processing plants for edible oil, oleochemical and renewable energy process technologies worldwide.
+        </p>
+      </div>
+      <div class="md:col-span-3 space-y-2 text-sm text-white/70">
+        <div class="eyebrow text-white/40 mb-3">All Services &amp; Plants</div>
+        <div><a href="services.html" class="hover:text-brand transition-colors">14 Plant Categories</a></div>
+        <div><a href="about.html" class="hover:text-brand transition-colors">About UNIMO</a></div>
+        <div><a href="index.html#process" class="hover:text-brand transition-colors">8-Step Methodology</a></div>
+      </div>
+      <div class="md:col-span-4 space-y-2 text-sm text-white/70">
+        <div class="eyebrow text-white/40 mb-3">Direct Contact</div>
+        <div>Office Address: City, State, Pin Code, India</div>
+        <div><a href="tel:+910000000000" class="hover:text-brand transition-colors">+91 00000 00000</a></div>
+        <div><a href="mailto:info@unimoprocess.com" class="hover:text-brand transition-colors">info@unimoprocess.com</a></div>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
+      <span>© <span id="yr"></span> UNIMO Process Tech Pvt. Ltd. All rights reserved.</span>
+      <span>ENGINEERING INNOVATION · QUALITY · RELIABILITY</span>
+      <a href="#top" class="hover:text-brand transition-colors">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  const splitWords = node => {
+    if (!node) return [];
+    const out = [];
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const words = c.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          words.forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w));
+            else {
+              const span = document.createElement('span'); span.className = 'w';
+              const inn = document.createElement('span'); inn.className = 'wi'; inn.textContent = w;
+              span.appendChild(inn); frag.appendChild(span); out.push(inn);
+            }
+          });
+          n.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    };
+    walk(node);
+    return out;
+  };
+
+  const heroWords = splitWords($('[data-hero]'));
+  $$('[data-reveal]').forEach(e => { e._w = splitWords(e); });
+
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return;
+    e.preventDefault();
+    closeMenu();
+    lenis ? lenis.scrollTo(t, { offset: id === '#top' ? 0 : -100, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  const menu = $('#menu'); let open = false;
+  function closeMenu() { if (!open) return; open = false; gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'power3.inOut', onComplete: () => menu.style.visibility = 'hidden' }); lenis && lenis.start(); }
+  $('#menuBtn').addEventListener('click', () => {
+    if (open) return closeMenu();
+    open = true; menu.style.visibility = 'visible'; lenis && lenis.stop();
+    gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .7, ease: 'power3.inOut' });
+    gsap.from(menu.children, { y: 60, opacity: 0, stagger: .06, duration: .7, delay: .25, ease: 'power3.out' });
+  });
+
+  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .2 } });
+
+  const nav = $('#nav'); let last = 0;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+    const y = s.scroll();
+    nav.classList.toggle('solid', y > 60);
+    nav.classList.toggle('hide', y > last && y > 300);
+    last = y;
+  } });
+
+  if (heroWords.length) {
+    gsap.to(heroWords, { y: 0, duration: 1.2, stagger: .06, ease: 'power4.out', delay: .1 });
+  }
+  $$('[data-fade]').forEach(e => {
+    gsap.to(e, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } });
+  });
+  $$('[data-reveal]').forEach(e => {
+    gsap.to(e._w, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: e, start: 'top 85%', once: true } });
+  });
+
+  const cur = $('#cursor');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const xTo = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    $$('a, button, input, textarea').forEach(e => {
+      e.addEventListener('mouseenter', () => cur.classList.add('big'));
+      e.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+    $$('.mag').forEach(b => {
+      const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      b.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
+  }
+
+  $('#detailQuoteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPlant: ${f.get('plant')}\nCapacity: ${f.get('capacity')}\n\nNotes:\n${f.get('notes')}`;
+    location.href = `mailto:info@unimoprocess.com?subject=${encodeURIComponent('Turnkey Quote: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
