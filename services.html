@@ -818,9 +818,15 @@ tailwind.config = {
             <span class="text-brand">✦</span>
             <span>Global Project Execution &amp; Overseas Commissioning</span>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-start gap-3">
             <span class="text-brand">✦</span>
-            <span>Direct Engineering Consult: info@unimoprocess.com</span>
+            <span>
+              UNIMO PROCESS TECH PRIVATE LIMITED<br>
+              Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu,<br>
+              Kallekkad Post, Palakkad, Kerala - 678006<br>
+              Direct Email: <a href="mailto:info.unimoprocesstech@gmail.com" class="hover:text-brand transition-colors">info.unimoprocesstech@gmail.com</a><br>
+              Mob: <a href="tel:+919159052879" class="hover:text-brand transition-colors">9159052879</a>
+            </span>
           </div>
         </div>
       </div>
@@ -897,10 +903,10 @@ tailwind.config = {
       </div>
       <div class="md:col-span-4 space-y-2 text-sm text-white/70">
         <div class="eyebrow text-white/40 mb-3">Headquarters</div>
-        <div>Office Address: City, State, Pin Code, India</div>
-        <div><a href="tel:+910000000000" class="hover:text-brand transition-colors">+91 00000 00000</a></div>
-        <div><a href="mailto:info@unimoprocess.com" class="hover:text-brand transition-colors">info@unimoprocess.com</a></div>
-        <div><a href="https://www.unimoprocess.com" target="_blank" rel="noopener" class="hover:text-brand transition-colors">www.unimoprocess.com</a></div>
+        <div class="font-medium text-white/90">UNIMO PROCESS TECH PRIVATE LIMITED</div>
+        <div class="leading-relaxed">Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu, Kallekkad Post, Palakkad, Kerala - 678006</div>
+        <div><a href="mailto:info.unimoprocesstech@gmail.com" class="hover:text-brand transition-colors">info.unimoprocesstech@gmail.com</a></div>
+        <div>Mob: <a href="tel:+919159052879" class="hover:text-brand transition-colors">9159052879</a></div>
       </div>
     </div>
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
@@ -1254,7 +1260,7 @@ tailwind.config = {
     e.preventDefault();
     const f = new FormData(e.target);
     const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPlant Selected: ${f.get('plant')}\n\nRequirements:\n${f.get('msg')}`;
-    location.href = `mailto:info@unimoprocess.com?subject=${encodeURIComponent('Plant Inquiry: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Plant Inquiry: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
   });
 
   $('#yr').textContent = new Date().getFullYear();

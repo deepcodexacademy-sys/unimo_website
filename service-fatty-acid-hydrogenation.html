@@ -309,8 +309,10 @@ tailwind.config = {
           Provide your capacity requirements, location, and feedstock specifications. Our process engineering team will deliver a comprehensive proposal and P&amp;ID layout.
         </p>
         <div class="pt-6 border-t border-white/15 text-xs font-mono text-white/60 space-y-2">
-          <div>Direct Email: info@unimoprocess.com</div>
-          <div>Phone: +91 00000 00000</div>
+          <div>UNIMO PROCESS TECH PRIVATE LIMITED</div>
+          <div>Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu,<br>Kallekkad Post, Palakkad, Kerala - 678006</div>
+          <div>Direct Email: <a href="mailto:info.unimoprocesstech@gmail.com" class="hover:text-brand transition-colors">info.unimoprocesstech@gmail.com</a></div>
+          <div>Mob: <a href="tel:+919159052879" class="hover:text-brand transition-colors">9159052879</a></div>
           <div>Turnkey Design · Fabrication · Commissioning</div>
         </div>
       </div>
@@ -372,9 +374,10 @@ tailwind.config = {
       </div>
       <div class="md:col-span-4 space-y-2 text-sm text-white/70">
         <div class="eyebrow text-white/40 mb-3">Direct Contact</div>
-        <div>Office Address: City, State, Pin Code, India</div>
-        <div><a href="tel:+910000000000" class="hover:text-brand transition-colors">+91 00000 00000</a></div>
-        <div><a href="mailto:info@unimoprocess.com" class="hover:text-brand transition-colors">info@unimoprocess.com</a></div>
+        <div class="font-medium text-white/90">UNIMO PROCESS TECH PRIVATE LIMITED</div>
+        <div class="leading-relaxed">Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu, Kallekkad Post, Palakkad, Kerala - 678006</div>
+        <div><a href="mailto:info.unimoprocesstech@gmail.com" class="hover:text-brand transition-colors">info.unimoprocesstech@gmail.com</a></div>
+        <div>Mob: <a href="tel:+919159052879" class="hover:text-brand transition-colors">9159052879</a></div>
       </div>
     </div>
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
@@ -490,7 +493,7 @@ tailwind.config = {
     e.preventDefault();
     const f = new FormData(e.target);
     const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPlant: ${f.get('plant')}\nCapacity: ${f.get('capacity')}\n\nNotes:\n${f.get('notes')}`;
-    location.href = `mailto:info@unimoprocess.com?subject=${encodeURIComponent('Turnkey Quote: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Turnkey Quote: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
   });
 
   $('#yr').textContent = new Date().getFullYear();
