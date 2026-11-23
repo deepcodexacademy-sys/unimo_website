@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Services &amp; Plants — UNIMO Process Tech</title>
-<meta name="description" content="Turnkey process plants for edible oil, oleochemical and renewable energy industries: design, engineering, manufacturing, installation and commissioning.">
+<title>Our Services — UNIMO Process Tech</title>
+<meta name="description" content="Comprehensive engineering, manufacturing, and turnkey project delivery for the process industries. From drawing board to running plant.">
 <link rel="icon" href="assets/logo.png">
+<script>
+if(location.hash){
+  if(location.hash.startsWith('#service-')){
+    location.replace('expertise.html#expertise-'+location.hash.slice(9));
+  }else if(location.hash.startsWith('#expertise-')||location.hash==='#plants'){
+    location.replace('expertise.html'+location.hash);
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,8 +40,8 @@ tailwind.config = {
 }
 </script>
 <style>
-  :root { --brand:#F96302; --ink:#0B1633; --paper:#F5F3EE; --jump-bar-height:64px; }
-  html { scroll-behavior: auto; scroll-padding-top: var(--jump-bar-height); }
+  :root { --brand:#F96302; --ink:#0B1633; --paper:#F5F3EE; }
+  html { scroll-behavior: auto; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
@@ -77,91 +86,6 @@ tailwind.config = {
 
   body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-
-  #sideNum { -webkit-text-stroke: 1.5px var(--ink); color: transparent; transition: color .4s, -webkit-text-stroke-color .4s; }
-  #sideNum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
-
-  .plant-jump {
-    position: sticky;
-    top: 0;
-    z-index: 55;
-    height: var(--jump-bar-height);
-    background: var(--paper);
-    border-bottom: 1px solid rgba(11,22,51,.14);
-    box-shadow: 0 8px 20px rgba(11,22,51,.08);
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    transition: opacity .3s, transform .3s, visibility 0s;
-  }
-  .plant-jump.is-hidden {
-    opacity: 0;
-    transform: translateY(-100%);
-    pointer-events: none;
-    visibility: hidden;
-    transition: opacity .3s, transform .3s, visibility 0s linear .3s;
-  }
-  .jump-track {
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    cursor: grab;
-    overscroll-behavior-x: contain;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  }
-  .jump-track::-webkit-scrollbar { display: none; }
-  .jump-track { scrollbar-width: none; -ms-overflow-style: none; }
-  .jump-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-  .jump-track.is-dragging .jump-link { cursor: grabbing; }
-  .jump-ticker, .jump-list {
-    display: flex;
-    flex: none;
-  }
-  .jump-ticker { width: max-content; }
-  .jump-list {
-    align-items: center;
-    gap: .5rem;
-    width: max-content;
-    padding-right: .5rem;
-  }
-  .jump-link {
-    flex: none;
-    white-space: nowrap;
-    border: 1px solid rgba(11,22,51,.2);
-    cursor: grab;
-    user-select: none;
-    -webkit-user-drag: none;
-    transition: color .2s, background-color .2s, border-color .2s, transform .2s;
-  }
-  .jump-link:hover { transform: translateY(-2px); border-color: var(--brand); }
-  .jump-link[aria-current="true"] { border-color: var(--brand); background: var(--brand); color: #fff; }
-  .jump-link[aria-current="true"]:hover { background: var(--brand); }
-  .jump-arrow {
-    display: grid;
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    place-items: center;
-    border: 1px solid rgba(11,22,51,.2);
-    border-radius: 9999px;
-    background: var(--paper);
-    color: var(--ink);
-    transition: color .2s, background-color .2s, border-color .2s;
-  }
-  .jump-arrow:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
-  .jump-arrow:focus-visible, .jump-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee { animation: none; }
-    .jump-track { scroll-snap-type: x proximity; }
-    .jump-link { scroll-snap-align: start; }
-  }
-  @media (max-width: 767px) {
-    :root { --jump-bar-height: 56px; }
-    .jump-label { display: none; }
-    .jump-link { padding: .4rem .65rem; font-size: 10px; }
-    .jump-arrow { width: 1.75rem; height: 1.75rem; }
-  }
 </style>
 </head>
 <body class="antialiased overflow-x-hidden">
@@ -175,18 +99,15 @@ tailwind.config = {
       <img src="assets/logo.png" alt="UNIMO" class="h-12 w-auto">
     </a>
     <nav class="hidden lg:flex items-center gap-9 text-sm font-medium">
-      <a class="navlink" href="index.html">Home</a>
       <a class="navlink" href="about.html">About</a>
-      <a class="navlink" href="index.html#expertise">Expertise</a>
       <a class="navlink text-brand font-semibold flex items-center gap-2" href="services.html" aria-current="page">
-        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Services
+        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Our Services
       </a>
-      <a class="navlink" href="index.html#process">Process</a>
-      <a class="navlink" href="index.html#industries">Industries</a>
-      <a class="navlink" href="index.html#location">Location</a>
+      <a class="navlink" href="expertise.html">Expertise</a>
+      <a class="navlink" href="index.html#contact">Contact</a>
     </nav>
     <div class="flex items-center gap-3">
-      <a href="#consultation" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
+      <a href="index.html#contact" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="lg:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Open menu">
         <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
       </button>
@@ -195,14 +116,11 @@ tailwind.config = {
 </header>
 
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
-  <a href="index.html" class="py-2">Home</a>
+  <!-- <a href="index.html" class="py-2">Home</a> -->
   <a href="about.html" class="py-2">About</a>
-  <a href="index.html#expertise" class="py-2">Expertise</a>
-  <a href="services.html" class="py-2 text-brand" aria-current="page">Services &amp; Plants</a>
-  <a href="index.html#process" class="py-2">Process</a>
-  <a href="index.html#industries" class="py-2">Industries</a>
-  <a href="index.html#location" class="py-2">Location</a>
-  <a href="#consultation" class="py-2 text-brand">Get a Quote</a>
+  <a href="services.html" class="py-2 text-brand" aria-current="page">Our Services</a>
+  <a href="expertise.html" class="py-2">Expertise</a>
+  <a href="index.html#contact" class="py-2">Contact</a>
 </div>
 
 <main id="top">
@@ -217,22 +135,22 @@ tailwind.config = {
     <div class="grid lg:grid-cols-12 gap-8 items-end">
       <div class="lg:col-span-8">
         <h1 class="display text-[13vw] sm:text-[9vw] md:text-[6.8vw] lg:text-[6.2vw] text-ink leading-[0.96]" data-hero>
-          Our Services &amp; Plants.
+          Our Services.
         </h1>
       </div>
       <div class="lg:col-span-4" data-fade>
         <p class="text-base md:text-lg text-ink/75 leading-relaxed">
-          Turnkey process plants for the edible oil, oleochemical and renewable energy industries: design, engineering, manufacturing, installation and commissioning.
+          From concept and design through precision manufacturing and full-scale commissioning, we provide complete, integrated engineering services under one roof.
         </p>
       </div>
     </div>
 
     <div class="mt-10 flex flex-wrap gap-3" data-fade>
-      <a href="#plants" class="btn btn-dark mag">
-        <span>Explore 14 Plants</span>
+      <a href="#services-list" class="btn btn-dark mag">
+        <span>Explore Services</span>
         <span aria-hidden="true">↓</span>
       </a>
-      <a href="#consultation" class="btn btn-line mag">
+      <a href="index.html#contact" class="btn btn-line mag">
         <span>Request Turnkey Proposal</span>
         <span aria-hidden="true">→</span>
       </a>
@@ -242,554 +160,266 @@ tailwind.config = {
   <div class="relative mt-16 border-t border-ink/15 overflow-hidden py-4 bg-white/50" data-fade>
     <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
       <div class="flex items-center gap-8 pr-8" id="mq1">
-        <span>Edible Oil Refineries</span><i class="text-brand not-italic">✦</i>
-        <span>Solvent Extraction</span><i class="text-brand not-italic">✦</i>
-        <span>Oil Milling</span><i class="text-brand not-italic">✦</i>
-        <span>Biodiesel Production</span><i class="text-brand not-italic">✦</i>
-        <span>Fat Splitting &amp; Distillation</span><i class="text-brand not-italic">✦</i>
-        <span>Glycerine Purification</span><i class="text-brand not-italic">✦</i>
-        <span>Dry &amp; Miscella Fractionation</span><i class="text-brand not-italic">✦</i>
-        <span>Castor Oil Derivatives</span><i class="text-brand not-italic">✦</i>
+        <span>Process Design &amp; Engineering</span><i class="text-brand not-italic">✦</i>
+        <span>Equipment Manufacturing</span><i class="text-brand not-italic">✦</i>
+        <span>Turnkey Project Execution</span><i class="text-brand not-italic">✦</i>
+        <span>P&amp;ID Development</span><i class="text-brand not-italic">✦</i>
+        <span>Pressure Vessels &amp; Reactors</span><i class="text-brand not-italic">✦</i>
+        <span>Site Commissioning</span><i class="text-brand not-italic">✦</i>
       </div>
     </div>
   </div>
 </section>
 
-<section id="plants" class="relative pb-20 md:pb-28">
-  <div class="plant-jump is-hidden" id="plantJump">
-    <div class="mx-auto max-w-[1440px] h-full px-5 md:px-10 flex items-center gap-3">
-      <span class="jump-label eyebrow text-brand shrink-0">Jump to a plant</span>
-      <button type="button" class="jump-arrow" data-jump-direction="-1" aria-label="Scroll plants left">←</button>
-      <nav class="jump-track flex-1 py-1" id="jumpTrack" aria-label="Jump to a plant">
-        <div class="jump-ticker" id="jumpTicker">
-          <div class="jump-list" id="jumpList">
-            <a href="#service-vegetable-oil-refining" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Vegetable Oil Refining Plants</a>
-            <a href="#service-solvent-extraction" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Solvent Extraction Plants</a>
-            <a href="#service-oil-milling" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Oil Milling Plants</a>
-            <a href="#service-biodiesel" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Biodiesel Plants</a>
-            <a href="#service-hydrogenation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Hydrogenation Plants</a>
-            <a href="#service-fat-splitting" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fat Splitting Plants</a>
-            <a href="#service-fatty-acid-distillation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fatty Acid Distillation Plants</a>
-            <a href="#service-glycerine-recovery" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Glycerine Recovery Plants</a>
-            <a href="#service-winterization-dewaxing" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Winterization &amp; Dewaxing Plants</a>
-            <a href="#service-dry-fractionation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Dry Fractionation Plants</a>
-            <a href="#service-miscella-fractionation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Miscella Fractionation Plants</a>
-            <a href="#service-inter-esterification" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Inter-Esterification Plants</a>
-            <a href="#service-fatty-acid-hydrogenation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fatty Acid Hydrogenation Plants</a>
-            <a href="#service-castor-oil-processing" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Castor Oil Processing &amp; Derivative Plants</a>
+<section id="services-list" class="relative py-20 md:py-28">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 space-y-12">
+
+    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
+      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">01</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Engineering Discipline</span>
+            </div>
+            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+              Process Design &amp; Engineering
+            </h2>
           </div>
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
+            End-to-end design solutions backed by rigorous chemical engineering principles, thermodynamic modeling, and precision simulation. We engineer optimized mass and energy balances that minimize utility footprints and maximize operational yields.
+          </p>
         </div>
-      </nav>
-      <button type="button" class="jump-arrow" data-jump-direction="1" aria-label="Scroll plants right">→</button>
-    </div>
-  </div>
 
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 pt-20 md:pt-28">
-    <div class="grid md:grid-cols-12 gap-10">
-      
-      <aside class="hidden md:block md:col-span-3" aria-hidden="true">
-        <div class="sticky top-[180px]">
-          <div id="sideNum" class="display text-[clamp(90px,10vw,160px)] leading-none text-brand">01</div>
-          <div class="eyebrow mt-3 text-ink/60">of 14 turnkey plant types</div>
-          <div class="mt-6 flex items-center gap-3">
-            <svg id="sideGear" viewBox="-60 -60 120 120" class="w-14 text-brand" fill="none" stroke="currentColor" stroke-width="2">
-              <circle r="46" stroke="currentColor" stroke-dasharray="7 7"/>
-              <circle r="18" fill="currentColor" fill-opacity="0.15"/>
-              <circle r="6" fill="currentColor"/>
-            </svg>
-            <div class="text-xs font-mono text-ink/70 leading-tight">
-              Concept to<br>Commissioning
-            </div>
-          </div>
-          <div class="mt-10 pt-6 border-t border-ink/10 text-xs font-mono text-ink/60 space-y-2">
-            <div>Complete Project Responsibility</div>
-            <div>International Quality Benchmarks</div>
-            <div>Energy-Efficient Engineering</div>
-          </div>
+        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
+          <div class="eyebrow text-brand mb-4">Core Deliverables &amp; Scope</div>
+          <ul class="space-y-4 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+            <li class="pt-2 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">01</span>
+              <div>
+                <span class="font-bold text-ink">Process design</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Thermodynamic simulation, mass &amp; energy balances, material flow optimization.</p>
+              </div>
+            </li>
+            <li class="pt-3 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">02</span>
+              <div>
+                <span class="font-bold text-ink">Plant layout</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Optimized spatial zoning, equipment arrangement, safe egress, maintenance clearance.</p>
+              </div>
+            </li>
+            <li class="pt-3 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">03</span>
+              <div>
+                <span class="font-bold text-ink">P&amp;ID development</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Comprehensive instrumentation diagrams, process control philosophy, interlock matrices.</p>
+              </div>
+            </li>
+            <li class="pt-3 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">04</span>
+              <div>
+                <span class="font-bold text-ink">3D engineering</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Full 3D CAD modeling, clash detection, automated piping isometric extractions.</p>
+              </div>
+            </li>
+            <li class="pt-3 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">05</span>
+              <div>
+                <span class="font-bold text-ink">Utility design</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Steam, cooling water, compressed air, thermal fluid and vacuum distribution systems.</p>
+              </div>
+            </li>
+          </ul>
         </div>
-      </aside>
-
-      <div class="md:col-span-9 space-y-8" id="plantsList">
-        
-        <article id="service-vegetable-oil-refining" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="1">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">01</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 01 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Vegetable Oil Refining Plants
-              </h2>
-            </div>
-            <a href="service-vegetable-oil-refining.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Complete refining lines (degumming, neutralization, bleaching, deodorization) that turn crude oil into clean, stable, edible-grade oil. Available as batch, semi-continuous, or fully continuous plants, in physical or chemical refining configurations.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Batch</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Semi-continuous</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Continuous</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Physical refining</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Chemical refining</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-vegetable-oil-refining.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="2">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">02</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 02 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Solvent Extraction Plants
-              </h2>
-            </div>
-            <a href="service-solvent-extraction.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Turnkey plants that recover oil from oilseeds and oil cakes using food-grade hexane, with high yield and very low residual oil in the meal. Designed for efficient solvent recovery, safety, and low steam and power consumption.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Oilseeds</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Oil cakes</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High yield</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Solvent recovery</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-solvent-extraction.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="3">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">03</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 03 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Oil Milling Plants
-              </h2>
-            </div>
-            <a href="service-oil-milling.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Seed cleaning, conditioning, and mechanical pressing systems for extracting oil with expellers. Suitable for stand-alone mills or as pre-pressing ahead of solvent extraction.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Seed cleaning</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Conditioning</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Expeller pressing</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pre-pressing</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-oil-milling.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="4">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">04</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 04 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Biodiesel Plants
-              </h2>
-            </div>
-            <a href="service-biodiesel.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that convert vegetable oils, used cooking oil, and fatty acid feedstocks into biodiesel (FAME) through esterification and transesterification. Include methanol recovery and product purification to meet fuel quality standards.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Esterification</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Transesterification</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Methanol recovery</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">FAME</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-biodiesel.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="5">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">05</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 05 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Hydrogenation Plants
-              </h2>
-            </div>
-            <a href="service-hydrogenation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Systems that harden liquid oils into semi-solid and solid fats using hydrogen and a catalyst. Used to produce vanaspati, margarine, and bakery fats with controlled melting properties.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Vanaspati</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Margarine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Bakery fats</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-hydrogenation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="6">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">06</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 06 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fat Splitting Plants
-              </h2>
-            </div>
-            <a href="service-fat-splitting.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            High-pressure, continuous hydrolysis plants that split fats and oils into fatty acids and sweet water (glycerine). A core process for oleochemical production.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High pressure</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Continuous hydrolysis</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Fatty acids</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Sweet water</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fat-splitting.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-fatty-acid-distillation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="7">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">07</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 07 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fatty Acid Distillation Plants
-              </h2>
-            </div>
-            <a href="service-fatty-acid-distillation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Vacuum distillation systems that separate and purify fatty acids into specific grades and fractions. Built for high purity, good color quality, and energy-efficient heat recovery.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Vacuum distillation</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High purity</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Heat recovery</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fatty-acid-distillation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-glycerine-recovery" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="8">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">08</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 08 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Glycerine Recovery Plants
-              </h2>
-            </div>
-            <a href="service-glycerine-recovery.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that concentrate and purify glycerine from sweet water produced in fat splitting and biodiesel. Output ranges from crude to refined, pharmaceutical-grade glycerine.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Crude glycerine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Refined glycerine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pharma grade</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-glycerine-recovery.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-winterization-dewaxing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="9">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">09</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 09 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Winterization &amp; Dewaxing Plants
-              </h2>
-            </div>
-            <a href="service-winterization-dewaxing.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Chilling and filtration systems that remove waxes and high-melting components, so oils stay clear at low temperatures. Commonly used for sunflower, rice bran, and cottonseed oils.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Sunflower oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Rice bran oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Cottonseed oil</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-winterization-dewaxing.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-dry-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="10">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">10</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 10 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Dry Fractionation Plants
-              </h2>
-            </div>
-            <a href="service-dry-fractionation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Solvent-free separation of oils such as palm into liquid (olein) and solid (stearin) fractions by controlled crystallization. A cost-effective way to create higher-value products with different melting profiles.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Solvent-free</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Olein</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stearin</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Palm oil</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-dry-fractionation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-miscella-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="11">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">11</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 11 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Miscella Fractionation Plants
-              </h2>
-            </div>
-            <a href="service-miscella-fractionation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Fractionation of oil dissolved in solvent (miscella) to separate waxes and high-melting fractions directly during extraction. Improves oil quality early in the process and reduces downstream refining load.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Wax removal</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Early quality gain</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lower refining load</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-miscella-fractionation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-inter-esterification" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="12">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">12</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 12 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Inter-Esterification Plants
-              </h2>
-            </div>
-            <a href="service-inter-esterification.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that rearrange fatty acids within the oil to get the desired texture and melting behavior without trans fats. Used to make margarine, shortening, and specialty fats.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">No trans fats</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Margarine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Shortening</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Specialty fats</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-inter-esterification.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-fatty-acid-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="13">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">13</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 13 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fatty Acid Hydrogenation Plants
-              </h2>
-            </div>
-            <a href="service-fatty-acid-hydrogenation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Systems that saturate fatty acids to produce stable, high-melting products such as stearic acid. Used in soaps, cosmetics, lubricants, and other industrial applications.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stearic acid</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Soaps</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Cosmetics</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lubricants</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fatty-acid-hydrogenation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
-        <article id="service-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="14">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">14</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 14 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Castor Oil Processing &amp; Derivative Plants
-              </h2>
-            </div>
-            <a href="service-castor-oil-processing.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            End-to-end processing of castor seed into refined oil and value-added derivatives such as hydrogenated castor oil and 12-hydroxystearic acid. Serves the lubricant, coating, cosmetic, and pharmaceutical industries.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Refined castor oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Hydrogenated castor oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">12-HSA</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lubricants</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Coatings</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pharma</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-castor-oil-processing.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </article>
-        
       </div>
 
-    </div>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Process design</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Plant layout</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">P&amp;ID development</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">3D engineering</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Utility design</span>
+        </div>
+        <a href="index.html#contact" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
+          <span>Inquire about Engineering</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
+      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">02</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Manufacturing Excellence</span>
+            </div>
+            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+              Manufacturing of Process Equipment
+            </h2>
+          </div>
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
+            High-precision in-house fabrication conforming to strict international codes and pressure vessel standards. We manufacture critical process equipment engineered for extreme pressure, vacuum, corrosive chemicals, and high-temperature service.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
+          <div class="eyebrow text-brand mb-4">Core Equipment Portfolio</div>
+          <ul class="space-y-3.5 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+            <li class="pt-2 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">01</span>
+              <div>
+                <span class="font-bold text-ink">Pressure vessels</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Engineered to ASME Section VIII standards for high pressure and full vacuum service.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">02</span>
+              <div>
+                <span class="font-bold text-ink">Reactors</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Jacketed, limpet coil, high-shear agitated reactors and hydrogenators.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">03</span>
+              <div>
+                <span class="font-bold text-ink">Heat exchangers</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Shell &amp; tube, economizers, multi-pass condensers and reboilers.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">04</span>
+              <div>
+                <span class="font-bold text-ink">Storage tanks</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Atmospheric, blanketed, and thermal-jacketed bulk liquid storage silos.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">05</span>
+              <div>
+                <span class="font-bold text-ink">Columns</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Distillation columns, stripping towers, scrubbers and structured packing columns.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">06</span>
+              <div>
+                <span class="font-bold text-ink">Process equipment</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Bleachers, deodorizing trays, crystallizers, separators and extractors.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">07</span>
+              <div>
+                <span class="font-bold text-ink">Stainless steel fabrication</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Specialized welding and fabrication in SS304, SS316L, and high-nickel alloys.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pressure vessels</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Reactors</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Heat exchangers</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Storage tanks</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Columns</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Process equipment</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stainless steel fabrication</span>
+        </div>
+        <a href="index.html#contact" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
+          <span>Inquire about Equipment</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
+      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">03</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Turnkey Delivery</span>
+            </div>
+            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+              Turnkey Project Execution
+            </h2>
+          </div>
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
+            Single-point turnkey accountability across every stage of the lifecycle. We manage procurement, equipment logistics, site erection, electrical integration, commissioning, and handover with stringent milestone adherence.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
+          <div class="eyebrow text-brand mb-4">Turnkey Lifecycle Scope</div>
+          <ul class="space-y-3.5 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+            <li class="pt-2 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">01</span>
+              <div>
+                <span class="font-bold text-ink">Turnkey project management</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Total project governance, timeline coordination, vendor alignment, and budget oversight.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">02</span>
+              <div>
+                <span class="font-bold text-ink">Equipment supply</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Complete skid-mounted and shop-tested machinery delivery with full certification.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">03</span>
+              <div>
+                <span class="font-bold text-ink">Site installation</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Heavy mechanical erection, structural alignment, piping, and electrical integration.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">04</span>
+              <div>
+                <span class="font-bold text-ink">Commissioning</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Dry/wet trials, utility synchronization, performance run tests, and throughput verification.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">05</span>
+              <div>
+                <span class="font-bold text-ink">Operator training</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Standard operating procedures, emergency shutdown drills, and control room training.</p>
+              </div>
+            </li>
+            <li class="pt-2.5 flex items-start gap-3">
+              <span class="text-brand font-mono text-sm mt-1">06</span>
+              <div>
+                <span class="font-bold text-ink">After-sales support</span>
+                <p class="text-sm font-normal text-ink/70 mt-0.5">Lifecycle technical assistance, scheduled inspections, spare parts supply, and audits.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Turnkey project management</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Equipment supply</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Site installation</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Commissioning</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Operator training</span>
+          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">After-sales support</span>
+        </div>
+        <a href="index.html#contact" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
+          <span>Inquire about Turnkey Execution</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -800,13 +430,13 @@ tailwind.config = {
       <div class="lg:col-span-6 space-y-6">
         <div class="eyebrow text-brand flex items-center gap-3">
           <span class="w-8 h-px bg-brand"></span>
-          Turnkey Plant Inquiry
+          Turnkey Services Inquiry
         </div>
         <h2 class="display text-4xl sm:text-6xl md:text-7xl leading-tight" data-reveal>
-          Need a plant for your process?
+          Need engineering or turnkey execution?
         </h2>
         <p class="text-lg md:text-xl text-white/75 leading-relaxed max-w-xl">
-          Tell us your feedstock and capacity. We will propose the right turnkey solution with custom process simulation, 3D plant engineering, and guaranteed yield.
+          Whether you need comprehensive process design, customized equipment fabrication, or complete turnkey plant delivery, discuss your scope with our engineering specialists.
         </p>
 
         <div class="pt-8 border-t border-white/15 space-y-4 font-mono text-sm text-white/70">
@@ -832,7 +462,7 @@ tailwind.config = {
       </div>
 
       <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md">
-        <form id="plantInquiryForm" class="space-y-6">
+        <form id="serviceInquiryForm" class="space-y-6">
           <div>
             <label class="eyebrow text-white/60 block mb-2" for="inq_name">Your Name</label>
             <input type="text" id="inq_name" name="name" required placeholder="Full name">
@@ -848,31 +478,19 @@ tailwind.config = {
             </div>
           </div>
           <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_plant">Plant Type of Interest</label>
-            <select id="inq_plant" name="plant" class="bg-ink text-white border-b border-white/25 py-3 w-full">
-              <option value="General Inquiry">Select a Plant Configuration</option>
-              <option value="Vegetable Oil Refining Plants">01. Vegetable Oil Refining Plants</option>
-              <option value="Solvent Extraction Plants">02. Solvent Extraction Plants</option>
-              <option value="Oil Milling Plants">03. Oil Milling Plants</option>
-              <option value="Biodiesel Plants">04. Biodiesel Plants</option>
-              <option value="Hydrogenation Plants">05. Hydrogenation Plants</option>
-              <option value="Fat Splitting Plants">06. Fat Splitting Plants</option>
-              <option value="Fatty Acid Distillation Plants">07. Fatty Acid Distillation Plants</option>
-              <option value="Glycerine Recovery Plants">08. Glycerine Recovery Plants</option>
-              <option value="Winterization &amp; Dewaxing Plants">09. Winterization &amp; Dewaxing Plants</option>
-              <option value="Dry Fractionation Plants">10. Dry Fractionation Plants</option>
-              <option value="Miscella Fractionation Plants">11. Miscella Fractionation Plants</option>
-              <option value="Inter-Esterification Plants">12. Inter-Esterification Plants</option>
-              <option value="Fatty Acid Hydrogenation Plants">13. Fatty Acid Hydrogenation Plants</option>
-              <option value="Castor Oil Processing &amp; Derivative Plants">14. Castor Oil Processing &amp; Derivative Plants</option>
+            <label class="eyebrow text-white/60 block mb-2" for="inq_service">Service Area</label>
+            <select id="inq_service" name="service" required class="cursor-pointer text-white">
+              <option value="Process Design & Engineering" class="bg-ink text-white">Process Design &amp; Engineering</option>
+              <option value="Manufacturing of Process Equipment" class="bg-ink text-white">Manufacturing of Process Equipment</option>
+              <option value="Turnkey Project Execution" class="bg-ink text-white">Turnkey Project Execution</option>
             </select>
           </div>
           <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_msg">Feedstock, Capacity &amp; Project Requirements</label>
-            <textarea id="inq_msg" name="msg" rows="4" required placeholder="e.g. 500 TPD Soybean Oil Extraction &amp; Refining in Gujarat / Overseas..."></textarea>
+            <label class="eyebrow text-white/60 block mb-2" for="inq_msg">Project Requirements</label>
+            <textarea id="inq_msg" name="msg" rows="4" required placeholder="Describe your process requirements, capacity, equipment scope, or timeline..."></textarea>
           </div>
-          <button type="submit" class="w-full btn bg-brand text-white hover:bg-orange-600 font-bold justify-center text-base py-4">
-            <span>Send Turnkey Plant Inquiry</span>
+          <button type="submit" class="btn btn-line w-full justify-center !text-white !border-white/30 hover:!border-brand hover:!bg-brand">
+            <span>Submit Service Inquiry</span>
             <span aria-hidden="true">→</span>
           </button>
         </form>
@@ -884,363 +502,82 @@ tailwind.config = {
 
 </main>
 
-<footer class="bg-ink text-white border-t border-white/15 py-16">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-      <div class="md:col-span-5 space-y-4">
-        <div class="display text-3xl">UNIMO <span class="text-brand">PROCESS TECH</span></div>
-        <p class="text-sm text-white/70 max-w-sm leading-relaxed">
-          Leading engineering company specializing in turnkey processing plants for edible oil, oleochemical and renewable energy process technologies worldwide.
-        </p>
-      </div>
-      <div class="md:col-span-3 space-y-2 text-sm text-white/70">
-        <div class="eyebrow text-white/40 mb-3">Quick Navigation</div>
-        <div><a href="index.html" class="hover:text-brand transition-colors">Home</a></div>
-        <div><a href="about.html" class="hover:text-brand transition-colors">About Us</a></div>
-        <div><a href="services.html" class="text-brand font-medium">Services &amp; Plants</a></div>
-        <div><a href="index.html#expertise" class="hover:text-brand transition-colors">Expertise</a></div>
-        <div><a href="index.html#process" class="hover:text-brand transition-colors">8-Step Process</a></div>
-      </div>
-      <div class="md:col-span-4 space-y-2 text-sm text-white/70">
-        <div class="eyebrow text-white/40 mb-3">Headquarters</div>
-        <div class="font-medium text-white/90">UNIMO PROCESS TECH PRIVATE LIMITED</div>
-        <div class="leading-relaxed">Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu, Kallekkad Post, Palakkad, Kerala - 678006</div>
-        <div><a href="mailto:info.unimoprocesstech@gmail.com" class="hover:text-brand transition-colors">info.unimoprocesstech@gmail.com</a></div>
-        <div>Mob: <a href="tel:+919159052879" class="hover:text-brand transition-colors">9159052879</a></div>
-      </div>
-    </div>
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
+<footer class="bg-ink text-white border-t border-white/10 py-12">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono text-white/60">
+    <div class="flex items-center gap-4">
+      <img src="assets/logo.png" alt="UNIMO" class="h-8 w-auto">
       <span>© <span id="yr"></span> UNIMO Process Tech Pvt. Ltd. All rights reserved.</span>
-      <span>ENGINEERING INNOVATION · QUALITY · RELIABILITY</span>
-      <a href="#top" class="hover:text-brand transition-colors">Back to top ↑</a>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="about.html" class="hover:text-brand transition-colors">About</a>
+      <a href="services.html" class="text-brand font-medium">Our Services</a>
+      <a href="expertise.html" class="hover:text-brand transition-colors">Expertise</a>
+      <a href="index.html#contact" class="hover:text-brand transition-colors">Contact</a>
     </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 (() => {
-  gsap.registerPlugin(ScrollTrigger);
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => Array.from(p.querySelectorAll(s));
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-
-  const splitWords = node => {
-    if (!node) return [];
-    const out = [];
-    const walk = n => {
-      [...n.childNodes].forEach(c => {
-        if (c.nodeType === 3) {
-          const words = c.textContent.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          words.forEach(w => {
-            if (!w) return;
-            if (/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w));
-            else {
-              const span = document.createElement('span'); span.className = 'w';
-              const inn = document.createElement('span'); inn.className = 'wi'; inn.textContent = w;
-              span.appendChild(inn); frag.appendChild(span); out.push(inn);
-            }
-          });
-          n.replaceChild(frag, c);
-        } else if (c.nodeType === 1) walk(c);
-      });
-    };
-    walk(node);
-    return out;
-  };
-
-  const heroWords = splitWords($('[data-hero]'));
-  $$('[data-reveal]').forEach(e => { e._w = splitWords(e); });
-
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+    lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
   }
 
-  document.addEventListener('click', e => {
-    const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    const id = a.getAttribute('href'); if (id.length < 2) return;
-    const t = $(id); if (!t) return;
-    e.preventDefault();
-    closeMenu();
-    if (a.classList.contains('jump-link')) {
-      pauseTicker();
-      const jumpOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jump-bar-height'));
-      const centerJumpLink = () => {
-        const trackRect = jumpTrack.getBoundingClientRect();
-        const currentScroll = jumpTrack.scrollLeft;
-        const maxScroll = jumpTrack.scrollWidth - jumpTrack.clientWidth;
-        const centeredLink = jumpLinks
-          .filter(link => link.getAttribute('href') === id)
-          .map(link => {
-            const rect = link.getBoundingClientRect();
-            const targetScroll = currentScroll + rect.left - trackRect.left + rect.width / 2 - jumpTrack.clientWidth / 2;
-            return { link, targetScroll };
-          })
-          .filter(item => item.targetScroll >= 0 && item.targetScroll <= maxScroll)
-          .sort((left, right) => Math.abs(left.targetScroll - currentScroll) - Math.abs(right.targetScroll - currentScroll))[0];
-        if (!centeredLink) return;
-        const root = document.documentElement;
-        const scrollPaddingTop = root.style.scrollPaddingTop;
-        root.style.scrollPaddingTop = '0px';
-        try {
-          centeredLink.link.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-        } finally {
-          root.style.scrollPaddingTop = scrollPaddingTop;
-        }
-      };
-      if (lenis) {
-        lenis.scrollTo(t, { offset: -jumpOffset, duration: 1.4, onComplete: centerJumpLink });
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lastY = 0;
+  const nav = $('#nav');
+  addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('solid', y > 40);
+    if (y > 320 && y > lastY && !menuOpen) {
+      nav.classList.add('hide');
+    } else {
+      nav.classList.remove('hide');
+    }
+    lastY = y;
+    const progress = y / (document.documentElement.scrollHeight - innerHeight);
+    $('#progress').style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+  }, { passive: true });
+
+  let menuOpen = false;
+  const menu = $('#menu');
+  const menuBtn = $('#menuBtn');
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      if (menuOpen) {
+        menu.style.visibility = 'visible';
+        gsap.to(menu, { clipPath: 'inset(0 0 0% 0)', duration: .6, ease: 'power4.inOut' });
       } else {
-        t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        centerJumpLink();
-      }
-      return;
-    }
-    lenis ? lenis.scrollTo(t, { offset: id === '#top' ? 0 : -72, duration: 1.4 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  });
-
-  const menu = $('#menu'); let open = false;
-  function closeMenu() { if (!open) return; open = false; gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'power3.inOut', onComplete: () => menu.style.visibility = 'hidden' }); lenis && lenis.start(); }
-  $('#menuBtn').addEventListener('click', () => {
-    if (open) return closeMenu();
-    open = true; menu.style.visibility = 'visible'; lenis && lenis.stop();
-    gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .7, ease: 'power3.inOut' });
-    gsap.from(menu.children, { y: 60, opacity: 0, stagger: .06, duration: .7, delay: .25, ease: 'power3.out' });
-  });
-
-  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .2 } });
-
-  const nav = $('#nav'); let last = 0;
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
-    const y = s.scroll();
-    nav.classList.toggle('solid', y > 60);
-    nav.classList.toggle('hide', y > last && y > 300);
-    last = y;
-  } });
-
-  if (heroWords.length) {
-    gsap.to(heroWords, { y: 0, duration: 1.2, stagger: .06, ease: 'power4.out', delay: .1 });
-  }
-  $$('[data-fade]').forEach(e => {
-    gsap.to(e, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } });
-  });
-
-  $$('[data-reveal]').forEach(e => {
-    gsap.to(e._w, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: e, start: 'top 85%', once: true } });
-  });
-
-  const plantCards = $$('.plant-card');
-  const sideNum = $('#sideNum');
-  const sideGear = $('#sideGear');
-  const jumpTrack = $('#jumpTrack');
-  const jumpList = $('#jumpList');
-  const jumpTicker = $('#jumpTicker');
-  const plantJump = $('#plantJump');
-
-  const duplicateJumpList = jumpList.cloneNode(true);
-  duplicateJumpList.removeAttribute('id');
-  duplicateJumpList.setAttribute('aria-hidden', 'true');
-  duplicateJumpList.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-  jumpTicker.appendChild(duplicateJumpList);
-
-  const jumpLinks = $$('.jump-link');
-  jumpLinks.forEach(link => { link.draggable = false; });
-  const jumpObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const currentHref = '#' + entry.target.id;
-      jumpLinks.forEach(link => {
-        if (link.getAttribute('href') === currentHref) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-  plantCards.forEach(card => jumpObserver.observe(card));
-
-  let plantsInView = false;
-  let inquiryInView = false;
-  const plantsObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.target.id === 'plants') plantsInView = entry.isIntersecting;
-      if (entry.target.id === 'consultation') inquiryInView = entry.isIntersecting;
-    });
-    plantJump.classList.toggle('is-hidden', !plantsInView || inquiryInView);
-  }, { threshold: 0 });
-  plantsObserver.observe($('#plants'));
-  plantsObserver.observe($('#consultation'));
-
-  let interactionUntil = 0;
-  let hovering = false;
-  let focused = false;
-  let touching = false;
-  let dragging = false;
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-  let dragPointerId = null;
-  let dragged = false;
-  let ignoreNextChipClick = false;
-  let tabVisible = !document.hidden;
-
-  function pauseTicker() {
-    interactionUntil = performance.now() + 2000;
-  }
-
-  function tickerPaused() {
-    return reduce || !plantsInView || inquiryInView || !tabVisible || hovering || focused || touching || dragging || performance.now() < interactionUntil;
-  }
-
-  function normalizeTickerScroll() {
-    const halfWidth = jumpTicker.scrollWidth / 2;
-    if (halfWidth > 0 && jumpTrack.scrollLeft >= halfWidth) jumpTrack.scrollLeft -= halfWidth;
-  }
-
-  function animateTicker() {
-    if (!tickerPaused()) {
-      const previousScroll = jumpTrack.scrollLeft;
-      const halfWidth = jumpTicker.scrollWidth / 2;
-      jumpTrack.scrollLeft += .5;
-      if (jumpTrack.scrollLeft >= halfWidth) jumpTrack.scrollLeft = previousScroll < halfWidth ? 0 : jumpTrack.scrollLeft - halfWidth;
-    }
-    requestAnimationFrame(animateTicker);
-  }
-
-  if (!reduce) requestAnimationFrame(animateTicker);
-
-  plantJump.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') hovering = true;
-  });
-  plantJump.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') {
-      hovering = false;
-      pauseTicker();
-    }
-  });
-  plantJump.addEventListener('focusin', event => {
-    focused = event.target instanceof Element && Boolean(event.target.closest('.jump-link'));
-    pauseTicker();
-  });
-  plantJump.addEventListener('focusout', event => {
-    focused = event.relatedTarget instanceof Element && plantJump.contains(event.relatedTarget) && Boolean(event.relatedTarget.closest('.jump-link'));
-    pauseTicker();
-  });
-  jumpTrack.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) return;
-    if (event.pointerType === 'touch') {
-      touching = true;
-      pauseTicker();
-      return;
-    }
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    dragPointerId = event.pointerId;
-    dragStartX = event.clientX;
-    dragStartScroll = jumpTrack.scrollLeft;
-    dragged = false;
-    dragging = true;
-    jumpTrack.classList.add('is-dragging');
-    pauseTicker();
-  });
-  jumpTrack.addEventListener('wheel', pauseTicker, { passive: true });
-  jumpTrack.addEventListener('dragstart', event => { event.preventDefault(); });
-
-  window.addEventListener('pointermove', event => {
-    if (event.pointerId !== dragPointerId) return;
-    const distance = event.clientX - dragStartX;
-    if (Math.abs(distance) > 5) dragged = true;
-    if (dragged) {
-      event.preventDefault();
-      jumpTrack.scrollLeft = dragStartScroll - distance;
-      normalizeTickerScroll();
-    }
-  }, { passive: false });
-
-  function finishJumpPointer(event) {
-    if (event.pointerType === 'touch') {
-      touching = false;
-      pauseTicker();
-    }
-    if (event.pointerId !== dragPointerId) return;
-    dragPointerId = null;
-    dragging = false;
-    jumpTrack.classList.remove('is-dragging');
-    if (dragged) {
-      ignoreNextChipClick = true;
-      window.setTimeout(() => { ignoreNextChipClick = false; }, 0);
-    }
-    pauseTicker();
-  }
-
-  window.addEventListener('pointerup', finishJumpPointer);
-  window.addEventListener('pointercancel', finishJumpPointer);
-  jumpTrack.addEventListener('click', event => {
-    if (!ignoreNextChipClick) return;
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-
-  $$('[data-jump-direction]').forEach(button => {
-    button.addEventListener('click', () => {
-      pauseTicker();
-      const direction = Number(button.dataset.jumpDirection);
-      jumpTrack.scrollBy({ left: direction * 300, behavior: reduce ? 'auto' : 'smooth' });
-    });
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    tabVisible = !document.hidden;
-  });
-
-  plantCards.forEach((card, index) => {
-    gsap.from(card, {
-      opacity: 0,
-      y: 45,
-      duration: 0.85,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 85%',
-        once: true
+        gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .5, ease: 'power4.inOut', onComplete: () => { menu.style.visibility = 'hidden'; } });
       }
     });
-
-    ScrollTrigger.create({
-      trigger: card,
-      start: 'top 45%',
-      end: 'bottom 45%',
-      onEnter: () => updateSideIndex(index + 1),
-      onEnterBack: () => updateSideIndex(index + 1)
-    });
-  });
-
-  function updateSideIndex(num) {
-    if (!sideNum) return;
-    const pad = (num < 10 ? '0' : '') + num;
-    sideNum.textContent = pad;
-    sideNum.classList.add('on');
-    setTimeout(() => sideNum.classList.remove('on'), 300);
-    if (sideGear) {
-      gsap.to(sideGear, { rotation: num * 25, duration: 0.5, ease: 'power2.out' });
-    }
+    $$('a', menu).forEach(a => a.addEventListener('click', () => {
+      menuOpen = false;
+      document.body.style.overflow = '';
+      gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .4, ease: 'power4.inOut', onComplete: () => { menu.style.visibility = 'hidden'; } });
+    }));
   }
 
   const cur = $('#cursor');
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce && cur) {
     const xTo = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
     const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
     addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
-    $$('a, button, .plant-card').forEach(e => {
+    $$('a, button, article').forEach(e => {
       e.addEventListener('mouseenter', () => cur.classList.add('big'));
       e.addEventListener('mouseleave', () => cur.classList.remove('big'));
     });
@@ -1253,15 +590,19 @@ tailwind.config = {
 
   const mq = $('.marquee');
   if (mq && !mq.dataset.dup) {
-    mq.appendChild($('#mq1').cloneNode(true)); mq.dataset.dup = 1;
+    mq.appendChild($('#mq1').cloneNode(true));
+    mq.dataset.dup = '1';
   }
 
-  $('#plantInquiryForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPlant Selected: ${f.get('plant')}\n\nRequirements:\n${f.get('msg')}`;
-    location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Plant Inquiry: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
-  });
+  const inqForm = $('#serviceInquiryForm');
+  if (inqForm) {
+    inqForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nService Area: ${f.get('service')}\n\nRequirements:\n${f.get('msg')}`;
+      location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Service Inquiry: ' + f.get('service') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
+    });
+  }
 
   $('#yr').textContent = new Date().getFullYear();
 })();
