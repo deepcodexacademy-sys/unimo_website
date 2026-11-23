@@ -41,10 +41,11 @@ tailwind.config = {
 </script>
 <style>
   :root { --brand:#F96302; --ink:#0B1633; --paper:#F5F3EE; }
-  html { scroll-behavior: auto; }
+  html { scroll-behavior: smooth; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .service-gear { animation:none; } }
   body { background: var(--paper); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   ::selection { background: var(--brand); color: #fff; }
 
@@ -53,8 +54,21 @@ tailwind.config = {
 
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
   .wi { display: inline-block; will-change: transform; }
-  html.js [data-reveal] .wi, html.js [data-hero] .wi { transform: translateY(110%); }
-  html.js [data-fade] { opacity: 0; transform: translateY(28px); }
+  html.motion-ready [data-reveal] .wi, html.motion-ready [data-hero] .wi { transform: translateY(110%); }
+  html.motion-ready [data-fade] { opacity: 0; transform: translateY(28px); }
+
+  #services-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(11,22,51,.055) 1px, transparent 1px),linear-gradient(90deg,rgba(11,22,51,.055) 1px,transparent 1px); background-size:72px 72px; background-position:-1px -1px; -webkit-mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); }
+  .service-gear { transform-origin:50% 50%; animation:service-rotate 70s linear infinite; }
+  @keyframes service-rotate { to { transform:rotate(360deg); } }
+  .service-number { color:transparent; -webkit-text-stroke:1px rgba(11,22,51,.28); }
+  .service-row:hover .service-number { -webkit-text-stroke-color:var(--brand); }
+  .service-scope li { position:relative; isolation:isolate; overflow:hidden; border-top:1px solid rgba(11,22,51,.14); padding:1rem .75rem; transition:color .4s,padding .4s cubic-bezier(.2,.7,.2,1); }
+  .service-scope li::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--ink); transform:scaleY(0); transform-origin:bottom; transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+  .service-scope li:hover { color:#fff; padding-left:1.25rem; }
+  .service-scope li:hover::before { transform:scaleY(1); }
+  .service-scope li:hover .text-ink, .service-scope li:hover p { color:#fff; }
+  .service-link .service-arrow { display:inline-block; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .service-link:hover .service-arrow { transform:translateX(6px); }
 
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
@@ -125,64 +139,79 @@ tailwind.config = {
 
 <main id="top">
 
-<section class="relative pt-36 md:pt-44 pb-16 overflow-hidden border-b border-ink/10">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="eyebrow mb-6 flex items-center gap-3" data-fade>
-      <span class="inline-block w-8 h-px bg-brand"></span>
-      UNIMO PROCESS TECH PVT. LTD.
-    </div>
+<section id="services-hero" class="relative min-h-[82svh] pt-28 md:pt-32 pb-0 flex flex-col overflow-hidden">
+  <div class="absolute right-[-18vw] md:right-[-5vw] top-[46%] -translate-y-1/2 w-[76vw] md:w-[min(52vw,720px)] aspect-square opacity-15 md:opacity-30 pointer-events-none text-ink" aria-hidden="true">
+    <svg class="service-gear w-full h-full" viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="248" stroke="currentColor" stroke-width="1"/>
+      <circle cx="300" cy="300" r="216" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle cx="300" cy="300" r="160" stroke="currentColor" stroke-width="2"/>
+      <circle cx="300" cy="300" r="130" stroke="currentColor" stroke-width="1"/>
+      <circle cx="300" cy="300" r="58" stroke="#F96302" stroke-width="2"/>
+      <circle cx="300" cy="300" r="12" fill="#F96302"/>
+      <path d="M300 38v94m0 336v94M38 300h94m336 0h94M115 115l67 67m236 236 67 67m0-370-67 67m-236 236-67 67" stroke="currentColor" stroke-width="2"/>
+      <path d="M300 170v72m0 116v72m-130-130h72m116 0h72m-222-92 51 51m82 82 51 51m0-184-51 51m-82 82-51 51" stroke="currentColor" stroke-width="1"/>
+      <circle cx="300" cy="300" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7"/>
+    </svg>
+  </div>
 
-    <div class="grid lg:grid-cols-12 gap-8 items-end">
-      <div class="lg:col-span-8">
-        <h1 class="display text-[13vw] sm:text-[9vw] md:text-[6.8vw] lg:text-[6.2vw] text-ink leading-[0.96]" data-hero>
-          Our Services.
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex-1 flex items-center py-16 md:py-20">
+    <div class="grid md:grid-cols-12 gap-10 items-end w-full">
+      <div class="md:col-span-9">
+        <div class="eyebrow mb-8 flex items-center gap-3" data-fade>
+          <span class="inline-block w-8 h-px bg-brand"></span>
+          UNIMO PROCESS TECH · ENGINEERING SERVICES
+        </div>
+        <h1 class="display text-[14vw] sm:text-[11vw] md:text-[8.5vw] lg:text-[7.8vw] max-w-[12ch] leading-[.9]" data-hero>
+          Engineering. Built to perform.
         </h1>
       </div>
-      <div class="lg:col-span-4" data-fade>
-        <p class="text-base md:text-lg text-ink/75 leading-relaxed">
-          From concept and design through precision manufacturing and full-scale commissioning, we provide complete, integrated engineering services under one roof.
+      <div class="md:col-span-3 md:pb-2" data-fade>
+        <p class="text-base md:text-lg leading-relaxed text-ink/70">
+          From first process calculations to a commissioned plant, one team brings every stage together.
         </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#services-list" class="btn btn-dark mag">Explore services <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-    </div>
-
-    <div class="mt-10 flex flex-wrap gap-3" data-fade>
-      <a href="#services-list" class="btn btn-dark mag">
-        <span>Explore Services</span>
-        <span aria-hidden="true">↓</span>
-      </a>
-      <a href="contact.html" class="btn btn-line mag">
-        <span>Request Turnkey Proposal</span>
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 
-  <div class="relative mt-16 border-t border-ink/15 overflow-hidden py-4 bg-white/50" data-fade>
-    <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
-      <div class="flex items-center gap-8 pr-8" id="mq1">
+  <div class="relative z-10 border-t border-ink/15 overflow-hidden py-5" data-fade>
+    <div class="marquee display text-[25px] md:text-[32px] whitespace-nowrap">
+      <div class="flex items-center gap-8 md:gap-10 pr-8" id="mq1">
         <span>Process Design &amp; Engineering</span><i class="text-brand not-italic">✦</i>
         <span>Equipment Manufacturing</span><i class="text-brand not-italic">✦</i>
         <span>Turnkey Project Execution</span><i class="text-brand not-italic">✦</i>
-        <span>P&amp;ID Development</span><i class="text-brand not-italic">✦</i>
-        <span>Pressure Vessels &amp; Reactors</span><i class="text-brand not-italic">✦</i>
-        <span>Site Commissioning</span><i class="text-brand not-italic">✦</i>
+        <span>Engineering Innovation</span><i class="text-brand not-italic">✦</i>
+        <span>Quality · Reliability</span><i class="text-brand not-italic">✦</i>
       </div>
     </div>
   </div>
 </section>
 
-<section id="services-list" class="relative py-20 md:py-28">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 space-y-12">
+<section id="services-list" class="relative py-24 md:py-36 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16">
+      <div class="md:col-span-3 eyebrow flex items-center gap-3 text-ink/60">
+        <span class="text-brand">01</span> What we do
+      </div>
+      <div class="md:col-span-9">
+        <h2 class="display text-5xl sm:text-6xl md:text-7xl lg:text-[88px] max-w-[13ch]" data-reveal>Three disciplines. One delivery partner.</h2>
+        <p class="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-ink/65" data-fade>
+          Integrated capabilities to design, build and deliver efficient process plants — with clear ownership from the first drawing to start-up.
+        </p>
+      </div>
+    </div>
 
-    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
-      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
-        <div class="lg:col-span-6 flex flex-col justify-between">
+    <article data-fade class="service-row group relative border-b border-ink/15">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
+        <div class="md:col-span-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-4 mb-3">
-              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">01</span>
-              <span class="eyebrow text-ink/50 tracking-widest">Engineering Discipline</span>
+            <div class="mb-7">
+              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">01</span>
+              <span class="eyebrow text-brand tracking-widest mt-5 block">Engineering discipline</span>
             </div>
-            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
               Process Design &amp; Engineering
             </h2>
           </div>
@@ -191,9 +220,9 @@ tailwind.config = {
           </p>
         </div>
 
-        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
-          <div class="eyebrow text-brand mb-4">Core Deliverables &amp; Scope</div>
-          <ul class="space-y-4 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+        <div class="md:col-span-7 flex flex-col justify-center">
+          <div class="eyebrow text-ink/45 mb-4">Core deliverables &amp; scope <span class="text-brand ml-2">↘</span></div>
+          <ul class="service-scope text-ink/90">
             <li class="pt-2 flex items-start gap-3">
               <span class="text-brand font-mono text-sm mt-1">01</span>
               <div>
@@ -233,30 +262,23 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Process design</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Plant layout</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">P&amp;ID development</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">3D engineering</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Utility design</span>
-        </div>
-        <a href="contact.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
-          <span>Inquire about Engineering</span>
-          <span>↗</span>
+      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
+        <span class="eyebrow text-ink/45">01 / Process design &amp; engineering</span>
+        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
+          Discuss an engineering project <span class="service-arrow text-brand text-xl">→</span>
         </a>
       </div>
     </article>
 
-    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
-      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
-        <div class="lg:col-span-6 flex flex-col justify-between">
+    <article data-fade class="service-row group relative border-b border-ink/15">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
+        <div class="md:col-span-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-4 mb-3">
-              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">02</span>
-              <span class="eyebrow text-ink/50 tracking-widest">Manufacturing Excellence</span>
+            <div class="mb-7">
+              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">02</span>
+              <span class="eyebrow text-brand tracking-widest mt-5 block">Manufacturing excellence</span>
             </div>
-            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
               Manufacturing of Process Equipment
             </h2>
           </div>
@@ -265,9 +287,9 @@ tailwind.config = {
           </p>
         </div>
 
-        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
-          <div class="eyebrow text-brand mb-4">Core Equipment Portfolio</div>
-          <ul class="space-y-3.5 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+        <div class="md:col-span-7 flex flex-col justify-center">
+          <div class="eyebrow text-ink/45 mb-4">Equipment portfolio <span class="text-brand ml-2">↘</span></div>
+          <ul class="service-scope text-ink/90">
             <li class="pt-2 flex items-start gap-3">
               <span class="text-brand font-mono text-sm mt-1">01</span>
               <div>
@@ -321,32 +343,23 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pressure vessels</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Reactors</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Heat exchangers</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Storage tanks</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Columns</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Process equipment</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stainless steel fabrication</span>
-        </div>
-        <a href="contact.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
-          <span>Inquire about Equipment</span>
-          <span>↗</span>
+      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
+        <span class="eyebrow text-ink/45">02 / Process equipment manufacturing</span>
+        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
+          Discuss equipment fabrication <span class="service-arrow text-brand text-xl">→</span>
         </a>
       </div>
     </article>
 
-    <article class="relative p-8 sm:p-12 md:p-16 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5">
-      <div class="grid lg:grid-cols-12 gap-8 pb-8 border-b border-ink/10">
-        <div class="lg:col-span-6 flex flex-col justify-between">
+    <article data-fade class="service-row group relative border-b border-ink/15">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
+        <div class="md:col-span-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-4 mb-3">
-              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">03</span>
-              <span class="eyebrow text-ink/50 tracking-widest">Turnkey Delivery</span>
+            <div class="mb-7">
+              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">03</span>
+              <span class="eyebrow text-brand tracking-widest mt-5 block">Turnkey delivery</span>
             </div>
-            <h2 class="display text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
+            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
               Turnkey Project Execution
             </h2>
           </div>
@@ -355,9 +368,9 @@ tailwind.config = {
           </p>
         </div>
 
-        <div class="lg:col-span-6 flex flex-col justify-between bg-paper/60 rounded-2xl p-6 sm:p-8 border border-ink/10">
-          <div class="eyebrow text-brand mb-4">Turnkey Lifecycle Scope</div>
-          <ul class="space-y-3.5 text-base sm:text-lg font-medium text-ink/90 divide-y divide-ink/10">
+        <div class="md:col-span-7 flex flex-col justify-center">
+          <div class="eyebrow text-ink/45 mb-4">Turnkey lifecycle <span class="text-brand ml-2">↘</span></div>
+          <ul class="service-scope text-ink/90">
             <li class="pt-2 flex items-start gap-3">
               <span class="text-brand font-mono text-sm mt-1">01</span>
               <div>
@@ -404,18 +417,10 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Turnkey project management</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Equipment supply</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Site installation</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Commissioning</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Operator training</span>
-          <span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">After-sales support</span>
-        </div>
-        <a href="contact.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline text-sm font-mono">
-          <span>Inquire about Turnkey Execution</span>
-          <span>↗</span>
+      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
+        <span class="eyebrow text-ink/45">03 / Complete project delivery</span>
+        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
+          Plan a turnkey project <span class="service-arrow text-brand text-xl">→</span>
         </a>
       </div>
     </article>
@@ -427,7 +432,7 @@ tailwind.config = {
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid lg:grid-cols-12 gap-12 items-start">
       
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-6 space-y-6" data-fade>
         <div class="eyebrow text-brand flex items-center gap-3">
           <span class="w-8 h-px bg-brand"></span>
           Turnkey Services Inquiry
@@ -461,7 +466,7 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md">
+      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md" data-fade>
         <form id="serviceInquiryForm" class="space-y-6">
           <div>
             <label class="eyebrow text-white/60 block mb-2" for="inq_name">Your Name</label>
@@ -503,16 +508,17 @@ tailwind.config = {
 </main>
 
 <footer class="bg-ink text-white border-t border-white/10 py-12">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono text-white/60">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono text-white/60">
     <div class="flex items-center gap-4">
       <img src="assets/logo.png" alt="UNIMO" class="h-8 w-auto">
       <span>© <span id="yr"></span> UNIMO Process Tech Pvt. Ltd. All rights reserved.</span>
     </div>
-    <div class="flex items-center gap-6">
-      <a href="about.html" class="hover:text-brand transition-colors">About</a>
-      <a href="services.html" class="text-brand font-medium">Our Services</a>
-      <a href="expertise.html" class="hover:text-brand transition-colors">Expertise</a>
-      <a href="contact.html" class="hover:text-brand transition-colors">Contact</a>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8">
+      <address class="not-italic leading-relaxed">
+        Door No 976 /977, 1st Floor, Wafi City, Kizhakkanchery Kaavu,<br class="hidden sm:block">
+        Kallekkad Post, Palakkad, Kerala - 678006
+      </address>
+      <a href="tel:+919159052879" class="hover:text-brand transition-colors whitespace-nowrap">Mob: +91 9159052879</a>
     </div>
   </div>
 </footer>
@@ -526,14 +532,59 @@ tailwind.config = {
   const $$ = (s, p = document) => Array.from(p.querySelectorAll(s));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionEnabled = !reduce && window.gsap && window.ScrollTrigger;
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  }
+
+  if (motionEnabled) {
+    document.documentElement.classList.add('motion-ready');
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  const splitWords = node => {
+    if (!node) return [];
+    const words = [];
+    const walk = element => {
+      Array.from(element.childNodes).forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              fragment.appendChild(document.createTextNode(part));
+            } else {
+              const wrapper = document.createElement('span');
+              wrapper.className = 'w';
+              const word = document.createElement('span');
+              word.className = 'wi';
+              word.textContent = part;
+              wrapper.appendChild(word);
+              fragment.appendChild(wrapper);
+              words.push(word);
+            }
+          });
+          element.replaceChild(fragment, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      });
+    };
+    walk(node);
+    return words;
+  };
+
+  const heroWords = motionEnabled ? splitWords($('[data-hero]')) : [];
+  const revealWords = motionEnabled ? $$('[data-reveal]').map(element => ({ element, words: splitWords(element) })) : [];
+  if (lenis && motionEnabled) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else if (lenis) {
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
   }
-
-  gsap.registerPlugin(ScrollTrigger);
 
   let lastY = 0;
   const nav = $('#nav');
@@ -550,6 +601,21 @@ tailwind.config = {
     $('#progress').style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
   }, { passive: true });
 
+  document.addEventListener('click', e => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const id = link.getAttribute('href');
+    const target = id && id.length > 1 ? $(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    history.pushState(null, '', id);
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -80, duration: 1.2 });
+    } else {
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+
   let menuOpen = false;
   const menu = $('#menu');
   const menuBtn = $('#menuBtn');
@@ -557,6 +623,7 @@ tailwind.config = {
     menuBtn.addEventListener('click', () => {
       menuOpen = !menuOpen;
       document.body.style.overflow = menuOpen ? 'hidden' : '';
+      if (lenis) menuOpen ? lenis.stop() : lenis.start();
       if (menuOpen) {
         menu.style.visibility = 'visible';
         gsap.to(menu, { clipPath: 'inset(0 0 0% 0)', duration: .6, ease: 'power4.inOut' });
@@ -567,8 +634,30 @@ tailwind.config = {
     $$('a', menu).forEach(a => a.addEventListener('click', () => {
       menuOpen = false;
       document.body.style.overflow = '';
+      if (lenis) lenis.start();
       gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: .4, ease: 'power4.inOut', onComplete: () => { menu.style.visibility = 'hidden'; } });
     }));
+  }
+
+  if (motionEnabled) {
+    gsap.to(heroWords, { y: 0, duration: 1.2, stagger: .06, ease: 'power4.out', delay: .1 });
+    $$('[data-fade]').forEach(element => {
+      gsap.to(element, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 88%', once: true } });
+    });
+    revealWords.forEach(({ element, words }) => {
+      gsap.to(words, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: element, start: 'top 85%', once: true } });
+    });
+    $$('#services-list article').forEach(article => {
+      gsap.from($$('ul li', article), {
+        opacity: 0,
+        y: 16,
+        duration: .45,
+        stagger: .055,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: article, start: 'top 72%', once: true }
+      });
+    });
+    ScrollTrigger.refresh();
   }
 
   const cur = $('#cursor');
@@ -598,7 +687,7 @@ tailwind.config = {
   if (inqForm) {
     inqForm.addEventListener('submit', e => {
       e.preventDefault();
-      const f = new FormData(e.target);
+      const f = new FormData(inqForm);
       const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nService Area: ${f.get('service')}\n\nRequirements:\n${f.get('msg')}`;
       location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Service Inquiry: ' + f.get('service') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
     });
