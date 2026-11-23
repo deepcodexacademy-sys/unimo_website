@@ -92,9 +92,6 @@ tailwind.config = {
   .xrow:hover .xnum { color: var(--brand); }
   .xarrow { transform: translateX(-12px); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 
-  /* service cards */
-  .scard { position: sticky; top: 12vh; transform-origin: center top; }
-
   /* process cards */
   .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
 
@@ -162,7 +159,6 @@ tailwind.config = {
     <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
       <a class="navlink" href="about.html">About</a>
       <a class="navlink" href="#expertise">Expertise</a>
-      <a class="navlink" href="services.html">Services</a>
       <a class="navlink" href="#process">Process</a>
       <a class="navlink" href="#industries">Industries</a>
       <a class="navlink" href="#location">Location</a>
@@ -180,7 +176,6 @@ tailwind.config = {
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
   <a href="#expertise" class="py-2">Expertise</a>
-  <a href="services.html" class="py-2">Services</a>
   <a href="#process" class="py-2">Process</a>
   <a href="#industries" class="py-2">Industries</a>
   <a href="#location" class="py-2">Location</a>
@@ -291,57 +286,11 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" class="relative py-24 md:py-36">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-10 mb-16 md:mb-24">
-      <div class="md:col-span-3">
-        <div class="eyebrow flex items-center gap-3"><span class="text-brand">03</span> Our services</div>
-      </div>
-      <div class="md:col-span-9">
-        <h2 class="display text-5xl md:text-7xl lg:text-[96px]" data-reveal>From drawing board to running plant.</h2>
-      </div>
-    </div>
-
-    <div class="space-y-6 pb-[10vh]" id="stack">
-      <article class="scard rounded-[28px] bg-ink text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <span class="display text-[96px] md:text-[160px] text-brand leading-none">01</span>
-          <h3 class="display text-3xl md:text-5xl mt-8">Process design &amp; engineering</h3>
-        </div>
-        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/15">
-          <li class="py-4">Process design</li><li class="py-4">Plant layout</li><li class="py-4">P&amp;ID development</li><li class="py-4">3D engineering</li><li class="py-4">Utility design</li>
-        </ul>
-      </article>
-
-      <article class="scard rounded-[28px] bg-brand text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <span class="display text-[96px] md:text-[160px] text-ink leading-none">02</span>
-          <h3 class="display text-3xl md:text-5xl mt-8">Manufacturing of process equipment</h3>
-        </div>
-        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/30">
-          <li class="py-3">Pressure vessels</li><li class="py-3">Reactors</li><li class="py-3">Heat exchangers</li><li class="py-3">Storage tanks</li><li class="py-3">Columns</li><li class="py-3">Process equipment</li><li class="py-3">Stainless steel fabrication</li>
-        </ul>
-      </article>
-
-      <article class="scard rounded-[28px] bg-navy text-white p-7 md:p-14 grid md:grid-cols-12 gap-8 min-h-[420px]">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <span class="display text-[96px] md:text-[160px] text-brand leading-none">03</span>
-          <h3 class="display text-3xl md:text-5xl mt-8">Turnkey project execution</h3>
-        </div>
-        <ul class="md:col-span-6 md:col-start-7 self-end text-xl md:text-2xl divide-y divide-white/15">
-          <li class="py-3.5">Turnkey project management</li><li class="py-3.5">Equipment supply</li><li class="py-3.5">Site installation</li><li class="py-3.5">Commissioning</li><li class="py-3.5">Operator training</li><li class="py-3.5">After-sales support</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- PROCESS (horizontal) -->
 <section id="process" class="relative bg-white overflow-hidden">
   <div id="pin" class="md:h-screen flex flex-col justify-center py-24 md:py-0">
     <div class="mx-auto max-w-[1440px] w-full px-5 md:px-10 mb-10 md:mb-14 grid md:grid-cols-12 gap-6 items-end">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">04</span> Our process</div>
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">03</span> Our process</div>
       <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Eight steps. Concept to commissioning.</h2>
     </div>
 
@@ -391,7 +340,7 @@ tailwind.config = {
 <section id="why" class="relative py-24 md:py-40">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
     <div class="md:col-span-3">
-      <div class="eyebrow flex items-center gap-3"><span class="text-brand">05</span> Why choose UNIMO</div>
+      <div class="eyebrow flex items-center gap-3"><span class="text-brand">04</span> Why choose UNIMO</div>
     </div>
     <div class="md:col-span-9">
       <h2 class="display text-5xl md:text-7xl lg:text-[96px] mb-16" data-reveal>Built to run for decades.</h2>
@@ -412,7 +361,7 @@ tailwind.config = {
 <section id="strengths" class="relative bg-ink text-white py-24 md:py-36 overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid md:grid-cols-12 gap-10 mb-16">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">06</span> Our strengths</div>
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">05</span> Our strengths</div>
       <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Five things we don’t compromise on.</h2>
     </div>
     <div class="grid md:grid-cols-5 gap-px bg-white/15 rounded-3xl overflow-hidden" data-stagger>
@@ -429,7 +378,7 @@ tailwind.config = {
 <section id="industries" class="relative pt-24 md:pt-40">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid md:grid-cols-12 gap-10 mb-16">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">07</span> Industries we serve</div>
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">06</span> Industries we serve</div>
       <h2 class="display text-5xl md:text-7xl lg:text-[96px] md:col-span-9" data-reveal>Wherever oils and fats are processed.</h2>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 border-l border-t border-ink/14" data-stagger>
@@ -453,7 +402,7 @@ tailwind.config = {
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid md:grid-cols-12 gap-10 mb-14 md:mb-20">
       <div class="md:col-span-3">
-        <div class="eyebrow flex items-center gap-3"><span class="text-brand">08</span> Our Location</div>
+        <div class="eyebrow flex items-center gap-3"><span class="text-brand">07</span> Our Location</div>
       </div>
       <div class="md:col-span-9">
         <h2 class="display text-5xl md:text-7xl lg:text-[84px] !leading-[1.02]" data-reveal>
@@ -556,7 +505,7 @@ tailwind.config = {
   </div>
 
   <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-24 md:pt-40 pb-10">
-    <div class="eyebrow mb-8 text-white/60 flex items-center gap-3"><span class="text-brand">09</span> Contact</div>
+    <div class="eyebrow mb-8 text-white/60 flex items-center gap-3"><span class="text-brand">08</span> Contact</div>
     <h2 class="display text-[13vw] sm:text-[9vw] md:text-[7.4vw] max-w-[16ch]" data-reveal>Your trusted partner for complete turnkey process plants.</h2>
 
     <div class="grid md:grid-cols-12 gap-14 mt-20 md:mt-28">
@@ -709,16 +658,6 @@ tailwind.config = {
   }));
   $('#xlist').addEventListener('mouseleave', () => xn.classList.remove('on'));
 
-  /* service card gears */
-  const svcGears = $$('.scard').map((c, i) => {
-    c.style.overflow = 'hidden';
-    const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '-300 -300 600 600');
-    s.setAttribute('class', 'absolute -right-24 -top-24 w-[420px] pointer-events-none'); s.style.opacity = '.1';
-    const g = el('g', { fill: 'none', stroke: '#fff', 'stroke-width': 2 }, s);
-    el('path', { d: gearPath(8 + i * 2, 285, 235) }, g); el('circle', { r: 150 }, g);
-    c.prepend(s); return g;
-  });
-
   /* strengths hover line */
   $$('#strengths [data-stagger] > div').forEach(d => {
     d.classList.add('relative', 'group');
@@ -836,7 +775,6 @@ tailwind.config = {
     gsap.to(hero.small, { rotation: -180, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('#heroGearWrap', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to(ringG, { rotation: -70, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-    svcGears.forEach((g, i) => gsap.to(g, { rotation: i % 2 ? -50 : 50, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: $$('.scard')[i], start: 'top bottom', end: 'bottom top', scrub: true } }));
     gsap.to(skyPaths.filter(p => p.dataset.len && !p.getAttribute('stroke-dasharray')), { strokeDashoffset: 0, ease: 'none', stagger: { each: .02 }, scrollTrigger: { trigger: '#skyline', start: 'top 95%', end: 'bottom 62%', scrub: .6 } });
     gsap.to('#skyline .flare', { opacity: 1, scrollTrigger: { trigger: '#skyline', start: 'bottom 75%', toggleActions: 'play none none reverse' } });
     gsap.to(foot.big, { rotation: 90, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
@@ -862,14 +800,6 @@ tailwind.config = {
 
     // expertise rows slide in
     gsap.from('.xrow', { opacity: 0, y: 30, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: '#xlist', start: 'top 80%', once: true } });
-
-    // service stack: scale back previous cards
-    const cards = $$('.scard');
-    cards.forEach((c, i) => {
-      if (i === cards.length - 1) return;
-      gsap.to(c, { scale: .94, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 80%', end: 'top 14%', scrub: true } });
-    });
-    cards.forEach((c, i) => { c.style.top = `calc(12vh + ${i * 18}px)`; });
 
     // horizontal process
     const mm = gsap.matchMedia();
