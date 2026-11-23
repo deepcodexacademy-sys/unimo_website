@@ -156,19 +156,17 @@ tailwind.config = {
 <!-- NAV -->
 <header id="nav" class="fixed top-0 inset-x-0 z-50">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10 h-[72px] flex items-center justify-between">
-    <a href="#top" class="flex items-center" aria-label="UNIMO home">
+    <a href="index.html" class="flex items-center" aria-label="UNIMO home">
       <img src="assets/logo.png" alt="UNIMO" class="h-14 w-auto">
     </a>
     <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
-      <a class="navlink" href="about.html">About</a>
-      <a class="navlink" href="#expertise">Expertise</a>
-      <a class="navlink" href="services.html">Services</a>
-      <a class="navlink" href="#process">Process</a>
-      <a class="navlink" href="#industries">Industries</a>
-      <a class="navlink" href="#location">Location</a>
+      <a class="navlink" href="index.html#about">About</a>
+      <a class="navlink" href="services.html">Our Services</a>
+      <a class="navlink" href="expertise.html">Expertise</a>
+      <a class="navlink" href="index.html#contact">Contact</a>
     </nav>
     <div class="flex items-center gap-3">
-      <a href="#contact" class="btn btn-dark mag hidden sm:inline-flex">Get in touch</a>
+      <a href="index.html#contact" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
         <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
       </button>
@@ -178,13 +176,10 @@ tailwind.config = {
 
 <!-- mobile menu -->
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
-  <a href="about.html" class="py-2">About</a>
-  <a href="#expertise" class="py-2">Expertise</a>
-  <a href="services.html" class="py-2">Services</a>
-  <a href="#process" class="py-2">Process</a>
-  <a href="#industries" class="py-2">Industries</a>
-  <a href="#location" class="py-2">Location</a>
-  <a href="#contact" class="py-2 text-brand">Contact</a>
+  <a href="index.html#about" class="py-2">About</a>
+  <a href="services.html" class="py-2">Our Services</a>
+  <a href="expertise.html" class="py-2">Expertise</a>
+  <a href="index.html#contact" class="py-2">Contact</a>
 </div>
 
 <main id="top">
