@@ -148,9 +148,17 @@ tailwind.config = {
   .custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(249, 99, 2, 0.85);
   }
+
+  /* cursor */
+  #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--signal, #F96302); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
+  #cursor.on { opacity: 1; }
+  #cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .22; }
+  @media (hover: none) { #cursor { display: none; } }
 </style>
 </head>
 <body>
+
+<div id="cursor"></div>
 
 <!-- TOP NAVIGATION -->
 <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300" id="navbar">
@@ -172,11 +180,11 @@ tailwind.config = {
       </a>
       <a href="services.html" class="hover:text-white transition-colors">Our Services</a>
       <a href="expertise.html" class="hover:text-white transition-colors">Expertise</a>
-      <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
     </nav>
 
     <div class="flex items-center gap-4">
-      <a href="index.html#contact" class="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-signal hover:bg-orange-500 text-white text-xs font-mono uppercase tracking-wider font-bold transition-all shadow-lg shadow-signal/25">
+      <a href="contact.html" class="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-signal hover:bg-orange-500 text-white text-xs font-mono uppercase tracking-wider font-bold transition-all shadow-lg shadow-signal/25 mag">
         Get a Quote <span>↗</span>
       </a>
       <button id="mobileToggle" class="lg:hidden w-11 h-11 rounded-full border border-white/15 flex flex-col items-center justify-center gap-1.5" aria-label="Open menu">
@@ -193,7 +201,7 @@ tailwind.config = {
     <a href="about.html" class="text-signal">About</a>
     <a href="services.html" class="text-slate-400 hover:text-white">Our Services</a>
     <a href="expertise.html" class="text-slate-400 hover:text-white">Expertise</a>
-    <a href="index.html#contact" class="text-slate-400 hover:text-white">Contact</a>
+    <a href="contact.html" class="text-slate-400 hover:text-white">Contact</a>
   </div>
   <div class="border-t border-white/10 pt-6 font-mono text-xs text-slate-400">
     UNIMO PROCESS TECH PVT. LTD.<br>
@@ -1181,6 +1189,24 @@ tailwind.config = {
 
   if (window.location.hash === '#processModal' || window.location.hash === '#process') {
     setTimeout(openProcessModal, 400);
+  }
+
+  /* ---------- cursor + magnetic ---------- */
+  const cur = document.getElementById('cursor');
+  if (cur && matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReduced) {
+    const xTo = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    window.addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    document.querySelectorAll('a, button, .pillar-card, .why-card, .bento-item').forEach(e => {
+      e.addEventListener('mouseenter', () => cur.classList.add('big'));
+      e.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+    document.querySelectorAll('.mag').forEach(b => {
+      const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      b.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
