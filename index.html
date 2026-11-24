@@ -153,8 +153,12 @@ tailwind.config = {
 <!-- NAV -->
 <header id="nav" class="fixed top-0 inset-x-0 z-50">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10 h-[72px] flex items-center justify-between">
-    <a href="index.html" class="flex items-center" aria-label="UNIMO home">
-      <img src="assets/logo.png" alt="UNIMO" class="h-14 w-auto">
+    <a href="index.html" class="flex items-center gap-3 group" aria-label="UNIMO home">
+      <svg id="navLogo" class="h-11 w-auto" viewBox="-300 -300 600 600" aria-label="UNIMO"></svg>
+      <div class="flex flex-col">
+        <span class="font-extrabold tracking-tight text-xl text-ink leading-none">UNIMO</span>
+        <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-ink/70 leading-tight mt-1">Process Tech Pvt Ltd</span>
+      </div>
     </a>
     <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
       <a class="navlink" href="about.html">About</a>
@@ -606,6 +610,20 @@ tailwind.config = {
   }
   const hero = buildHeroGear($('#heroGear'));
   const foot = buildHeroGear($('#footGear'), '#fff');
+  const navGear = buildHeroGear($('#navLogo'));
+  if (!reduce && navGear && navGear.small) {
+    const navLogoLink = $('a.group');
+    if (navLogoLink) {
+      navLogoLink.addEventListener('mouseenter', () => {
+        gsap.to(navGear.small, { rotation: 360, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+        if (navGear.big) gsap.to(navGear.big, { rotation: -15, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+      });
+      navLogoLink.addEventListener('mouseleave', () => {
+        gsap.to(navGear.small, { rotation: 0, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+        if (navGear.big) gsap.to(navGear.big, { rotation: 0, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+      });
+    }
+  }
 
   /* blueprint ring around hero gear */
   const hs = $('#heroGear');

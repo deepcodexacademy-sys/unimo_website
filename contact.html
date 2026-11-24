@@ -124,6 +124,8 @@ tailwind.config = {
     50% { transform: scale(1.02); }
     100% { transform: scale(1); opacity: 1; }
   }
+
+
 </style>
 </head>
 <body class="antialiased overflow-x-hidden">
@@ -133,8 +135,12 @@ tailwind.config = {
 <!-- NAV -->
 <header id="nav" class="fixed top-0 inset-x-0 z-50">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10 h-[72px] flex items-center justify-between">
-    <a href="index.html" class="flex items-center" aria-label="UNIMO home">
-      <img src="assets/logo.png" alt="UNIMO" class="h-14 w-auto">
+    <a href="index.html" class="flex items-center gap-3 group" aria-label="UNIMO home">
+      <svg id="navLogo" class="h-11 w-auto" viewBox="-300 -300 600 600" aria-label="UNIMO"></svg>
+      <div class="flex flex-col">
+        <span class="font-extrabold tracking-tight text-xl text-ink leading-none">UNIMO</span>
+        <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-ink/70 leading-tight mt-1">Process Tech Pvt Ltd</span>
+      </div>
     </a>
     <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
       <a class="navlink" href="about.html">About</a>
@@ -544,6 +550,55 @@ tailwind.config = {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+  (function() {
+    const navSvg = document.getElementById('navLogo');
+    if (!navSvg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+    function gearPath(n, ro, rr, hb = .30, ht = .17) {
+      const pitch = Math.PI * 2 / n; let d = '';
+      for (let i = 0; i < n; i++) {
+        const a = i * pitch - Math.PI / 2;
+        const p1 = P(rr, a - hb * pitch), p2 = P(ro, a - ht * pitch), p3 = P(ro, a + ht * pitch), p4 = P(rr, a + hb * pitch);
+        const nx = P(rr, a + pitch - hb * pitch);
+        d += `${i ? 'L' : 'M'}${p1} L${p2} L${p3} L${p4} A${rr} ${rr} 0 0 1 ${nx} `;
+      }
+      return d + 'Z';
+    }
+    const el = (n, attrs = {}, parent) => {
+      const e = document.createElementNS(NS, n);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      parent && parent.appendChild(e);
+      return e;
+    };
+    const defs = el('defs', {}, navSvg);
+    const mask = el('mask', { id: 'gap-navLogo', maskUnits: 'userSpaceOnUse', x: -400, y: -400, width: 800, height: 800 }, defs);
+    el('rect', { x: -400, y: -400, width: 800, height: 800, fill: '#fff' }, mask);
+    const a0 = -Math.PI / 2 + .02, a1 = .45;
+    el('path', { d: `M0 0 L${P(500, a0)} A500 500 0 0 1 ${P(500, a1)} Z`, fill: '#000' }, mask);
+    const g = el('g', { mask: 'url(#gap-navLogo)' }, navSvg);
+    const big = el('g', {}, g);
+    el('path', { d: gearPath(8, 285, 220, .3, .2) + 'M165 0 A165 165 0 1 0 -165 0 A165 165 0 1 0 165 0 Z', 'fill-rule': 'evenodd', fill: '#F96302' }, big);
+    const small = el('g', {}, navSvg);
+    el('path', { d: gearPath(8, 112, 80, .3, .18), fill: '#0022EE' }, small);
+    el('circle', { r: 56, fill: 'none', stroke: '#fff', 'stroke-width': 7 }, small);
+    el('circle', { r: 40, fill: '#fff' }, small);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && window.gsap) {
+      const navLink = document.querySelector('a.group');
+      if (navLink) {
+        navLink.addEventListener('mouseenter', () => {
+          gsap.to(small, { rotation: 360, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(big, { rotation: -15, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+        });
+        navLink.addEventListener('mouseleave', () => {
+          gsap.to(small, { rotation: 0, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(big, { rotation: 0, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+        });
+      }
+    }
+  })();
 })();
 </script>
 </body>
