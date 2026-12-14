@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About UNIMO — Process Tech Pvt. Ltd.</title>
 <meta name="description" content="UNIMO Process Tech Pvt. Ltd. — Engineering innovation, quality, and reliability in turnkey edible oil, oleochemical, and renewable energy processing plants.">
 <link rel="icon" href="assets/logo.png">
@@ -74,6 +74,9 @@ tailwind.config = {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  @media (max-width: 767px) {
+    .glass-nav { background: rgba(6, 9, 19, 0.96); padding-top: env(safe-area-inset-top); }
   }
 
   /* Scroll-driven Curtain Clip */

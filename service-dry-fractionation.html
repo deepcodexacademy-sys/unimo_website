@@ -2,7 +2,7 @@
 <html lang="en" class="js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dry Fractionation Plants — UNIMO Process Tech</title>
 <meta name="description" content="Solvent-free separation of oils such as palm into liquid (olein) and solid (stearin) fractions by controlled crystallization. A cost-effective way to create hig">
 <link rel="icon" href="assets/logo.png">
@@ -60,7 +60,7 @@ tailwind.config = {
   #nav.solid { background: rgba(245,243,238,.85); backdrop-filter: blur(14px); }
   @media (max-width: 767px) {
     #nav.hide { transform: translateY(0); }
-    #nav { background: var(--paper); backdrop-filter: blur(14px); }
+    #nav { background: var(--paper); backdrop-filter: blur(14px); padding-top: env(safe-area-inset-top); }
   }
   .navlink { position: relative; }
   .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background: var(--brand); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
