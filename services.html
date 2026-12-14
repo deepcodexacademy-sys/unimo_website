@@ -80,6 +80,10 @@ tailwind.config = {
   #nav { transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s; }
   #nav.hide { transform: translateY(-110%); }
   #nav.solid { background: rgba(245,243,238,.85); backdrop-filter: blur(14px); }
+  @media (max-width: 767px) {
+    #nav.hide { transform: translateY(0); }
+    #nav { background: var(--paper); backdrop-filter: blur(14px); }
+  }
   .navlink { position: relative; }
   .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background: var(--brand); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
   .navlink:hover::after { transform: scaleX(1); transform-origin: left; }
