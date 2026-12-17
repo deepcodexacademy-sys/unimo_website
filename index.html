@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
 tailwind.config = {
@@ -22,9 +22,9 @@ tailwind.config = {
         cobalt: '#0022EE'
       },
       fontFamily: {
-        display: ['Archivo', 'system-ui', 'sans-serif'],
-        sans: ['Archivo', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        display: ['Roboto', 'system-ui', 'sans-serif'],
+        sans: ['Roboto', 'system-ui', 'sans-serif'],
+        mono: ['Roboto', 'system-ui', 'sans-serif']
       }
     }
   }
@@ -36,11 +36,11 @@ tailwind.config = {
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
-  body { background: var(--paper); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Roboto', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   ::selection { background: var(--brand); color: #fff; }
 
   .display { font-stretch: 88%; font-weight: 700; letter-spacing: -0.03em; line-height: .95; }
-  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow { font-family: 'Roboto', system-ui, sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 
   /* word mask reveal */
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
@@ -107,8 +107,27 @@ tailwind.config = {
   .icell:hover .iarrow { transform: translate(0,0); opacity:1; }
   .iarrow { transform: translate(-10px,10px); opacity:0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 
-  .marquee { display:flex; width:max-content; animation: mq 38s linear infinite; }
-  @keyframes mq { to { transform: translateX(-50%); } }
+  .industry-carousel { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
+  .industry-carousel::-webkit-scrollbar { display:none; }
+  .industry-card { position:relative; display:flex; flex:0 0 calc((100% - 2rem) / 3); min-height:320px; flex-direction:column; overflow:hidden; padding:0; border:1px solid rgba(11,22,51,.12); border-radius:20px; background:#fff; box-shadow:0 12px 32px rgba(11,22,51,.06); scroll-snap-align:start; transition:transform .35s, border-color .35s, box-shadow .35s; }
+  .industry-card-image-wrap { display:block; width:100%; height:156px; flex:none; overflow:hidden; background:#e9e7e1; }
+  .industry-card-image { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .industry-card:hover .industry-card-image { transform:scale(1.05); }
+  .industry-card-content { position:relative; display:flex; flex:1; flex-direction:column; justify-content:space-between; gap:.9rem; isolation:isolate; overflow:hidden; padding:1.25rem; }
+  .industry-card-content::before { content:attr(data-watermark); position:absolute; top:-.5rem; right:1rem; z-index:-1; color:rgba(11,22,51,.045); font-size:6rem; font-weight:800; letter-spacing:-.08em; line-height:1; pointer-events:none; }
+  .industry-card-content::after { content:''; position:absolute; inset:0; z-index:-1; background-image:linear-gradient(rgba(11,22,51,.035) 1px, transparent 1px),linear-gradient(90deg,rgba(11,22,51,.035) 1px,transparent 1px); background-size:24px 24px; -webkit-mask-image:radial-gradient(circle at 100% 0%, #000 0%, transparent 68%); mask-image:radial-gradient(circle at 100% 0%, #000 0%, transparent 68%); pointer-events:none; }
+  .industry-card::after { content:''; position:absolute; inset:auto 1.5rem 0; height:3px; background:var(--brand); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+  .industry-card:hover, .industry-card:focus-visible { transform:translateY(-5px); border-color:rgba(249,99,2,.5); box-shadow:0 18px 38px rgba(11,22,51,.1); }
+  .industry-card:hover::after, .industry-card:focus-visible::after { transform:scaleX(1); }
+  .industry-card:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+  .industry-card-arrow { display:grid; width:42px; height:42px; place-items:center; border:1px solid rgba(11,22,51,.18); border-radius:50%; transition:background .3s, color .3s, border-color .3s, transform .3s; }
+  .industry-card:hover .industry-card-arrow { transform:translateX(3px); border-color:var(--brand); background:var(--brand); color:#fff; }
+  .industry-carousel-button { display:grid; width:44px; height:44px; place-items:center; border:1px solid rgba(11,22,51,.2); border-radius:50%; transition:background .25s, color .25s, border-color .25s; }
+  .industry-carousel-button:hover:not(:disabled) { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .industry-carousel-button:disabled { cursor:default; }
+  @media (max-width: 1023px) { .industry-card { flex-basis:calc((100% - 1rem) / 2); } }
+  @media (max-width: 639px) { .industry-card { flex-basis:100%; min-height:300px; } .industry-card-image-wrap { height:148px; } }
+  @media (prefers-reduced-motion: reduce) { .industry-carousel { scroll-behavior:auto; } .industry-card, .industry-card-image { transition:none; } }
 
   input, textarea { background: transparent; border-bottom: 1px solid rgba(255,255,255,.25); padding: .9rem 0; width: 100%; color:#fff; outline: none; transition: border-color .3s; border-radius: 0; font-size: 15px; }
   input:focus, textarea:focus { border-color: var(--brand); }
@@ -123,7 +142,6 @@ tailwind.config = {
     background-image: linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
     background-size: 72px 72px; background-position: -1px -1px;
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); }
-
   /* expertise side panel */
   #xnum { -webkit-text-stroke: 1.5px var(--ink); color: transparent; transition: color .4s, -webkit-text-stroke-color .4s; }
   #xnum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
@@ -132,7 +150,8 @@ tailwind.config = {
   @keyframes flare { from { transform: scale(.8); opacity:.7 } to { transform: scale(1.15); opacity:1 } }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee, .flare { animation: none; }
+    .industry-carousel { scroll-behavior:auto; }
+    .flare { animation: none; }
   }
 </style>
 </head>
@@ -203,7 +222,7 @@ tailwind.config = {
 
   <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-16">
     <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-ink"></span>UNIMO Process Tech Pvt. Ltd.</div>
-    <h1 class="display text-[10vw] sm:text-[9vw] md:text-[8.6vw] lg:text-[7.8vw] max-w-[13ch] md:max-w-[11ch]" data-hero>
+    <h1 class="display max-w-[13ch] md:max-w-[11ch]" style="font-size: clamp(1.75rem, 6.5vw, 6.5rem)" data-hero>
       Process technologies &amp; turnkey solutions.
     </h1>
     <p class="mt-8 max-w-md text-[17px] leading-relaxed text-ink/70" data-fade data-hero-fade>
@@ -215,16 +234,62 @@ tailwind.config = {
     </div>
   </div>
 
-  <div class="relative border-t border-ink/15 overflow-hidden py-5" data-fade data-hero-fade>
-    <div class="marquee display text-[28px] md:text-[34px] whitespace-nowrap">
-      <div class="flex items-center gap-10 pr-10" id="mq1">
-        <span>Edible oil industries</span><i class="text-brand not-italic">✦</i>
-        <span>Solvent extraction plants</span><i class="text-brand not-italic">✦</i>
-        <span>Edible oil refineries</span><i class="text-brand not-italic">✦</i>
-        <span>Biodiesel plants</span><i class="text-brand not-italic">✦</i>
-        <span>Oleochemical industries</span><i class="text-brand not-italic">✦</i>
+  </section>
+
+<section id="industryPreview" class="relative border-t border-ink/15 py-8 md:py-10">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+      <div class="mb-5 flex items-center justify-between gap-4">
+        <div>
+          <div class="eyebrow">Industries we serve</div>
+          <h2 class="display mt-2 text-2xl sm:text-3xl">Built for essential industries.</h2>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" class="industry-carousel-button" id="industryPrev" aria-label="Previous industries">←</button>
+          <button type="button" class="industry-carousel-button" id="industryNext" aria-label="Next industries">→</button>
+        </div>
       </div>
-    </div>
+      <div class="industry-carousel" id="industryCards" role="region" aria-roledescription="carousel" aria-label="Industries we serve">
+        <a class="industry-card" href="service-vegetable-oil-refining.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Golden vegetable oil being poured" loading="lazy"></span>
+          <span class="industry-card-content" data-watermark="01">
+            <span class="eyebrow text-brand">01 / Edible oils</span>
+            <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Edible oil industries</span>
+            <span class="relative z-10 flex items-center justify-between text-sm text-ink"><span>Processing solutions for every stage</span><span class="industry-card-arrow text-xl text-ink" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="industry-card" href="service-solvent-extraction.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Industrial processing equipment and pipework" loading="lazy"></span>
+          <span class="industry-card-content" data-watermark="02">
+            <span class="eyebrow text-brand">02 / Extraction</span>
+            <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Solvent extraction plants</span>
+            <span class="relative z-10 flex items-center justify-between text-sm text-ink"><span>Efficient oil recovery systems</span><span class="industry-card-arrow text-xl text-ink" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="industry-card" href="service-vegetable-oil-refining.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Engineer inspecting industrial machinery" loading="lazy"></span>
+          <span class="industry-card-content" data-watermark="03">
+            <span class="eyebrow text-brand">03 / Refining</span>
+            <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Edible oil refineries</span>
+            <span class="relative z-10 flex items-center justify-between text-sm text-ink"><span>Turnkey refining plant solutions</span><span class="industry-card-arrow text-xl text-ink" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="industry-card" href="service-biodiesel.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Renewable energy infrastructure" loading="lazy"></span>
+          <span class="industry-card-content" data-watermark="04">
+            <span class="eyebrow text-brand">04 / Renewables</span>
+            <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Biodiesel plants</span>
+            <span class="relative z-10 flex items-center justify-between text-sm text-ink"><span>Technology for renewable fuels</span><span class="industry-card-arrow text-xl text-ink" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="industry-card" href="service-fat-splitting.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Large-scale industrial plant" loading="lazy"></span>
+          <span class="industry-card-content" data-watermark="05">
+            <span class="eyebrow text-brand">05 / Oleochemicals</span>
+            <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Oleochemical industries</span>
+            <span class="relative z-10 flex items-center justify-between text-sm text-ink"><span>Plants for value-added derivatives</span><span class="industry-card-arrow text-xl text-ink" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
   </div>
 </section>
 
@@ -571,6 +636,45 @@ tailwind.config = {
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const NS = 'http://www.w3.org/2000/svg';
 
+  const industryCarousel = $('#industryCards');
+  if (industryCarousel) {
+    const previousButton = $('#industryPrev'), nextButton = $('#industryNext');
+    let autoplayTimer;
+    const updateIndustryButtons = () => {
+      previousButton.disabled = industryCarousel.scrollLeft <= 1;
+      nextButton.disabled = industryCarousel.scrollLeft + industryCarousel.clientWidth >= industryCarousel.scrollWidth - 1;
+    };
+    const scrollIndustryCards = direction => {
+      const card = $('.industry-card', industryCarousel);
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(industryCarousel).gap) || 0;
+      industryCarousel.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const stopAutoplay = () => clearTimeout(autoplayTimer);
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      if (reduce || document.hidden) return;
+      autoplayTimer = setTimeout(() => {
+        const atEnd = industryCarousel.scrollLeft + industryCarousel.clientWidth >= industryCarousel.scrollWidth - 1;
+        if (atEnd) industryCarousel.scrollTo({ left: 0, behavior: 'smooth' });
+        else scrollIndustryCards(1);
+        scheduleAutoplay();
+      }, 5000);
+    };
+    previousButton.addEventListener('click', () => scrollIndustryCards(-1));
+    nextButton.addEventListener('click', () => scrollIndustryCards(1));
+    industryCarousel.addEventListener('scroll', updateIndustryButtons, { passive: true });
+    window.addEventListener('resize', updateIndustryButtons);
+    const industryPreview = $('#industryPreview');
+    industryPreview.addEventListener('focusin', stopAutoplay);
+    industryPreview.addEventListener('focusout', event => {
+      if (!industryPreview.contains(event.relatedTarget)) scheduleAutoplay();
+    });
+    document.addEventListener('visibilitychange', scheduleAutoplay);
+    updateIndustryButtons();
+    scheduleAutoplay();
+  }
+
   /* ---------- gear geometry ---------- */
   const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
   function gearPath(n, ro, rr, hb = .30, ht = .17) {
@@ -839,11 +943,6 @@ tailwind.config = {
       gsap.from('.pcard', { opacity: 0, y: 40, duration: .8, stagger: .08, scrollTrigger: { trigger: '#track', start: 'top 85%', once: true } });
     });
 
-    // marquee speed reacts to scroll velocity
-    const mq = $('.marquee');
-    if (mq && !mq.dataset.dup) {
-      mq.appendChild($('#mq1').cloneNode(true)); mq.dataset.dup = 1;
-    }
     ScrollTrigger.refresh();
   }
 
