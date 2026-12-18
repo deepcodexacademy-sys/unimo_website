@@ -86,6 +86,16 @@ tailwind.config = {
   #sideNum { -webkit-text-stroke: 1.5px var(--ink); color: transparent; transition: color .4s, -webkit-text-stroke-color .4s; }
   #sideNum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
 
+  #plantsList .plant-card { isolation:isolate; overflow:hidden; }
+  #plantsList .plant-card::before { content:''; position:absolute; inset:0 0 0 auto; z-index:0; width:46%; background-image:linear-gradient(90deg, rgba(245,243,238,.80) 0%, rgba(245,243,238,.54) 42%, rgba(245,243,238,.12) 100%), var(--plant-card-bg); background-position:right center; background-size:cover; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); pointer-events:none; transition:background-position .6s ease; }
+  #plantsList .plant-card > * { position:relative; z-index:1; }
+  #plantsList .plant-card:hover::before { background-position:center; }
+  #plantsList .plant-card > div:first-child > a.btn,
+  #plantsList .plant-card > div.mt-6.flex.flex-wrap.gap-2.pt-2,
+  #plantsList .plant-card > div.mt-8.pt-4.flex.flex-wrap.items-center.justify-between { display:none; }
+  #plantsList .plant-card > div:first-child > div:first-child { flex:1; }
+  #plantsList .plant-card > p { max-width:min(100%, 40ch); margin-top:1.5rem; font-size:clamp(1.0625rem, 1.25vw, 1.2rem); line-height:1.7; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+
   .plant-jump {
     position: sticky;
     top: 0;
@@ -315,7 +325,7 @@ tailwind.config = {
 
       <div class="md:col-span-9 space-y-8" id="plantsList">
         
-        <article id="expertise-vegetable-oil-refining" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="1">
+        <article id="expertise-vegetable-oil-refining" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="1">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -349,7 +359,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="2">
+        <article id="expertise-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="2">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -383,7 +393,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="3">
+        <article id="expertise-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="3">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -417,7 +427,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="4">
+        <article id="expertise-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="4">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -451,7 +461,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="5">
+        <article id="expertise-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="5">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -485,7 +495,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="6">
+        <article id="expertise-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="6">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -519,7 +529,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-fatty-acid-distillation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="7">
+        <article id="expertise-fatty-acid-distillation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="7">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -553,7 +563,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-glycerine-recovery" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="8">
+        <article id="expertise-glycerine-recovery" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="8">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -587,7 +597,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-winterization-dewaxing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="9">
+        <article id="expertise-winterization-dewaxing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="9">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -621,7 +631,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-dry-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="10">
+        <article id="expertise-dry-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="10">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -655,7 +665,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-miscella-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="11">
+        <article id="expertise-miscella-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="11">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -689,7 +699,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-inter-esterification" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="12">
+        <article id="expertise-inter-esterification" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="12">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -723,7 +733,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-fatty-acid-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="13">
+        <article id="expertise-fatty-acid-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="13">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
@@ -757,7 +767,7 @@ tailwind.config = {
           </div>
         </article>
         
-        <article id="expertise-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" data-plant-id="14">
+        <article id="expertise-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="14">
           <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
             <div>
               <div class="flex items-center gap-4 mb-3">
