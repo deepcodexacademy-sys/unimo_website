@@ -48,6 +48,13 @@ tailwind.config = {
   html.js [data-reveal] .wi, html.js [data-hero] .wi { transform: translateY(110%); }
   html.js [data-fade] { opacity: 0; transform: translateY(28px); }
 
+  .bp-dots::before { content:''; position:absolute; inset:0; pointer-events:none; background-image: radial-gradient(rgba(11,22,51,.22) 1.3px, transparent 1.4px); background-size: 30px 30px; -webkit-mask-image: radial-gradient(ellipse 60% 90% at 82% 45%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 60% 90% at 82% 45%, #000 0%, transparent 75%); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes drawline { to { stroke-dashoffset: 0; } }
+  .flow { stroke-dasharray: 6 10; animation: flowmove 1.8s linear infinite; }
+  @keyframes flowmove { to { stroke-dashoffset: -32; } }
+  @media (prefers-reduced-motion: reduce) { .draw { animation: none; stroke-dashoffset: 0; } .flow { animation: none; } }
+
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
   #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
@@ -223,25 +230,24 @@ tailwind.config = {
 
 <main id="top">
 
-<section class="relative pt-36 md:pt-44 pb-16 overflow-hidden border-b border-ink/10">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+<section class="bp-dots relative pt-36 md:pt-44 pb-0 overflow-hidden border-b border-ink/10">
+  <div class="hidden md:block absolute right-[2vw] lg:right-[5vw] top-32 h-[min(54vh,440px)] text-ink opacity-40 pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 520 450" class="h-full w-auto" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" style="animation-delay:0.00s" d="M10 430H510"/><path d="M10 442H510" stroke-width="1" stroke-dasharray="3 9"/><rect class="draw" pathLength="1" style="animation-delay:0.12s" x="70" y="84" width="92" height="346" rx="14"/><path class="draw" pathLength="1" style="animation-delay:0.24s" d="M70 100Q116 28 162 100"/><path d="M70 140H162M70 180H162M70 220H162M70 260H162M70 300H162M70 340H162M70 380H162" stroke-width="1"/><rect class="draw" pathLength="1" style="animation-delay:0.36s" x="206" y="170" width="66" height="260" rx="12"/><path class="draw" pathLength="1" style="animation-delay:0.48s" d="M206 184Q239 124 272 184"/><path d="M206 220H272M206 260H272M206 300H272M206 340H272M206 380H272" stroke-width="1"/><rect class="draw" pathLength="1" style="animation-delay:0.60s" x="330" y="296" width="150" height="134" rx="10"/><path class="draw" pathLength="1" style="animation-delay:0.72s" d="M330 306Q405 244 480 306"/><path d="M330 340H480M330 382H480" stroke-width="1"/><path d="M498 300V430M512 300V430" stroke-width="1"/><path d="M498 312H512M498 328H512M498 344H512M498 360H512M498 376H512M498 392H512M498 408H512M498 424H512" stroke-width="1"/><path class="flow" stroke="#F96302" d="M116 58V24H239V128"/><path class="flow" stroke="#F96302" d="M272 236H405V268"/><path class="flow" stroke="#F96302" d="M162 396H206"/><circle cx="116" cy="58" r="4.5" fill="#F96302" stroke="none"/><circle cx="239" cy="24" r="4.5" fill="#F96302" stroke="none"/><circle cx="239" cy="128" r="4.5" fill="#F96302" stroke="none"/><circle cx="405" cy="236" r="4.5" fill="#F96302" stroke="none"/><circle cx="405" cy="268" r="4.5" fill="#F96302" stroke="none"/><circle cx="162" cy="396" r="4.5" fill="#F96302" stroke="none"/><circle cx="206" cy="396" r="4.5" fill="#F96302" stroke="none"/></svg>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="eyebrow mb-6 flex items-center gap-3" data-fade>
       <span class="inline-block w-8 h-px bg-brand"></span>
       UNIMO PROCESS TECH PVT. LTD.
     </div>
 
-    <div class="grid lg:grid-cols-12 gap-8 items-end">
-      <div class="lg:col-span-8">
-        <h1 class="display text-[13vw] sm:text-[9vw] md:text-[6.8vw] lg:text-[6.2vw] text-ink leading-[0.96]" data-hero>
-          Our Expertise.
-        </h1>
-      </div>
-      <div class="lg:col-span-4" data-fade>
-        <p class="text-base md:text-lg text-ink/75 leading-relaxed">
-          Turnkey process plants for the edible oil, oleochemical and renewable energy industries: design, engineering, manufacturing, installation and commissioning.
-        </p>
-      </div>
-    </div>
+    <h1 class="display text-[13vw] sm:text-[9vw] md:text-[6.8vw] lg:text-[6.2vw] text-ink leading-[0.96]" data-hero>
+      Our Expertise.
+    </h1>
+
+    <p class="mt-8 max-w-xl text-base md:text-lg text-ink/75 leading-relaxed" data-fade>
+      Turnkey process plants for the edible oil, oleochemical and renewable energy industries: design, engineering, manufacturing, installation and commissioning.
+    </p>
 
     <div class="mt-10 flex flex-wrap gap-3" data-fade>
       <a href="#plants" class="btn btn-dark mag">

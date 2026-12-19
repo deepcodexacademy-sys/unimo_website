@@ -60,6 +60,16 @@ tailwind.config = {
   .osart img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
   .osart:hover img { transform: scale(1.04); }
 
+  .qlink { position: relative; isolation: isolate; overflow: hidden; transition: color .4s; }
+  .qlink::before { content:''; position:absolute; inset:0; z-index:-1; background: var(--ink); transform: translateY(101%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .qlink:hover { color:#fff; }
+  .qlink:hover::before { transform: translateY(0); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes drawline { to { stroke-dashoffset: 0; } }
+  .flow { stroke-dasharray: 6 10; animation: flowmove 1.8s linear infinite; }
+  @keyframes flowmove { to { stroke-dashoffset: -32; } }
+  @media (prefers-reduced-motion: reduce) { .draw { animation: none; stroke-dashoffset: 0; } .flow { animation: none; } }
+
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
   #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
@@ -142,42 +152,32 @@ tailwind.config = {
 <main id="top">
 
 <section id="services-hero" class="relative min-h-[64svh] pt-28 md:pt-32 pb-0 flex flex-col overflow-hidden">
-  <div class="absolute right-[-18vw] md:right-[-5vw] top-[46%] -translate-y-1/2 w-[76vw] md:w-[min(52vw,720px)] aspect-square opacity-15 md:opacity-30 pointer-events-none text-ink" aria-hidden="true">
-    <svg class="service-gear w-full h-full" viewBox="0 0 600 600" fill="none">
-      <circle cx="300" cy="300" r="248" stroke="currentColor" stroke-width="1"/>
-      <circle cx="300" cy="300" r="216" stroke="currentColor" stroke-width="1" stroke-dasharray="3 8"/>
-      <circle cx="300" cy="300" r="160" stroke="currentColor" stroke-width="2"/>
-      <circle cx="300" cy="300" r="130" stroke="currentColor" stroke-width="1"/>
-      <circle cx="300" cy="300" r="58" stroke="#F96302" stroke-width="2"/>
-      <circle cx="300" cy="300" r="12" fill="#F96302"/>
-      <path d="M300 38v94m0 336v94M38 300h94m336 0h94M115 115l67 67m236 236 67 67m0-370-67 67m-236 236-67 67" stroke="currentColor" stroke-width="2"/>
-      <path d="M300 170v72m0 116v72m-130-130h72m116 0h72m-222-92 51 51m82 82 51 51m0-184-51 51m-82 82-51 51" stroke="currentColor" stroke-width="1"/>
-      <circle cx="300" cy="300" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7"/>
-    </svg>
+  <div class="hidden md:block absolute right-[1vw] lg:right-[3vw] top-[16%] w-[min(40vw,560px)] text-ink opacity-35 pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 520 410" class="w-full h-auto" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" style="animation-delay:0.07s" d="M10 392H510"/><rect class="draw" pathLength="1" style="animation-delay:0.14s" x="20" y="70" width="480" height="22" rx="3"/><rect class="draw" pathLength="1" style="animation-delay:0.21s" x="20" y="214" width="480" height="22" rx="3"/><path class="draw" pathLength="1" style="animation-delay:0.28s" d="M20.0 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.35s" d="M88.6 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.42s" d="M157.1 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.49s" d="M225.7 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.56s" d="M294.3 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.63s" d="M362.9 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.70s" d="M431.4 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.77s" d="M500.0 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.84s" d="M20.0 92L88.6 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:0.91s" d="M88.6 214L157.1 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:0.98s" d="M157.1 92L225.7 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.05s" d="M225.7 214L294.3 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.12s" d="M294.3 92L362.9 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.19s" d="M362.9 214L431.4 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.26s" d="M431.4 92L500.0 214" stroke-width="1.5"/><rect class="draw" pathLength="1" style="animation-delay:1.33s" x="84" y="236" width="22" height="146" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.40s" x="70" y="382" width="50" height="10" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.47s" x="414" y="236" width="22" height="146" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.54s" x="400" y="382" width="50" height="10" rx="2"/><path class="draw" pathLength="1" style="animation-delay:1.61s" d="M106 250L414 370M414 250L106 370" stroke-width="1"/><path d="M106 310H414" stroke-width="1" stroke-dasharray="3 7"/><path d="M20 40H500M20 32V48M500 32V48" stroke-width="1"/><circle cx="20.0" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="20.0" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="88.6" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="88.6" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="157.1" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="157.1" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="225.7" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="225.7" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="294.3" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="294.3" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="362.9" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="362.9" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="431.4" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="431.4" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="500.0" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="500.0" cy="214" r="4.5" fill="#F96302" stroke="none"/><path class="flow" stroke="#F96302" d="M106 250L414 250" stroke-width="2"/></svg>
   </div>
 
-  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex-1 flex items-center py-16 md:py-20">
-    <div class="grid md:grid-cols-12 gap-10 items-end w-full">
-      <div class="md:col-span-9">
-        <div class="eyebrow mb-8 flex items-center gap-3" data-fade>
-          <span class="inline-block w-8 h-px bg-brand"></span>
-          UNIMO PROCESS TECH · OTHER SERVICES
-        </div>
-        <h1 class="display text-[10vw] sm:text-[7.5vw] md:text-[5.6vw] lg:text-[4.6vw] max-w-[24ch] !leading-[1.1]" data-hero>
-          Additional Engineering &amp; Industrial Solutions
-        </h1>
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex-1 flex items-center py-14 md:py-16">
+    <div class="max-w-[960px]">
+      <div class="eyebrow mb-8 flex items-center gap-3" data-fade>
+        <span class="inline-block w-8 h-px bg-brand"></span>
+        UNIMO PROCESS TECH · OTHER SERVICES
       </div>
-      <div class="md:col-span-3 md:pb-2" data-fade>
-        <p class="text-base md:text-lg leading-relaxed text-ink/70">
-          Fabrication, piping, tanks, equipment and material supply &mdash; from individual items to complete installations.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#other-services" class="btn btn-dark mag">Explore solutions <span aria-hidden="true">↓</span></a>
-        </div>
+      <h1 class="display text-[10vw] sm:text-[7.5vw] md:text-[5.6vw] lg:text-[4.6vw] max-w-[24ch] !leading-[1.1]" data-hero>
+        Additional Engineering &amp; Industrial Solutions
+      </h1>
+      <p class="mt-8 max-w-xl text-base md:text-lg leading-relaxed text-ink/75" data-fade>
+        Fabrication, piping, tanks, equipment and material supply &mdash; from individual items to complete installations.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3" data-fade>
+        <a href="#other-services" class="btn btn-dark mag">Explore solutions <span aria-hidden="true">↓</span></a>
+        <a href="contact.html" class="btn btn-line mag">Request a quote <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
 
+  <nav class="relative z-10 border-t border-ink/15 bg-white/60 backdrop-blur-sm" aria-label="Solutions" data-fade>
+    <div class="mx-auto max-w-[1440px] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6"><a href="#os-01" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">01</span><span class="text-[14px] font-medium leading-snug">Structural Steel</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-02" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">02</span><span class="text-[14px] font-medium leading-snug">Piping &amp; Accessories</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-03" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">03</span><span class="text-[14px] font-medium leading-snug">Tanks &amp; Vessels</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-04" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">04</span><span class="text-[14px] font-medium leading-snug">Equipment Manufacturing</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-05" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">05</span><span class="text-[14px] font-medium leading-snug">Mechanical Components</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-06" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">06</span><span class="text-[14px] font-medium leading-snug">Material Supply</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a></div>
+  </nav>
 </section>
 
 <section id="other-intro" class="relative py-20 md:py-28 bg-white border-t border-ink/15">
