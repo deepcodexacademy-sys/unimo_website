@@ -119,6 +119,7 @@ tailwind.config = {
         <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Our Scope
       </a>
       <a class="navlink" href="expertise.html">Expertise</a>
+      <a class="navlink" href="other-services.html">Other Services</a>
       <a class="navlink" href="contact.html">Contact</a>
     </nav>
     <div class="flex items-center gap-3">
@@ -135,12 +136,13 @@ tailwind.config = {
   <a href="about.html" class="py-2">About</a>
   <a href="services.html" class="py-2 text-brand" aria-current="page">Our Scope</a>
   <a href="expertise.html" class="py-2">Expertise</a>
+  <a href="other-services.html" class="py-2">Other Services</a>
   <a href="contact.html" class="py-2">Contact</a>
 </div>
 
 <main id="top">
 
-<section id="services-hero" class="relative min-h-[82svh] pt-28 md:pt-32 pb-0 flex flex-col overflow-hidden">
+<section id="services-hero" class="relative min-h-[72svh] pt-28 md:pt-32 pb-0 flex flex-col overflow-hidden">
   <div class="absolute right-[-18vw] md:right-[-5vw] top-[46%] -translate-y-1/2 w-[76vw] md:w-[min(52vw,720px)] aspect-square opacity-15 md:opacity-30 pointer-events-none text-ink" aria-hidden="true">
     <svg class="service-gear w-full h-full" viewBox="0 0 600 600" fill="none">
       <circle cx="300" cy="300" r="248" stroke="currentColor" stroke-width="1"/>
@@ -162,7 +164,7 @@ tailwind.config = {
           <span class="inline-block w-8 h-px bg-brand"></span>
           UNIMO PROCESS TECH · OUR SCOPE
         </div>
-        <h1 class="display text-[14vw] sm:text-[11vw] md:text-[8.5vw] lg:text-[7.8vw] max-w-[12ch] leading-[.9]" data-hero>
+        <h1 class="display text-[13vw] sm:text-[9vw] md:text-[7vw] lg:text-[6vw] max-w-[11ch] leading-[.92]" data-hero>
           Engineering built to perform.
         </h1>
       </div>
@@ -190,48 +192,53 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="services-list" class="relative py-24 md:py-40 bg-white">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
-    <div class="md:col-span-3">
-      <div class="eyebrow flex items-center gap-3 text-ink/60"><span class="text-brand">01</span> Our scope</div>
+<section id="services-list" class="relative py-20 md:py-28 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-28">
+      <div class="eyebrow flex items-center gap-3 text-ink/60" data-fade><span class="text-brand">01</span> Our scope</div>
+      <h2 class="display text-[34px] sm:text-5xl lg:text-[56px] !leading-[1.04] mt-6 max-w-[16ch]" data-reveal>Complete Process Plant Solutions</h2>
+      <p class="mt-4 text-xl md:text-2xl font-medium text-brand" data-fade>From Concept to Commissioning</p>
     </div>
-    <div class="md:col-span-9">
-      <h2 class="display text-5xl sm:text-6xl md:text-7xl lg:text-[88px] max-w-[16ch]" data-reveal>Complete Process Plant Solutions – From Concept to Commissioning</h2>
-      <p class="mt-10 md:mt-14 max-w-3xl text-xl md:text-2xl leading-relaxed text-ink/85" data-fade>
+    <div class="lg:col-span-7 lg:pt-12" data-fade>
+      <p class="text-lg md:text-xl leading-relaxed text-ink/85">
         At UNIMO Process Tech Pvt. Ltd., we provide comprehensive process engineering solutions for edible oil, oleochemical, biodiesel and other process industries.
       </p>
-      <div class="mt-10 grid md:grid-cols-2 gap-8 md:gap-12 pt-10 border-t border-ink/14 text-base md:text-lg leading-relaxed text-ink/70" data-fade>
-        <p>Our services cover every stage of project development, from initial concept and engineering design to equipment manufacturing, installation, commissioning and after-sales support.</p>
-        <p>With a focus on engineering excellence, advanced technology, quality and reliability, we deliver customized, energy-efficient and cost-effective solutions tailored to meet our clients' specific industrial requirements.</p>
+      <p class="mt-6 text-base md:text-[17px] leading-relaxed text-ink/70">
+        Our services cover every stage of project development, from initial concept and engineering design to equipment manufacturing, installation, commissioning and after-sales support.
+      </p>
+      <p class="mt-6 text-base md:text-[17px] leading-relaxed text-ink/70">
+        With a focus on engineering excellence, advanced technology, quality and reliability, we deliver customized, energy-efficient and cost-effective solutions tailored to meet our clients' specific industrial requirements.
+      </p>
+      <div class="mt-10 pt-8 border-t border-ink/14 flex flex-wrap gap-2.5 text-sm font-medium">
+        <span class="px-4 py-2 rounded-full border border-ink/15">Edible Oil</span>
+        <span class="px-4 py-2 rounded-full border border-ink/15">Oleochemical</span>
+        <span class="px-4 py-2 rounded-full border border-ink/15">Biodiesel</span>
+        <span class="px-4 py-2 rounded-full border border-ink/15">Other Process Industries</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="scope-list" class="relative py-24 md:py-40 border-t border-ink/15">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
-    <div class="md:col-span-3">
-      <div class="eyebrow flex items-center gap-3 text-ink/60"><span class="text-brand">02</span> What we deliver</div>
-    </div>
-    <div class="md:col-span-9">
-      <h2 class="display text-5xl md:text-7xl lg:text-[96px] mb-16" data-reveal>Our Services Include</h2>
-      <ul class="grid sm:grid-cols-2 gap-x-12 text-xl md:text-2xl font-medium" data-stagger>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Process Design &amp; Engineering</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Plant Layout &amp; P&amp;ID Development</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>3D Engineering &amp; Utility Design</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Manufacturing of Process Equipment</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Turnkey Project Execution</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Equipment Supply &amp; Installation</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Plant Modernization &amp; Upgradation</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Commissioning &amp; Performance Testing</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Operator Training &amp; Technical Support</li>
-        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>After-Sales Service &amp; Maintenance</li>
-      </ul>
-    </div>
+<section id="scope-list" class="relative py-20 md:py-28 border-t border-ink/15">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <div class="eyebrow flex items-center gap-3 text-ink/60" data-fade><span class="text-brand">02</span> What we deliver</div>
+    <h2 class="display text-[34px] sm:text-5xl lg:text-[56px] !leading-[1.04] mt-6 mb-12 md:mb-14" data-reveal>Our Services Include</h2>
+    <ul class="grid md:grid-cols-2 gap-x-16 text-lg md:text-xl font-medium border-b border-ink/14" data-stagger>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">01</span><span class="text-brand">✦</span>Process Design &amp; Engineering</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">02</span><span class="text-brand">✦</span>Plant Layout &amp; P&amp;ID Development</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">03</span><span class="text-brand">✦</span>3D Engineering &amp; Utility Design</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">04</span><span class="text-brand">✦</span>Manufacturing of Process Equipment</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">05</span><span class="text-brand">✦</span>Turnkey Project Execution</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">06</span><span class="text-brand">✦</span>Equipment Supply &amp; Installation</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">07</span><span class="text-brand">✦</span>Plant Modernization &amp; Upgradation</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">08</span><span class="text-brand">✦</span>Commissioning &amp; Performance Testing</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">09</span><span class="text-brand">✦</span>Operator Training &amp; Technical Support</li>
+      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">10</span><span class="text-brand">✦</span>After-Sales Service &amp; Maintenance</li>
+    </ul>
   </div>
 </section>
 
-<section id="consultation" class="relative z-[60] py-24 md:py-36 bg-ink text-white overflow-hidden">
+<section id="consultation" class="relative z-[60] py-20 md:py-28 bg-ink text-white overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid lg:grid-cols-12 gap-12 items-start">
 
@@ -240,7 +247,7 @@ tailwind.config = {
           <span class="w-8 h-px bg-brand"></span>
           Turnkey Services Inquiry
         </div>
-        <h2 class="display text-4xl sm:text-6xl md:text-7xl leading-tight" data-reveal>
+        <h2 class="display text-4xl sm:text-5xl lg:text-6xl !leading-[1.04]" data-reveal>
           Need engineering or turnkey execution?
         </h2>
         <p class="text-lg md:text-xl text-white/75 leading-relaxed max-w-xl">
@@ -272,7 +279,7 @@ tailwind.config = {
       <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md flex flex-col justify-between gap-10" data-fade>
         <div>
           <div class="eyebrow text-white/50 mb-4">Send an enquiry</div>
-          <p class="display text-3xl sm:text-4xl leading-tight">Tell us about your project on the contact page.</p>
+          <p class="display text-2xl sm:text-3xl !leading-[1.1]">Tell us about your project on the contact page.</p>
           <p class="mt-5 text-white/65 text-base leading-relaxed max-w-lg">Share your process requirements, capacity, equipment scope or timeline, and our engineers will get back to you.</p>
         </div>
         <a href="contact.html#form-section" class="btn btn-line w-full justify-center !text-white !border-white/30 hover:!border-brand">
