@@ -52,7 +52,7 @@ tailwind.config = {
   .service-gear { transform-origin:50% 50%; animation:service-rotate 70s linear infinite; }
   @keyframes service-rotate { to { transform:rotate(360deg); } }
 
-  .osimg { height: clamp(220px, 34vw, 400px); }
+  .osimg { height: clamp(170px, 20vw, 260px); }
   .osnav { color: rgba(11,22,51,.6); transition: color .3s, padding .35s cubic-bezier(.2,.7,.2,1); }
   .osnav:hover { color: var(--ink); padding-left: .35rem; }
   .osnav.on { color: var(--ink); }
@@ -218,88 +218,82 @@ tailwind.config = {
         <li><a href="#os-06" class="osnav group flex items-center gap-4 py-3.5 border-t border-ink/14" data-target="os-06"><span class="font-mono text-xs text-ink/40 w-6 transition-colors group-[.on]:text-brand">06</span><span class="text-[17px] font-medium leading-snug transition-colors">Industrial Material Supply</span></a></li>
         </ul>
       </aside>
-      <div class="lg:col-span-9 space-y-8 md:space-y-10">
-      <article id="os-01" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <div class="lg:col-span-9 space-y-6 md:space-y-7">
+      <article id="os-01" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg grid grid-cols-5 gap-1.5"><div class="col-span-3 relative overflow-hidden"><img src="assets/other-services/structural-steel-fabrication.jpg" alt="Blue structural steel framework with platforms and staircase beside process equipment" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div><div class="col-span-2 relative overflow-hidden"><img src="assets/other-services/structural-steel-workshop.jpg" alt="Fabrication workshop with a welder on a steel platform and stacked piping" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">01</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">01</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Structural Steel Fabrication</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Structural Steel Fabrication</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Fabrication and supply of industrial structures, platforms, walkways, support structures and equipment foundations.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">Our fabrication solutions are developed to meet project-specific load requirements, dimensions and engineering standards. We focus on structural strength, dimensional accuracy and quality workmanship to ensure long-term operational reliability.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Industrial structures</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Platforms</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Walkways</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Support structures</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Equipment foundations</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Fabrication and supply of industrial structures, platforms, walkways, support structures and equipment foundations.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">Our fabrication solutions are developed to meet project-specific load requirements, dimensions and engineering standards. We focus on structural strength, dimensional accuracy and quality workmanship to ensure long-term operational reliability.</p>
           </div>
         </div>
       </article>
-      <article id="os-02" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <article id="os-02" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/industrial-piping.jpg" alt="Large stainless and blue process pipework with valves on a steel frame" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">02</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">02</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Industrial Piping &amp; Accessories</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Industrial Piping &amp; Accessories</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Supply and fabrication of process piping, pipelines, fittings, valves, flanges and associated mechanical accessories.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">We provide piping solutions suitable for various industrial process applications, considering operating conditions and material compatibility. Customised fabrication and installation support can be arranged according to project specifications.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Process piping</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Pipelines</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Fittings</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Valves</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Flanges</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Supply and fabrication of process piping, pipelines, fittings, valves, flanges and associated mechanical accessories.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">We provide piping solutions suitable for various industrial process applications, considering operating conditions and material compatibility. Customised fabrication and installation support can be arranged according to project specifications.</p>
           </div>
         </div>
       </article>
-      <article id="os-03" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <article id="os-03" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/storage-tanks-vessels.jpg" alt="Row of stainless steel storage tanks with access ladders" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">03</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">03</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Storage Tanks &amp; Vessels</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Storage Tanks &amp; Vessels</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Design, fabrication and supply of industrial storage tanks, process vessels and customised tank solutions.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">Our solutions are available in different capacities, materials and configurations to suit specific storage and processing requirements. Each unit can be manufactured in accordance with approved drawings and applicable engineering standards.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Storage tanks</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Process vessels</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Customised tanks</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Design, fabrication and supply of industrial storage tanks, process vessels and customised tank solutions.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">Our solutions are available in different capacities, materials and configurations to suit specific storage and processing requirements. Each unit can be manufactured in accordance with approved drawings and applicable engineering standards.</p>
           </div>
         </div>
       </article>
-      <article id="os-04" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <article id="os-04" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/process-equipment-manufacturing.jpg" alt="Heat exchangers and process vessels on skids inside a fabrication hall" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">04</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">04</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Process Equipment Manufacturing</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Process Equipment Manufacturing</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Customised manufacturing of process equipment and machinery according to project requirements and engineering drawings.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">We undertake equipment manufacturing in MS, SS304, SS316 and other suitable materials based on process requirements. Our focus is on functional design, manufacturing precision and dependable equipment performance.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">MS</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">SS304</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">SS316</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Other suitable materials</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Customised manufacturing of process equipment and machinery according to project requirements and engineering drawings.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">We undertake equipment manufacturing in MS, SS304, SS316 and other suitable materials based on process requirements. Our focus is on functional design, manufacturing precision and dependable equipment performance.</p>
           </div>
         </div>
       </article>
-      <article id="os-05" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <article id="os-05" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/mechanical-equipment-components.jpg" alt="Blue electric motors and roller conveyors on an industrial production floor" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">05</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">05</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Mechanical Equipment &amp; Components</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Mechanical Equipment &amp; Components</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Supply of pumps, motors, conveyors, mechanical drives and other essential industrial components.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">We assist clients in selecting suitable equipment based on capacity, operating conditions and application requirements. Our objective is to ensure compatibility with the overall plant design and smooth integration into industrial operations.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Pumps</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Motors</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Conveyors</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Mechanical drives</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Supply of pumps, motors, conveyors, mechanical drives and other essential industrial components.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">We assist clients in selecting suitable equipment based on capacity, operating conditions and application requirements. Our objective is to ensure compatibility with the overall plant design and smooth integration into industrial operations.</p>
           </div>
         </div>
       </article>
-      <article id="os-06" class="osart group bg-white rounded-3xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
+      <article id="os-06" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/industrial-material-supply.jpg" alt="Stacks of steel plates, bars, box sections and coils in a warehouse" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-5 bottom-5 display text-[34px] leading-none px-4 py-3 rounded-2xl bg-ink text-white">06</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">06</span>
         </div>
-        <div class="p-6 md:p-10 grid md:grid-cols-12 gap-6 md:gap-10">
-          <h3 class="md:col-span-5 display text-[26px] md:text-[32px] !leading-[1.1]">Industrial Material Supply</h3>
+        <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
+          <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Industrial Material Supply</h3>
           <div class="md:col-span-7">
-            <p class="text-lg font-medium leading-relaxed text-ink/90">Procurement and supply of MS and SS plates, pipes, angles, channels, beams, flats and other engineering materials.</p>
-            <p class="mt-4 text-base leading-relaxed text-ink/65">We support project procurement through material selection based on specified grades, dimensions and technical requirements. Our supply approach focuses on material quality, specification compliance and timely availability to support project execution.</p>
-            <div class="mt-6 flex flex-wrap gap-2"><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Plates</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Pipes</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Angles</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Channels</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Beams</span><span class="px-3.5 py-1.5 rounded-full border border-ink/15 text-[13px] font-medium text-ink/75">Flats</span></div>
+            <p class="text-base font-medium leading-relaxed text-ink/90">Procurement and supply of MS and SS plates, pipes, angles, channels, beams, flats and other engineering materials.</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">We support project procurement through material selection based on specified grades, dimensions and technical requirements. Our supply approach focuses on material quality, specification compliance and timely availability to support project execution.</p>
           </div>
         </div>
       </article>
