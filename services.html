@@ -60,11 +60,11 @@ tailwind.config = {
   #services-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(11,22,51,.055) 1px, transparent 1px),linear-gradient(90deg,rgba(11,22,51,.055) 1px,transparent 1px); background-size:72px 72px; background-position:-1px -1px; -webkit-mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); }
   .service-gear { transform-origin:50% 50%; animation:service-rotate 70s linear infinite; }
   @keyframes service-rotate { to { transform:rotate(360deg); } }
-  .scard { flex: 0 0 auto; width: min(82vw, 360px); position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(11,22,51,.14); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; background: #fff; color: var(--ink); transition: color .45s, border-color .45s, transform .45s cubic-bezier(.2,.7,.2,1); }
+  .scard { flex: 0 0 auto; width: min(82vw, 360px); position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(11,22,51,.14); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; background: #fff; color: var(--ink); transition: color .45s, border-color .45s, translate .45s cubic-bezier(.2,.7,.2,1); }
   @media (min-width: 768px) { .scard { height: 44vh; min-height: 340px; } }
   .scard::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; background: var(--brand); transform: scaleX(.18); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .scard::after { content:''; position:absolute; inset:0; z-index:-1; background: var(--ink); transform: translateY(101%); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-  .scard:hover { color:#fff; border-color: var(--ink); transform: translateY(-6px); }
+  .scard:hover { color:#fff; border-color: var(--ink); translate: 0 -6px; }
   .scard:hover::before { transform: scaleX(1); }
   .scard:hover::after { transform: translateY(0); }
   .scard .snum { color: transparent; -webkit-text-stroke: 1.5px var(--brand); transition: color .45s; }
@@ -179,7 +179,7 @@ tailwind.config = {
           <span class="inline-block w-8 h-px bg-brand"></span>
           UNIMO PROCESS TECH · OUR SCOPE
         </div>
-        <h1 class="display text-[13vw] sm:text-[9vw] md:text-[7vw] lg:text-[6vw] max-w-[11ch] leading-[.92]" data-hero>
+        <h1 class="display text-[11vw] sm:text-[8vw] md:text-[6vw] lg:text-[5.2vw] max-w-[17ch] !leading-[1.1]" data-hero>
           Engineering built to perform.
         </h1>
       </div>
@@ -564,7 +564,7 @@ tailwind.config = {
       setStep(1);
       gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#scope-list', start: 'top top', end: () => '+=' + dist(), pin: '#spin', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1,
         onUpdate: s => setStep(Math.min(total, Math.round(s.progress * (total - 1)) + 1)) } });
-      gsap.from('#strack .scard', { opacity: 0, y: 60, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#scope-list', start: 'top 70%', once: true } });
+      gsap.from('#strack .scard', { opacity: 0, y: 60, duration: 1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#scope-list', start: 'top 70%', once: true } });
     });
     mm.add('(max-width: 767px)', () => {
       gsap.from('#strack .scard', { opacity: 0, y: 40, duration: .8, stagger: .08, scrollTrigger: { trigger: '#strack', start: 'top 85%', once: true } });
