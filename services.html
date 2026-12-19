@@ -60,6 +60,7 @@ tailwind.config = {
   #services-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(11,22,51,.055) 1px, transparent 1px),linear-gradient(90deg,rgba(11,22,51,.055) 1px,transparent 1px); background-size:72px 72px; background-position:-1px -1px; -webkit-mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); }
   .service-gear { transform-origin:50% 50%; animation:service-rotate 70s linear infinite; }
   @keyframes service-rotate { to { transform:rotate(360deg); } }
+  .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
 
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
@@ -219,22 +220,60 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="scope-list" class="relative py-20 md:py-28 border-t border-ink/15">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="eyebrow flex items-center gap-3 text-ink/60" data-fade><span class="text-brand">02</span> What we deliver</div>
-    <h2 class="display text-[34px] sm:text-5xl lg:text-[56px] !leading-[1.04] mt-6 mb-12 md:mb-14" data-reveal>Our Services Include</h2>
-    <ul class="grid md:grid-cols-2 gap-x-16 text-lg md:text-xl font-medium border-b border-ink/14" data-stagger>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">01</span><span class="text-brand">✦</span>Process Design &amp; Engineering</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">02</span><span class="text-brand">✦</span>Plant Layout &amp; P&amp;ID Development</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">03</span><span class="text-brand">✦</span>3D Engineering &amp; Utility Design</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">04</span><span class="text-brand">✦</span>Manufacturing of Process Equipment</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">05</span><span class="text-brand">✦</span>Turnkey Project Execution</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">06</span><span class="text-brand">✦</span>Equipment Supply &amp; Installation</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">07</span><span class="text-brand">✦</span>Plant Modernization &amp; Upgradation</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">08</span><span class="text-brand">✦</span>Commissioning &amp; Performance Testing</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">09</span><span class="text-brand">✦</span>Operator Training &amp; Technical Support</li>
-      <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-xs font-mono text-ink/40 w-6">10</span><span class="text-brand">✦</span>After-Sales Service &amp; Maintenance</li>
-    </ul>
+<section id="scope-list" class="relative bg-white overflow-hidden border-t border-ink/15">
+  <div id="spin" class="md:h-screen flex flex-col justify-center py-20 md:py-0">
+    <div class="mx-auto max-w-[1440px] w-full px-5 md:px-10 mb-10 md:mb-14 grid md:grid-cols-12 gap-6 items-end">
+      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">02</span> What we deliver</div>
+      <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Our Services Include</h2>
+    </div>
+
+    <div id="strack" class="flex flex-col md:flex-row gap-5 px-5 md:px-10 will-change-transform">
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">01</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Process Design &amp; Engineering</h3><p class="text-ink/70 leading-relaxed">Thermodynamic simulation, mass and energy balances and material flow optimization for efficient plants.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">02</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Plant Layout &amp; P&amp;ID Development</h3><p class="text-ink/70 leading-relaxed">Optimized equipment arrangement, detailed instrumentation diagrams and process control philosophy.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">03</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">3D Engineering &amp; Utility Design</h3><p class="text-ink/70 leading-relaxed">Full 3D modelling with clash detection, plus steam, cooling water, compressed air and vacuum systems.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">04</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Manufacturing of Process Equipment</h3><p class="text-ink/70 leading-relaxed">In-house fabrication of pressure vessels, reactors, heat exchangers, columns and storage tanks.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">05</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Turnkey Project Execution</h3><p class="text-ink/70 leading-relaxed">Single-point accountability across procurement, logistics, site erection and handover.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">06</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Equipment Supply &amp; Installation</h3><p class="text-ink/70 leading-relaxed">Shop-tested equipment delivery with mechanical erection, piping and electrical integration on site.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">07</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Plant Modernization &amp; Upgradation</h3><p class="text-ink/70 leading-relaxed">Upgrading existing plants for higher capacity, better efficiency and lower utility consumption.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">08</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Commissioning &amp; Performance Testing</h3><p class="text-ink/70 leading-relaxed">Dry and wet trials, performance runs and throughput verification for a smooth start-up.</p></div>
+      </div>
+      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
+        <span class="display text-7xl text-brand">09</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Operator Training &amp; Technical Support</h3><p class="text-ink/70 leading-relaxed">Standard operating procedures, safety drills and hands-on training for your operating team.</p></div>
+      </div>
+      <div class="pcard rounded-3xl p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-ink text-white">
+        <span class="display text-7xl text-brand">10</span>
+        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">After-Sales Service &amp; Maintenance</h3><p class="text-white/70 leading-relaxed">Scheduled inspections, spare parts supply and lifecycle technical assistance for maximum uptime.</p></div>
+      </div>
+    </div>
+
+    <div class="hidden md:block mx-auto max-w-[1440px] w-full px-10 mt-12">
+      <div class="eyebrow mb-4 flex justify-between text-ink/60"><span>Service <b id="snum" class="text-brand font-medium">01</b> / 10</span><span>Scroll →</span></div>
+      <div class="h-[2px] bg-ink/10 relative"><div id="sbar" class="absolute inset-0 bg-brand origin-left" style="transform:scaleX(0)"></div></div>
+    </div>
   </div>
 </section>
 
@@ -434,15 +473,18 @@ tailwind.config = {
     revealWords.forEach(({ element, words }) => {
       gsap.to(words, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: element, start: 'top 85%', once: true } });
     });
-    $$('[data-stagger]').forEach(list => {
-      gsap.from(list.children, {
-        opacity: 0,
-        y: 24,
-        duration: .8,
-        stagger: .06,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: list, start: 'top 85%', once: true }
-      });
+    // services: horizontal card track (same as homepage process section)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      const track = $('#strack');
+      const total = track.children.length;
+      const dist = () => track.scrollWidth - innerWidth + 80;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#scope-list', start: 'top top', end: () => '+=' + dist(), pin: '#spin', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1,
+        onUpdate: s => { gsap.set('#sbar', { scaleX: s.progress }); $('#snum').textContent = String(Math.min(total, Math.round(s.progress * (total - 1)) + 1)).padStart(2, '0'); } } });
+      gsap.from('#strack .pcard', { opacity: 0, y: 60, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#scope-list', start: 'top 70%', once: true } });
+    });
+    mm.add('(max-width: 767px)', () => {
+      gsap.from('#strack .pcard', { opacity: 0, y: 40, duration: .8, stagger: .08, scrollTrigger: { trigger: '#strack', start: 'top 85%', once: true } });
     });
     ScrollTrigger.refresh();
   }
