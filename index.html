@@ -17,9 +17,9 @@ tailwind.config = {
       colors: {
         paper: '#F5F3EE',
         ink: '#0B1633',
-        navy: '#0A2463',
+        navy: '#001AB2',
         brand: '#F96302',
-        cobalt: '#0022EE'
+        cobalt: '#001AB2'
       },
       fontFamily: {
         display: ['Roboto', 'system-ui', 'sans-serif'],
@@ -55,8 +55,8 @@ tailwind.config = {
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
   /* loader */
-  #loader { position: fixed; inset: 0; background: #0A1330; z-index: 100; color: #fff; }
-  #loader .curtain { position: absolute; inset: 0; background: #0A1330; }
+  #loader { position: fixed; inset: 0; background:#001AB2; z-index: 100; color: #fff; }
+  #loader .curtain { position: absolute; inset: 0; background:#001AB2; }
 
   /* cursor */
   #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
@@ -80,7 +80,7 @@ tailwind.config = {
   .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.5rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
   .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
   .btn:hover::before { transform: translateY(0); }
-  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark { background:#001AB2; color: #fff; }
   .btn-line { border: 1px solid rgba(11,22,51,.25); }
   .btn-line:hover { color:#fff; border-color: var(--brand); }
   .btn-light { background:#fff; color: var(--ink); }
@@ -89,7 +89,7 @@ tailwind.config = {
   /* expertise rows */
   .xrow { position: relative; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 1rem; border-top: 1px solid rgba(11,22,51,.14); overflow: hidden; isolation: isolate; color: inherit; text-decoration: none; transition: color .45s, padding .45s cubic-bezier(.2,.7,.2,1); cursor: pointer; }
   .xrow:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-  .xrow::before { content:''; position:absolute; inset:0; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index:-1; }
+  .xrow::before { content:''; position:absolute; inset:0; background:#001AB2; transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index:-1; }
   .xrow:hover { color:#fff; padding-left: 2rem; }
   .xrow:hover::before { transform: scaleY(1); }
   .xrow:hover .xarrow { transform: translateX(0) rotate(0); opacity: 1; }
@@ -123,7 +123,7 @@ tailwind.config = {
   .industry-card-arrow { display:grid; width:42px; height:42px; place-items:center; border:1px solid rgba(11,22,51,.18); border-radius:50%; transition:background .3s, color .3s, border-color .3s, transform .3s; }
   .industry-card:hover .industry-card-arrow { transform:translateX(3px); border-color:var(--brand); background:var(--brand); color:#fff; }
   .industry-carousel-button { display:grid; width:44px; height:44px; place-items:center; border:1px solid rgba(11,22,51,.2); border-radius:50%; transition:background .25s, color .25s, border-color .25s; }
-  .industry-carousel-button:hover:not(:disabled) { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .industry-carousel-button:hover:not(:disabled) { border-color:#001AB2; background:#001AB2; color:#fff; }
   .industry-carousel-button:disabled { cursor:default; }
   @media (max-width: 1023px) { .industry-card { flex-basis:calc((100% - 1rem) / 2); } }
   @media (max-width: 639px) { .industry-card { flex-basis:100%; min-height:300px; } .industry-card-image-wrap { height:148px; } }
@@ -196,14 +196,14 @@ tailwind.config = {
     <div class="flex items-center gap-3">
       <a href="contact.html" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
-        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+        <span class="block w-5 h-[2px] bg-[#001AB2] relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-[#001AB2] after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-[#001AB2]"></span>
       </button>
     </div>
   </div>
 </header>
 
 <!-- mobile menu -->
-<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+<div id="menu" class="fixed inset-0 z-40 bg-[#001AB2] text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
   <a href="services.html" class="py-2">Our Scope</a>
   <a href="expertise.html" class="py-2">Expertise</a>
@@ -223,7 +223,7 @@ tailwind.config = {
   </div>
 
   <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-16">
-    <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-ink"></span>UNIMO Process Tech Pvt. Ltd.</div>
+    <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-[#001AB2]"></span>UNIMO Process Tech Pvt. Ltd.</div>
     <h1 class="display max-w-[13ch] md:max-w-[11ch]" style="font-size: clamp(1.75rem, 6.5vw, 6.5rem)" data-hero>
       Process technologies &amp; turnkey solutions.
     </h1>
@@ -401,7 +401,7 @@ tailwind.config = {
         <span class="display text-7xl text-brand">07</span>
         <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Commissioning</h3><p class="text-ink/70 leading-relaxed">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p></div>
       </div>
-      <div class="pcard rounded-3xl p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-ink text-white">
+      <div class="pcard rounded-3xl p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-[#001AB2] text-white">
         <span class="display text-7xl text-brand">08</span>
         <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Training &amp; after-sales support</h3><p class="text-white/70 leading-relaxed">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p></div>
       </div>
@@ -409,7 +409,7 @@ tailwind.config = {
 
     <div class="hidden md:block mx-auto max-w-[1440px] w-full px-10 mt-12">
       <div class="eyebrow mb-4 flex justify-between text-ink/60"><span>Step <b id="pnum" class="text-brand font-medium">01</b> / 08</span><span>Scroll →</span></div>
-      <div class="h-[2px] bg-ink/10 relative"><div id="pbar" class="absolute inset-0 bg-brand origin-left" style="transform:scaleX(0)"></div></div>
+      <div class="h-[2px] bg-[#001AB2]/10 relative"><div id="pbar" class="absolute inset-0 bg-brand origin-left" style="transform:scaleX(0)"></div></div>
     </div>
   </div>
 </section>
@@ -436,18 +436,18 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="strengths" class="relative bg-ink text-white py-24 md:py-36 overflow-hidden">
+<section id="strengths" class="relative bg-[#001AB2] text-white py-24 md:py-36 overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid md:grid-cols-12 gap-10 mb-16">
       <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">05</span> Our strengths</div>
       <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Five things we don’t compromise on.</h2>
     </div>
     <div class="grid md:grid-cols-5 gap-px bg-white/15 rounded-3xl overflow-hidden" data-stagger>
-      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Quality</span><p class="text-lg leading-snug text-white/85">Designed and manufactured to international quality standards.</p></div>
-      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Innovation</span><p class="text-lg leading-snug text-white/85">Modern process technology for maximum efficiency.</p></div>
-      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Experience</span><p class="text-lg leading-snug text-white/85">Extensive expertise in domestic and overseas projects.</p></div>
-      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Customer satisfaction</span><p class="text-lg leading-snug text-white/85">Dedicated technical support throughout the project lifecycle.</p></div>
-      <div class="bg-ink p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-navy transition-colors duration-500"><span class="eyebrow text-brand">Complete responsibility</span><p class="text-lg leading-snug text-white/85">From concept to commissioning, under one roof.</p></div>
+      <div class="bg-[#001AB2] p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] transition-colors duration-500"><span class="eyebrow text-brand">Quality</span><p class="text-lg leading-snug text-white/85">Designed and manufactured to international quality standards.</p></div>
+      <div class="bg-[#001AB2] p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] transition-colors duration-500"><span class="eyebrow text-brand">Innovation</span><p class="text-lg leading-snug text-white/85">Modern process technology for maximum efficiency.</p></div>
+      <div class="bg-[#001AB2] p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] transition-colors duration-500"><span class="eyebrow text-brand">Experience</span><p class="text-lg leading-snug text-white/85">Extensive expertise in domestic and overseas projects.</p></div>
+      <div class="bg-[#001AB2] p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] transition-colors duration-500"><span class="eyebrow text-brand">Customer satisfaction</span><p class="text-lg leading-snug text-white/85">Dedicated technical support throughout the project lifecycle.</p></div>
+      <div class="bg-[#001AB2] p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] transition-colors duration-500"><span class="eyebrow text-brand">Complete responsibility</span><p class="text-lg leading-snug text-white/85">From concept to commissioning, under one roof.</p></div>
     </div>
   </div>
 </section>
@@ -495,7 +495,7 @@ tailwind.config = {
     <!-- Location Card + Map Grid -->
     <div class="grid lg:grid-cols-12 gap-8 items-stretch" data-fade>
       <!-- Left Column: Details & Fast Facts -->
-      <div class="lg:col-span-5 flex flex-col justify-between rounded-[28px] bg-ink text-white p-8 md:p-10 relative overflow-hidden">
+      <div class="lg:col-span-5 flex flex-col justify-between rounded-[28px] bg-[#001AB2] text-white p-8 md:p-10 relative overflow-hidden">
         <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full border border-white/10 pointer-events-none opacity-40"></div>
         <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full border border-brand/20 pointer-events-none"></div>
 
@@ -559,7 +559,7 @@ tailwind.config = {
           </a>
         </div>
 
-        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden bg-ink/5 min-h-[380px]">
+        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden bg-[#001AB2]/5 min-h-[380px]">
           <iframe
             title="UNIMO Process Tech Private Limited Google Map"
             src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"

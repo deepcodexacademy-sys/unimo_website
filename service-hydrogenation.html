@@ -18,9 +18,9 @@ tailwind.config = {
       colors: {
         paper: '#F5F3EE',
         ink: '#0B1633',
-        navy: '#0A2463',
+        navy: '#001AB2',
         brand: '#F96302',
-        cobalt: '#0022EE'
+        cobalt: '#001AB2'
       },
       fontFamily: {
         display: ['Roboto', 'system-ui', 'sans-serif'],
@@ -69,7 +69,7 @@ tailwind.config = {
   .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.45rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
   .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
   .btn:hover::before { transform: translateY(0); }
-  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark { background:#001AB2; color: #fff; }
   .btn-line { border: 1px solid rgba(11,22,51,.25); }
   .btn-line:hover { color:#fff; border-color: var(--brand); }
 
@@ -108,13 +108,13 @@ tailwind.config = {
     <div class="flex items-center gap-3">
       <a href="contact.html" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
-        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+        <span class="block w-5 h-[2px] bg-[#001AB2] relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-[#001AB2] after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-[#001AB2]"></span>
       </button>
     </div>
   </div>
 </header>
 
-<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+<div id="menu" class="fixed inset-0 z-40 bg-[#001AB2] text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
   <a href="services.html" class="py-2">Our Scope</a>
   <a href="expertise.html" class="py-2 text-brand" aria-current="page">Expertise</a>

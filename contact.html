@@ -17,9 +17,9 @@ tailwind.config = {
       colors: {
         paper: '#F5F3EE',
         ink: '#0B1633',
-        navy: '#0A2463',
+        navy: '#001AB2',
         brand: '#F96302',
-        cobalt: '#0022EE'
+        cobalt: '#001AB2'
       },
       fontFamily: {
         display: ['Roboto', 'system-ui', 'sans-serif'],
@@ -57,13 +57,13 @@ tailwind.config = {
   .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.5rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
   .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
   .btn:hover::before { transform: translateY(0); }
-  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark { background:#001AB2; color: #fff; }
   .btn-line { border: 1px solid rgba(11,22,51,.25); }
   .btn-line:hover { color:#fff; border-color: var(--brand); }
   .btn-light { background:#fff; color: var(--ink); }
   .btn-light:hover { color:#fff; }
   .btn-brand { background: var(--brand); color: #fff; }
-  .btn-brand::before { background: var(--ink); }
+  .btn-brand::before { background:#001AB2; }
 
   /* form inputs – contact page specific (dark bg) */
   .contact-input {
@@ -159,14 +159,14 @@ tailwind.config = {
     <div class="flex items-center gap-3">
       <a href="contact.html#sendmsg" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Menu">
-        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+        <span class="block w-5 h-[2px] bg-[#001AB2] relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-[#001AB2] after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-[#001AB2]"></span>
       </button>
     </div>
   </div>
 </header>
 
 <!-- mobile menu -->
-<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+<div id="menu" class="fixed inset-0 z-40 bg-[#001AB2] text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
   <a href="services.html" class="py-2">Our Scope</a>
   <a href="expertise.html" class="py-2">Expertise</a>
@@ -187,7 +187,7 @@ tailwind.config = {
   <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-20 md:pt-32 pb-20 md:pb-28">
     <div class="grid lg:grid-cols-12 gap-10 items-end">
       <div class="lg:col-span-7">
-        <div class="eyebrow mb-6 flex items-center gap-3 fade-up"><span class="inline-block w-8 h-px bg-ink"></span>Get in touch</div>
+        <div class="eyebrow mb-6 flex items-center gap-3 fade-up"><span class="inline-block w-8 h-px bg-[#001AB2]"></span>Get in touch</div>
         <h1 class="display text-[12vw] sm:text-[9vw] md:text-[7vw] lg:text-[5.8vw] fade-up">
           Let's build your next plant.
         </h1>
@@ -245,7 +245,7 @@ tailwind.config = {
 
       <!-- Working Hours -->
       <div class="info-card rounded-[24px] bg-white border border-ink/10 p-7 flex flex-col justify-between min-h-[200px]">
-        <div class="w-12 h-12 rounded-2xl bg-ink/5 flex items-center justify-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-[#001AB2]/5 flex items-center justify-center mb-6">
           <svg class="w-5 h-5 text-ink/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div>
@@ -265,7 +265,7 @@ tailwind.config = {
 
       <!-- Left: Contact Form -->
       <div class="lg:col-span-7 order-2 lg:order-1">
-        <div class="rounded-[32px] bg-navy p-8 md:p-12 lg:p-14 relative overflow-hidden">
+        <div class="rounded-[32px] bg-[#001AB2] p-8 md:p-12 lg:p-14 relative overflow-hidden">
           <!-- Background decoration -->
           <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full border border-white/5 pointer-events-none"></div>
           <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full border border-brand/10 pointer-events-none"></div>
@@ -392,7 +392,7 @@ tailwind.config = {
           <span>↗</span>
         </a>
       </div>
-      <div class="relative w-full rounded-[24px] overflow-hidden bg-ink/5" style="min-height: 420px;">
+      <div class="relative w-full rounded-[24px] overflow-hidden bg-[#001AB2]/5" style="min-height: 420px;">
         <iframe
           title="UNIMO Process Tech Location"
           src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"

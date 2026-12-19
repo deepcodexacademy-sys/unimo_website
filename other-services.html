@@ -17,9 +17,9 @@ tailwind.config = {
       colors: {
         paper: '#F5F3EE',
         ink: '#0B1633',
-        navy: '#0A2463',
+        navy: '#001AB2',
         brand: '#F96302',
-        cobalt: '#0022EE'
+        cobalt: '#001AB2'
       },
       fontFamily: {
         display: ['Roboto', 'system-ui', 'sans-serif'],
@@ -61,7 +61,7 @@ tailwind.config = {
   .osart:hover img { transform: scale(1.04); }
 
   .qlink { position: relative; isolation: isolate; overflow: hidden; transition: color .4s; }
-  .qlink::before { content:''; position:absolute; inset:0; z-index:-1; background: var(--ink); transform: translateY(101%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .qlink::before { content:''; position:absolute; inset:0; z-index:-1; background:#001AB2; transform: translateY(101%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
   .qlink:hover { color:#fff; }
   .qlink:hover::before { transform: translateY(0); }
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -91,7 +91,7 @@ tailwind.config = {
   .btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.45rem; border-radius: 99px; font-weight: 600; font-size: 14px; overflow: hidden; isolation: isolate; transition: color .4s; }
   .btn::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: -1; border-radius: 99px; }
   .btn:hover::before { transform: translateY(0); }
-  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark { background:#001AB2; color: #fff; }
   .btn-line { border: 1px solid rgba(11,22,51,.25); }
   .btn-line:hover { color:#fff; border-color: var(--brand); }
 
@@ -134,13 +134,13 @@ tailwind.config = {
     <div class="flex items-center gap-3">
       <a href="contact.html" class="btn btn-dark mag hidden sm:inline-flex">Get a Quote</a>
       <button id="menuBtn" class="lg:hidden w-11 h-11 grid place-items-center rounded-full border border-ink/20" aria-label="Open menu">
-        <span class="block w-5 h-[2px] bg-ink relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-ink after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-ink"></span>
+        <span class="block w-5 h-[2px] bg-[#001AB2] relative before:absolute before:left-0 before:-top-[6px] before:w-5 before:h-[2px] before:bg-[#001AB2] after:absolute after:left-0 after:top-[6px] after:w-5 after:h-[2px] after:bg-[#001AB2]"></span>
       </button>
     </div>
   </div>
 </header>
 
-<div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
+<div id="menu" class="fixed inset-0 z-40 bg-[#001AB2] text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <!-- <a href="index.html" class="py-2">Home</a> -->
   <a href="about.html" class="py-2">About</a>
   <a href="services.html" class="py-2">Our Scope</a>
@@ -222,7 +222,7 @@ tailwind.config = {
       <article id="os-01" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg grid grid-cols-5 gap-1.5"><div class="col-span-3 relative overflow-hidden"><img src="assets/other-services/structural-steel-fabrication.jpg" alt="Blue structural steel framework with platforms and staircase beside process equipment" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div><div class="col-span-2 relative overflow-hidden"><img src="assets/other-services/structural-steel-workshop.jpg" alt="Fabrication workshop with a welder on a steel platform and stacked piping" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">01</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">01</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Structural Steel Fabrication</h3>
@@ -235,7 +235,7 @@ tailwind.config = {
       <article id="os-02" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/industrial-piping.jpg" alt="Large stainless and blue process pipework with valves on a steel frame" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">02</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">02</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Industrial Piping &amp; Accessories</h3>
@@ -248,7 +248,7 @@ tailwind.config = {
       <article id="os-03" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/storage-tanks-vessels.jpg" alt="Row of stainless steel storage tanks with access ladders" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">03</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">03</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Storage Tanks &amp; Vessels</h3>
@@ -261,7 +261,7 @@ tailwind.config = {
       <article id="os-04" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/process-equipment-manufacturing.jpg" alt="Heat exchangers and process vessels on skids inside a fabrication hall" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">04</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">04</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Process Equipment Manufacturing</h3>
@@ -274,7 +274,7 @@ tailwind.config = {
       <article id="os-05" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/mechanical-equipment-components.jpg" alt="Blue electric motors and roller conveyors on an industrial production floor" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">05</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">05</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Mechanical Equipment &amp; Components</h3>
@@ -287,7 +287,7 @@ tailwind.config = {
       <article id="os-06" class="osart group bg-white rounded-2xl border border-ink/12 overflow-hidden scroll-mt-28" data-fade>
         <div class="relative">
           <div class="osimg relative overflow-hidden"><img src="assets/other-services/industrial-material-supply.jpg" alt="Stacks of steel plates, bars, box sections and coils in a warehouse" loading="lazy" class="absolute inset-0 w-full h-full object-cover"></div>
-          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-ink text-white">06</span>
+          <span class="absolute left-4 bottom-4 display text-[24px] leading-none px-3 py-2 rounded-xl bg-[#001AB2] text-white">06</span>
         </div>
         <div class="p-5 md:p-7 grid md:grid-cols-12 gap-4 md:gap-8">
           <h3 class="md:col-span-5 display text-[22px] md:text-[26px] !leading-[1.12]">Industrial Material Supply</h3>
