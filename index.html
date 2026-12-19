@@ -740,6 +740,11 @@ tailwind.config = {
     return { big, small };
   }
   const hero = buildHeroGear($('#heroGear'));
+  /* registered mark, placed as on the logo artwork (top-right, in the gear opening) */
+  const reg = el('g', { transform: 'translate(125 -122)' }, $('#heroGear'));
+  el('circle', { r: 21, fill: 'none', stroke: '#0B1633', 'stroke-width': 3.5 }, reg);
+  const regR = el('text', { x: 0, y: 11, 'text-anchor': 'middle', 'font-family': 'Arial, Helvetica, sans-serif', 'font-weight': 700, 'font-size': 31, fill: '#0B1633' }, reg);
+  regR.textContent = 'R';
   const foot = buildHeroGear($('#footGear'), '#fff');
 
   /* blueprint ring around hero gear */
