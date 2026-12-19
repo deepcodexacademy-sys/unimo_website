@@ -70,9 +70,7 @@ tailwind.config = {
 
   /* Glass Nav */
   .glass-nav {
-    background: rgba(6, 9, 19, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(6, 9, 19, 0.92);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   @media (max-width: 767px) {
@@ -197,7 +195,7 @@ tailwind.config = {
 </header>
 
 <!-- MOBILE DRAWER -->
-<div id="mobileDrawer" class="fixed inset-0 z-40 bg-[#001AB2]/98 backdrop-blur-xl flex flex-col justify-between p-8 pt-28 translate-x-full transition-transform duration-500">
+<div id="mobileDrawer" class="fixed inset-0 z-40 bg-[#001AB2]/98 flex flex-col justify-between p-8 pt-28 translate-x-full transition-transform duration-500">
   <div class="flex flex-col gap-5 text-3xl font-bold">
     <a href="about.html" class="text-signal">About</a>
     <a href="services.html" class="text-slate-400 hover:text-white">Our Scope</a>
@@ -791,7 +789,7 @@ tailwind.config = {
      aria-hidden="true"
      data-lenis-prevent="true">
   
-  <div id="modalBackdrop" class="absolute inset-0 bg-[#001AB2]/85 backdrop-blur-md transition-opacity duration-300 cursor-pointer"></div>
+  <div id="modalBackdrop" class="absolute inset-0 bg-[#001AB2]/85 transition-opacity duration-300 cursor-pointer"></div>
 
   <div id="modalDialog" 
        class="relative w-full max-w-7xl max-h-[90vh] flex flex-col bg-[#070b18]/95 border border-white/15 rounded-3xl md:rounded-[32px] shadow-2xl shadow-black/80 overflow-hidden transform scale-95 transition-all duration-300 ease-out tech-grid"
@@ -800,7 +798,7 @@ tailwind.config = {
     <div class="pointer-events-none absolute -top-32 -left-32 w-80 h-80 bg-signal/15 rounded-full blur-[100px]"></div>
     <div class="pointer-events-none absolute -bottom-32 -right-32 w-80 h-80 bg-electric/20 rounded-full blur-[100px]"></div>
 
-    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-5 sm:py-6 border-b border-white/10 bg-[#070b18]/90 backdrop-blur-md flex items-start justify-between gap-4">
+    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-5 sm:py-6 border-b border-white/10 bg-[#070b18]/90 flex items-start justify-between gap-4">
       <div>
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2">
           <span class="px-3 py-1 rounded-full bg-signal/15 border border-signal/30 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-signal font-bold">
@@ -956,7 +954,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-4 border-t border-white/10 bg-[#070b18]/95 backdrop-blur-md flex items-center justify-between gap-4">
+    <div class="relative z-10 shrink-0 px-6 sm:px-8 md:px-10 py-4 border-t border-white/10 bg-[#070b18]/95 flex items-center justify-between gap-4">
       <div class="text-xs font-mono text-slate-400">UNIMO Process Tech Pvt. Ltd. · Turnkey Execution</div>
       <button type="button" 
               id="closeProcessModalFooterBtn" 

@@ -79,10 +79,10 @@ tailwind.config = {
 
   #nav { transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s; }
   #nav.hide { transform: translateY(-110%); }
-  #nav.solid { background: rgba(245,243,238,.85); backdrop-filter: blur(14px); }
+  #nav.solid { background: rgba(245,243,238,.96); }
   @media (max-width: 767px) {
     #nav.hide { transform: translateY(0); }
-    #nav { background: var(--paper); backdrop-filter: blur(14px); padding-top: env(safe-area-inset-top); }
+    #nav { background: var(--paper); padding-top: env(safe-area-inset-top); }
   }
   .navlink { position: relative; }
   .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background: var(--brand); transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
@@ -102,7 +102,7 @@ tailwind.config = {
   input:focus, textarea:focus, select:focus { border-color: var(--brand); }
   input::placeholder, textarea::placeholder { color: rgba(255,255,255,.45); }
 
-  body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; mix-blend-mode: multiply;
+  body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; 
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 
@@ -175,7 +175,7 @@ tailwind.config = {
     </div>
   </div>
 
-  <nav class="relative z-10 border-t border-ink/15 bg-white/60 backdrop-blur-sm" aria-label="Solutions" data-fade>
+  <nav class="relative z-10 border-t border-ink/15 bg-white/60" aria-label="Solutions" data-fade>
     <div class="mx-auto max-w-[1440px] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6"><a href="#os-01" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Structural Steel</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-02" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Piping &amp; Accessories</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-03" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Tanks &amp; Vessels</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-04" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Equipment Manufacturing</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-05" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Mechanical Components</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a><a href="#os-06" class="qlink group flex items-center gap-3 px-4 md:px-5 py-5 border-ink/10 border-b md:border-b-0 border-r last:border-r-0"><span class="font-mono text-xs text-brand">✦</span><span class="text-[14px] font-medium leading-snug">Material Supply</span><span class="ml-auto text-brand opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" aria-hidden="true">&darr;</span></a></div>
   </nav>
 </section>
@@ -340,7 +340,7 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md flex flex-col justify-between gap-10" data-fade>
+      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 flex flex-col justify-between gap-10" data-fade>
         <div>
           <div class="eyebrow text-white/50 mb-4">Send an enquiry</div>
           <p class="display text-2xl sm:text-3xl !leading-[1.1]">Tell us about your project on the contact page.</p>
@@ -446,8 +446,12 @@ tailwind.config = {
 
   let lastY = 0;
   const nav = $('#nav');
-  addEventListener('scroll', () => {
+  const progressBar = $('#progress');
+  let scrollTicking = false;
+  const onScrollFrame = () => {
+    scrollTicking = false;
     const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
     nav.classList.toggle('solid', y > 40);
     if (y > 320 && y > lastY && !menuOpen) {
       nav.classList.add('hide');
@@ -455,8 +459,10 @@ tailwind.config = {
       nav.classList.remove('hide');
     }
     lastY = y;
-    const progress = y / (document.documentElement.scrollHeight - innerHeight);
-    $('#progress').style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / (max || 1)))})`;
+  };
+  addEventListener('scroll', () => {
+    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFrame); }
   }, { passive: true });
 
   document.addEventListener('click', e => {
