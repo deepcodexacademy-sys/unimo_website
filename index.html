@@ -185,7 +185,7 @@ tailwind.config = {
     </a>
     <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium">
       <a class="navlink" href="about.html">About</a>
-      <a class="navlink" href="services.html">Our Services</a>
+      <a class="navlink" href="services.html">Our Scope</a>
       <a class="navlink" href="expertise.html">Expertise</a>
       <!-- <a class="navlink" href="#process">Process</a> -->
       <!-- <a class="navlink" href="#industries">Industries</a> -->
@@ -204,7 +204,7 @@ tailwind.config = {
 <!-- mobile menu -->
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-2 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
-  <a href="services.html" class="py-2">Our Services</a>
+  <a href="services.html" class="py-2">Our Scope</a>
   <a href="expertise.html" class="py-2">Expertise</a>
   <a href="#process" class="py-2">Process</a>
   <a href="#industries" class="py-2">Industries</a>
@@ -607,14 +607,11 @@ tailwind.config = {
         </div>
       </div>
 
-      <form id="form" class="md:col-span-6 md:col-start-7 space-y-6" data-fade>
+      <div class="md:col-span-6 md:col-start-7 space-y-6" data-fade>
         <h3 class="eyebrow text-white/50">Tell us about your plant</h3>
-        <input name="name" type="text" placeholder="Your name" required>
-        <input name="email" type="email" placeholder="Email" required>
-        <input name="company" type="text" placeholder="Company">
-        <textarea name="msg" rows="3" placeholder="Project — plant type, capacity, location" required></textarea>
-        <button class="btn btn-light mag" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
-      </form>
+        <p class="text-2xl md:text-3xl font-medium leading-snug text-white/90 max-w-lg">Plant type, capacity, location — share your project and our engineers will get back to you.</p>
+        <a href="contact.html#form-section" class="btn btn-light mag">Send an enquiry <span aria-hidden="true">→</span></a>
+      </div>
     </div>
 
     <div class="mt-24 pt-6 border-t border-white/15 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/55">
@@ -963,14 +960,6 @@ tailwind.config = {
       b.addEventListener('mouseleave', () => { mx(0); my(0); });
     });
   }
-
-  /* ---------- form -> mailto ---------- */
-  $('#form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\n\n${f.get('msg')}`;
-    location.href = `mailto:info@unimoprocess.com?subject=${encodeURIComponent('Enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
-  });
 
   $('#yr').textContent = new Date().getFullYear();
 })();

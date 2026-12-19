@@ -197,7 +197,7 @@ tailwind.config = {
     </a>
     <nav class="hidden lg:flex items-center gap-9 text-sm font-medium">
       <a class="navlink" href="about.html">About</a>
-      <a class="navlink" href="services.html">Our Services</a>
+      <a class="navlink" href="services.html">Our Scope</a>
       <a class="navlink text-brand font-semibold flex items-center gap-2" href="expertise.html" aria-current="page">
         <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Expertise
       </a>
@@ -214,7 +214,7 @@ tailwind.config = {
 
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <a href="about.html" class="py-2">About</a>
-  <a href="services.html" class="py-2">Our Services</a>
+  <a href="services.html" class="py-2">Our Scope</a>
   <a href="expertise.html" class="py-2 text-brand" aria-current="page">Expertise</a>
   <a href="contact.html" class="py-2">Contact</a>
 </div>
@@ -845,51 +845,16 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md">
-        <form id="plantInquiryForm" class="space-y-6">
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_name">Your Name</label>
-            <input type="text" id="inq_name" name="name" required placeholder="Full name">
-          </div>
-          <div class="grid sm:grid-cols-2 gap-6">
-            <div>
-              <label class="eyebrow text-white/60 block mb-2" for="inq_company">Company Name</label>
-              <input type="text" id="inq_company" name="company" required placeholder="Company / Enterprise">
-            </div>
-            <div>
-              <label class="eyebrow text-white/60 block mb-2" for="inq_email">Work Email</label>
-              <input type="email" id="inq_email" name="email" required placeholder="name@company.com">
-            </div>
-          </div>
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_plant">Plant Type of Interest</label>
-            <select id="inq_plant" name="plant" class="bg-ink text-white border-b border-white/25 py-3 w-full">
-              <option value="General Inquiry">Select a Plant Configuration</option>
-              <option value="Edible Oil Refining Plants">01. Edible Oil Refining Plants</option>
-              <option value="Solvent Extraction Plants">02. Solvent Extraction Plants</option>
-              <option value="Oil Milling Plants">03. Oil Milling Plants</option>
-              <option value="Biodiesel Plants">04. Biodiesel Plants</option>
-              <option value="Hydrogenation Plants">05. Hydrogenation Plants</option>
-              <option value="Fat Splitting Plants">06. Fat Splitting Plants</option>
-              <option value="Fatty Acid Distillation Plants">07. Fatty Acid Distillation Plants</option>
-              <option value="Glycerine Recovery Plants">08. Glycerine Recovery Plants</option>
-              <option value="Winterization &amp; Dewaxing Plants">09. Winterization &amp; Dewaxing Plants</option>
-              <option value="Dry Fractionation Plants">10. Dry Fractionation Plants</option>
-              <option value="Miscella Fractionation Plants">11. Miscella Fractionation Plants</option>
-              <option value="Inter-Esterification Plants">12. Inter-Esterification Plants</option>
-              <option value="Fatty Acid Hydrogenation Plants">13. Fatty Acid Hydrogenation Plants</option>
-              <option value="Castor Oil Processing &amp; Derivative Plants">14. Castor Oil Processing &amp; Derivative Plants</option>
-            </select>
-          </div>
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_msg">Feedstock, Capacity &amp; Project Requirements</label>
-            <textarea id="inq_msg" name="msg" rows="4" required placeholder="e.g. 500 TPD Soybean Oil Extraction &amp; Refining in Gujarat / Overseas..."></textarea>
-          </div>
-          <button type="submit" class="w-full btn bg-brand text-white hover:bg-orange-600 font-bold justify-center text-base py-4">
-            <span>Send Turnkey Plant Inquiry</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </form>
+      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md flex flex-col justify-between gap-10">
+        <div>
+          <div class="eyebrow text-white/50 mb-4">Send an enquiry</div>
+          <p class="display text-3xl sm:text-4xl leading-tight">Feedstock, capacity and location &mdash; tell us on the contact page.</p>
+          <p class="mt-5 text-white/65 text-base leading-relaxed max-w-lg">Our process engineering team will propose the right turnkey configuration for your plant.</p>
+        </div>
+        <a href="contact.html#form-section" class="w-full btn bg-brand text-white hover:bg-orange-600 font-bold justify-center text-base py-4">
+          <span>Go to enquiry form</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
 
     </div>
@@ -1269,13 +1234,6 @@ tailwind.config = {
   if (mq && !mq.dataset.dup) {
     mq.appendChild($('#mq1').cloneNode(true)); mq.dataset.dup = 1;
   }
-
-  $('#plantInquiryForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPlant Selected: ${f.get('plant')}\n\nRequirements:\n${f.get('msg')}`;
-    location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Plant Inquiry: ' + f.get('plant') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
-  });
 
   $('#yr').textContent = new Date().getFullYear();
   (function() {

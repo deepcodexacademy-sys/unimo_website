@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our Services — UNIMO Process Tech</title>
-<meta name="description" content="Comprehensive engineering, manufacturing, and turnkey project delivery for the process industries. From drawing board to running plant.">
+<title>Our Scope — UNIMO Process Tech</title>
+<meta name="description" content="Complete process plant solutions from concept to commissioning for edible oil, oleochemical, biodiesel and other process industries.">
 <link rel="icon" href="assets/logo.png">
 <script>
 if(location.hash){
@@ -60,15 +60,6 @@ tailwind.config = {
   #services-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(11,22,51,.055) 1px, transparent 1px),linear-gradient(90deg,rgba(11,22,51,.055) 1px,transparent 1px); background-size:72px 72px; background-position:-1px -1px; -webkit-mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); mask-image:radial-gradient(ellipse 70% 85% at 75% 48%, #000 0%, transparent 76%); }
   .service-gear { transform-origin:50% 50%; animation:service-rotate 70s linear infinite; }
   @keyframes service-rotate { to { transform:rotate(360deg); } }
-  .service-number { color:transparent; -webkit-text-stroke:1px rgba(11,22,51,.28); }
-  .service-row:hover .service-number { -webkit-text-stroke-color:var(--brand); }
-  .service-scope li { position:relative; isolation:isolate; overflow:hidden; border-top:1px solid rgba(11,22,51,.14); padding:1rem .75rem; transition:color .4s,padding .4s cubic-bezier(.2,.7,.2,1); }
-  .service-scope li::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--ink); transform:scaleY(0); transform-origin:bottom; transition:transform .45s cubic-bezier(.2,.7,.2,1); }
-  .service-scope li:hover { color:#fff; padding-left:1.25rem; }
-  .service-scope li:hover::before { transform:scaleY(1); }
-  .service-scope li:hover .text-ink, .service-scope li:hover p { color:#fff; }
-  .service-link .service-arrow { display:inline-block; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
-  .service-link:hover .service-arrow { transform:translateX(6px); }
 
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; z-index: 90; }
 
@@ -125,7 +116,7 @@ tailwind.config = {
     <nav class="hidden lg:flex items-center gap-9 text-sm font-medium">
       <a class="navlink" href="about.html">About</a>
       <a class="navlink text-brand font-semibold flex items-center gap-2" href="services.html" aria-current="page">
-        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Our Services
+        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span> Our Scope
       </a>
       <a class="navlink" href="expertise.html">Expertise</a>
       <a class="navlink" href="contact.html">Contact</a>
@@ -142,7 +133,7 @@ tailwind.config = {
 <div id="menu" class="fixed inset-0 z-40 bg-ink text-white flex flex-col justify-center px-8 gap-3 display text-5xl" style="clip-path: inset(0 0 100% 0); visibility:hidden">
   <!-- <a href="index.html" class="py-2">Home</a> -->
   <a href="about.html" class="py-2">About</a>
-  <a href="services.html" class="py-2 text-brand" aria-current="page">Our Services</a>
+  <a href="services.html" class="py-2 text-brand" aria-current="page">Our Scope</a>
   <a href="expertise.html" class="py-2">Expertise</a>
   <a href="contact.html" class="py-2">Contact</a>
 </div>
@@ -169,10 +160,10 @@ tailwind.config = {
       <div class="md:col-span-9">
         <div class="eyebrow mb-8 flex items-center gap-3" data-fade>
           <span class="inline-block w-8 h-px bg-brand"></span>
-          UNIMO PROCESS TECH · ENGINEERING SERVICES
+          UNIMO PROCESS TECH · OUR SCOPE
         </div>
         <h1 class="display text-[14vw] sm:text-[11vw] md:text-[8.5vw] lg:text-[7.8vw] max-w-[12ch] leading-[.9]" data-hero>
-          Engineering. Built to perform.
+          Engineering built to perform.
         </h1>
       </div>
       <div class="md:col-span-3 md:pb-2" data-fade>
@@ -180,7 +171,7 @@ tailwind.config = {
           From first process calculations to a commissioned plant, one team brings every stage together.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#services-list" class="btn btn-dark mag">Explore services <span aria-hidden="true">↓</span></a>
+          <a href="#services-list" class="btn btn-dark mag">Explore our scope <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
@@ -199,249 +190,51 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="services-list" class="relative py-24 md:py-36 bg-white">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3 text-ink/60">
-        <span class="text-brand">01</span> What we do
-      </div>
-      <div class="md:col-span-9">
-        <h2 class="display text-5xl sm:text-6xl md:text-7xl lg:text-[88px] max-w-[13ch]" data-reveal>Three disciplines. One delivery partner.</h2>
-        <p class="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-ink/65" data-fade>
-          Integrated capabilities to design, build and deliver efficient process plants — with clear ownership from the first drawing to start-up.
-        </p>
+<section id="services-list" class="relative py-24 md:py-40 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-3">
+      <div class="eyebrow flex items-center gap-3 text-ink/60"><span class="text-brand">01</span> Our scope</div>
+    </div>
+    <div class="md:col-span-9">
+      <h2 class="display text-5xl sm:text-6xl md:text-7xl lg:text-[88px] max-w-[16ch]" data-reveal>Complete Process Plant Solutions – From Concept to Commissioning</h2>
+      <p class="mt-10 md:mt-14 max-w-3xl text-xl md:text-2xl leading-relaxed text-ink/85" data-fade>
+        At UNIMO Process Tech Pvt. Ltd., we provide comprehensive process engineering solutions for edible oil, oleochemical, biodiesel and other process industries.
+      </p>
+      <div class="mt-10 grid md:grid-cols-2 gap-8 md:gap-12 pt-10 border-t border-ink/14 text-base md:text-lg leading-relaxed text-ink/70" data-fade>
+        <p>Our services cover every stage of project development, from initial concept and engineering design to equipment manufacturing, installation, commissioning and after-sales support.</p>
+        <p>With a focus on engineering excellence, advanced technology, quality and reliability, we deliver customized, energy-efficient and cost-effective solutions tailored to meet our clients' specific industrial requirements.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <article data-fade class="service-row group relative border-b border-ink/15">
-      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <div>
-            <div class="mb-7">
-              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">01</span>
-              <span class="eyebrow text-brand tracking-widest mt-5 block">Engineering discipline</span>
-            </div>
-            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
-              Process Design &amp; Engineering
-            </h2>
-          </div>
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
-            End-to-end design solutions backed by rigorous chemical engineering principles, thermodynamic modeling, and precision simulation. We engineer optimized mass and energy balances that minimize utility footprints and maximize operational yields.
-          </p>
-        </div>
-
-        <div class="md:col-span-7 flex flex-col justify-center">
-          <div class="eyebrow text-ink/45 mb-4">Core deliverables &amp; scope <span class="text-brand ml-2">↘</span></div>
-          <ul class="service-scope text-ink/90">
-            <li class="pt-2 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">01</span>
-              <div>
-                <span class="font-bold text-ink">Process design</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Thermodynamic simulation, mass &amp; energy balances, material flow optimization.</p>
-              </div>
-            </li>
-            <li class="pt-3 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">02</span>
-              <div>
-                <span class="font-bold text-ink">Plant layout</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Optimized spatial zoning, equipment arrangement, safe egress, maintenance clearance.</p>
-              </div>
-            </li>
-            <li class="pt-3 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">03</span>
-              <div>
-                <span class="font-bold text-ink">P&amp;ID development</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Comprehensive instrumentation diagrams, process control philosophy, interlock matrices.</p>
-              </div>
-            </li>
-            <li class="pt-3 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">04</span>
-              <div>
-                <span class="font-bold text-ink">3D engineering</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Full 3D CAD modeling, clash detection, automated piping isometric extractions.</p>
-              </div>
-            </li>
-            <li class="pt-3 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">05</span>
-              <div>
-                <span class="font-bold text-ink">Utility design</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Steam, cooling water, compressed air, thermal fluid and vacuum distribution systems.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
-        <span class="eyebrow text-ink/45">01 / Process design &amp; engineering</span>
-        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
-          Discuss an engineering project <span class="service-arrow text-brand text-xl">→</span>
-        </a>
-      </div>
-    </article>
-
-    <article data-fade class="service-row group relative border-b border-ink/15">
-      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <div>
-            <div class="mb-7">
-              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">02</span>
-              <span class="eyebrow text-brand tracking-widest mt-5 block">Manufacturing excellence</span>
-            </div>
-            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
-              Manufacturing of Process Equipment
-            </h2>
-          </div>
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
-            High-precision in-house fabrication conforming to strict international codes and pressure vessel standards. We manufacture critical process equipment engineered for extreme pressure, vacuum, corrosive chemicals, and high-temperature service.
-          </p>
-        </div>
-
-        <div class="md:col-span-7 flex flex-col justify-center">
-          <div class="eyebrow text-ink/45 mb-4">Equipment portfolio <span class="text-brand ml-2">↘</span></div>
-          <ul class="service-scope text-ink/90">
-            <li class="pt-2 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">01</span>
-              <div>
-                <span class="font-bold text-ink">Pressure vessels</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Engineered to ASME Section VIII standards for high pressure and full vacuum service.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">02</span>
-              <div>
-                <span class="font-bold text-ink">Reactors</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Jacketed, limpet coil, high-shear agitated reactors and hydrogenators.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">03</span>
-              <div>
-                <span class="font-bold text-ink">Heat exchangers</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Shell &amp; tube, economizers, multi-pass condensers and reboilers.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">04</span>
-              <div>
-                <span class="font-bold text-ink">Storage tanks</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Atmospheric, blanketed, and thermal-jacketed bulk liquid storage silos.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">05</span>
-              <div>
-                <span class="font-bold text-ink">Columns</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Distillation columns, stripping towers, scrubbers and structured packing columns.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">06</span>
-              <div>
-                <span class="font-bold text-ink">Process equipment</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Bleachers, deodorizing trays, crystallizers, separators and extractors.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">07</span>
-              <div>
-                <span class="font-bold text-ink">Stainless steel fabrication</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Specialized welding and fabrication in SS304, SS316L, and high-nickel alloys.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
-        <span class="eyebrow text-ink/45">02 / Process equipment manufacturing</span>
-        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
-          Discuss equipment fabrication <span class="service-arrow text-brand text-xl">→</span>
-        </a>
-      </div>
-    </article>
-
-    <article data-fade class="service-row group relative border-b border-ink/15">
-      <div class="grid md:grid-cols-12 gap-8 md:gap-10 py-12 md:py-20 border-t border-ink/15">
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <div>
-            <div class="mb-7">
-              <span class="service-number display block text-[100px] sm:text-[124px] md:text-[150px] leading-[.72]">03</span>
-              <span class="eyebrow text-brand tracking-widest mt-5 block">Turnkey delivery</span>
-            </div>
-            <h2 class="display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight max-w-[12ch]" data-reveal>
-              Turnkey Project Execution
-            </h2>
-          </div>
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed">
-            Single-point turnkey accountability across every stage of the lifecycle. We manage procurement, equipment logistics, site erection, electrical integration, commissioning, and handover with stringent milestone adherence.
-          </p>
-        </div>
-
-        <div class="md:col-span-7 flex flex-col justify-center">
-          <div class="eyebrow text-ink/45 mb-4">Turnkey lifecycle <span class="text-brand ml-2">↘</span></div>
-          <ul class="service-scope text-ink/90">
-            <li class="pt-2 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">01</span>
-              <div>
-                <span class="font-bold text-ink">Turnkey project management</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Total project governance, timeline coordination, vendor alignment, and budget oversight.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">02</span>
-              <div>
-                <span class="font-bold text-ink">Equipment supply</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Complete skid-mounted and shop-tested machinery delivery with full certification.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">03</span>
-              <div>
-                <span class="font-bold text-ink">Site installation</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Heavy mechanical erection, structural alignment, piping, and electrical integration.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">04</span>
-              <div>
-                <span class="font-bold text-ink">Commissioning</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Dry/wet trials, utility synchronization, performance run tests, and throughput verification.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">05</span>
-              <div>
-                <span class="font-bold text-ink">Operator training</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Standard operating procedures, emergency shutdown drills, and control room training.</p>
-              </div>
-            </li>
-            <li class="pt-2.5 flex items-start gap-3">
-              <span class="text-brand font-mono text-sm mt-1">06</span>
-              <div>
-                <span class="font-bold text-ink">After-sales support</span>
-                <p class="text-sm font-normal text-ink/70 mt-0.5">Lifecycle technical assistance, scheduled inspections, spare parts supply, and audits.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-cta flex flex-wrap items-center justify-between gap-4 py-5 border-t border-ink/10">
-        <span class="eyebrow text-ink/45">03 / Complete project delivery</span>
-        <a href="contact.html" class="service-link inline-flex items-center gap-3 text-ink font-semibold">
-          Plan a turnkey project <span class="service-arrow text-brand text-xl">→</span>
-        </a>
-      </div>
-    </article>
-
+<section id="scope-list" class="relative py-24 md:py-40 border-t border-ink/15">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-3">
+      <div class="eyebrow flex items-center gap-3 text-ink/60"><span class="text-brand">02</span> What we deliver</div>
+    </div>
+    <div class="md:col-span-9">
+      <h2 class="display text-5xl md:text-7xl lg:text-[96px] mb-16" data-reveal>Our Services Include</h2>
+      <ul class="grid sm:grid-cols-2 gap-x-12 text-xl md:text-2xl font-medium" data-stagger>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Process Design &amp; Engineering</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Plant Layout &amp; P&amp;ID Development</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>3D Engineering &amp; Utility Design</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Manufacturing of Process Equipment</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Turnkey Project Execution</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Equipment Supply &amp; Installation</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Plant Modernization &amp; Upgradation</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Commissioning &amp; Performance Testing</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>Operator Training &amp; Technical Support</li>
+        <li class="flex items-center gap-4 py-5 border-t border-ink/14"><span class="text-brand">✦</span>After-Sales Service &amp; Maintenance</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="consultation" class="relative z-[60] py-24 md:py-36 bg-ink text-white overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid lg:grid-cols-12 gap-12 items-start">
-      
+
       <div class="lg:col-span-6 space-y-6" data-fade>
         <div class="eyebrow text-brand flex items-center gap-3">
           <span class="w-8 h-px bg-brand"></span>
@@ -476,39 +269,16 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md" data-fade>
-        <form id="serviceInquiryForm" class="space-y-6">
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_name">Your Name</label>
-            <input type="text" id="inq_name" name="name" required placeholder="Full name">
-          </div>
-          <div class="grid sm:grid-cols-2 gap-6">
-            <div>
-              <label class="eyebrow text-white/60 block mb-2" for="inq_company">Company Name</label>
-              <input type="text" id="inq_company" name="company" required placeholder="Company / Enterprise">
-            </div>
-            <div>
-              <label class="eyebrow text-white/60 block mb-2" for="inq_email">Work Email</label>
-              <input type="email" id="inq_email" name="email" required placeholder="name@company.com">
-            </div>
-          </div>
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_service">Service Area</label>
-            <select id="inq_service" name="service" required class="cursor-pointer text-white">
-              <option value="Process Design & Engineering" class="bg-ink text-white">Process Design &amp; Engineering</option>
-              <option value="Manufacturing of Process Equipment" class="bg-ink text-white">Manufacturing of Process Equipment</option>
-              <option value="Turnkey Project Execution" class="bg-ink text-white">Turnkey Project Execution</option>
-            </select>
-          </div>
-          <div>
-            <label class="eyebrow text-white/60 block mb-2" for="inq_msg">Project Requirements</label>
-            <textarea id="inq_msg" name="msg" rows="4" required placeholder="Describe your process requirements, capacity, equipment scope, or timeline..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-line w-full justify-center !text-white !border-white/30 hover:!border-brand hover:!bg-brand">
-            <span>Submit Service Inquiry</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </form>
+      <div class="lg:col-span-6 bg-white/5 border border-white/15 rounded-3xl p-8 md:p-12 backdrop-blur-md flex flex-col justify-between gap-10" data-fade>
+        <div>
+          <div class="eyebrow text-white/50 mb-4">Send an enquiry</div>
+          <p class="display text-3xl sm:text-4xl leading-tight">Tell us about your project on the contact page.</p>
+          <p class="mt-5 text-white/65 text-base leading-relaxed max-w-lg">Share your process requirements, capacity, equipment scope or timeline, and our engineers will get back to you.</p>
+        </div>
+        <a href="contact.html#form-section" class="btn btn-line w-full justify-center !text-white !border-white/30 hover:!border-brand">
+          <span>Go to enquiry form</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
     </div>
@@ -657,14 +427,14 @@ tailwind.config = {
     revealWords.forEach(({ element, words }) => {
       gsap.to(words, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: element, start: 'top 85%', once: true } });
     });
-    $$('#services-list article').forEach(article => {
-      gsap.from($$('ul li', article), {
+    $$('[data-stagger]').forEach(list => {
+      gsap.from(list.children, {
         opacity: 0,
-        y: 16,
-        duration: .45,
-        stagger: .055,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: article, start: 'top 72%', once: true }
+        y: 24,
+        duration: .8,
+        stagger: .06,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true }
       });
     });
     ScrollTrigger.refresh();
@@ -691,16 +461,6 @@ tailwind.config = {
   if (mq && !mq.dataset.dup) {
     mq.appendChild($('#mq1').cloneNode(true));
     mq.dataset.dup = '1';
-  }
-
-  const inqForm = $('#serviceInquiryForm');
-  if (inqForm) {
-    inqForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const f = new FormData(inqForm);
-      const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nService Area: ${f.get('service')}\n\nRequirements:\n${f.get('msg')}`;
-      location.href = `mailto:info.unimoprocesstech@gmail.com?subject=${encodeURIComponent('Service Inquiry: ' + f.get('service') + ' - ' + f.get('company'))}&body=${encodeURIComponent(body)}`;
-    });
   }
 
   $('#yr').textContent = new Date().getFullYear();
