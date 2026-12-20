@@ -106,10 +106,15 @@ tailwind.config = {
   @media (min-width:1024px) {
     #plantsList .plant-card > div:first-child { max-width:54%; }
   }
+  /* Photo zooms out as the card scrolls in (--photo-zoom is set by the scroll script) */
+  #plantsList .plant-card::before { transform:scale(var(--photo-zoom, 1)); transform-origin:100% 50%; }
+  /* Stacking deck: cards stick under the jump bar and the next one slides over. Turned on by script when a card fits the screen */
+  #plantsList.is-deck .plant-card { position:sticky; top:var(--stick); min-height:var(--deck-h); box-shadow:0 -6px 16px -12px rgba(11,22,51,.16); }
+  #plantsList.is-deck .plant-card::after { content:''; position:absolute; inset:0; z-index:3; border-radius:inherit; background:#0B1633; opacity:var(--dim, 0); pointer-events:none; }
   /* Phones and tablets: photo on top of the card, text below it */
   @media (max-width:1023px) {
     #plantsList .plant-card { --plant-photo-h:clamp(190px, 46vw, 300px); padding-top:calc(var(--plant-photo-h) + 1.25rem); }
-    #plantsList .plant-card::before { inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
+    #plantsList .plant-card::before { transform-origin:50% 100%; inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
     #plantsList .plant-card > p { max-width:none; display:block; overflow:visible; }
   }
 
@@ -701,17 +706,13 @@ tailwind.config = {
           .filter(item => item.targetScroll >= 0 && item.targetScroll <= maxScroll)
           .sort((left, right) => Math.abs(left.targetScroll - currentScroll) - Math.abs(right.targetScroll - currentScroll))[0];
         if (!centeredLink) return;
-        const root = document.documentElement;
-        const scrollPaddingTop = root.style.scrollPaddingTop;
-        root.style.scrollPaddingTop = '0px';
-        try {
-          centeredLink.link.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-        } finally {
-          root.style.scrollPaddingTop = scrollPaddingTop;
-        }
+        // Scroll the chip track only: scrollIntoView would also move the page when the bar is hidden
+        jumpTrack.scrollTo({ left: centeredLink.targetScroll, behavior: reduce ? 'auto' : 'smooth' });
       };
       if (lenis) {
-        lenis.scrollTo(t, { offset: -jumpOffset, duration: 1.4, onComplete: centerJumpLink });
+        const deckTop = deckScrollTop(t);
+        if (deckTop !== null) lenis.scrollTo(deckTop, { duration: 1.4, onComplete: centerJumpLink });
+        else lenis.scrollTo(t, { offset: -jumpOffset, duration: 1.4, onComplete: centerJumpLink });
       } else {
         t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         centerJumpLink();
@@ -767,20 +768,12 @@ tailwind.config = {
 
   const jumpLinks = $$('.jump-link');
   jumpLinks.forEach(link => { link.draggable = false; });
-  const jumpObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const currentHref = '#' + entry.target.id;
-      jumpLinks.forEach(link => {
-        if (link.getAttribute('href') === currentHref) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
+  function markJumpLink(card) {
+    jumpLinks.forEach(link => {
+      if (link.getAttribute('href') === '#' + card.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-  plantCards.forEach(card => jumpObserver.observe(card));
+  }
 
   let plantsInView = false;
   let inquiryInView = false;
@@ -914,6 +907,32 @@ tailwind.config = {
     tabVisible = !document.hidden;
   });
 
+  const plantsList = $('#plantsList');
+  const deckPeek = 8;
+  const deckTriggers = [];
+  let deckOn = false;
+  const jumpBarHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jump-bar-height')) || 64;
+  const stickTop = index => jumpBarHeight() + 20 + index * deckPeek;
+
+  // Cards get one shared height so none pokes out from under the next. No deck if the last card would not fit on screen.
+  function layoutDeck() {
+    plantsList.classList.remove('is-deck');
+    const height = Math.max(...plantCards.map(card => card.offsetHeight));
+    deckOn = !reduce && innerWidth >= 1024 && stickTop(plantCards.length - 1) + height + 20 <= innerHeight;
+    plantsList.style.setProperty('--deck-h', height + 'px');
+    plantCards.forEach((card, index) => card.style.setProperty('--stick', stickTop(index) + 'px'));
+    plantsList.classList.toggle('is-deck', deckOn);
+  }
+
+  // Scroll position where a card is in place on top of the deck (its own rect is no use once it is stuck)
+  function deckScrollTop(card) {
+    const trigger = deckOn && deckTriggers[plantCards.indexOf(card)];
+    return trigger ? Math.ceil(trigger.start) : null;
+  }
+
+  layoutDeck();
+  ScrollTrigger.addEventListener('refreshInit', layoutDeck);
+
   plantCards.forEach((card, index) => {
     // Tied to scroll position (not time) and never faded, so cards stay visible at any scroll speed.
     // Scaling from the top edge keeps the card's anchor position exact for the jump links.
@@ -925,15 +944,58 @@ tailwind.config = {
         .from(card, { scale: .9, transformOrigin: '50% 0%' }, 0)
         .from(card.querySelector(':scope > div'), { y: 28 }, 0)
         .from(card.querySelector(':scope > p'), { y: 44 }, 0);
+
+      gsap.fromTo(card, { '--photo-zoom': 1.18 }, {
+        '--photo-zoom': 1, ease: 'none',
+        scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 10%', scrub: true }
+      });
+
+      const lastCard = plantCards[plantCards.length - 1];
+      const nextCard = plantCards[index + 1];
+      if (nextCard) {
+        // Cards further down the pile end up narrower, so the edges fan out
+        const deckTween = gsap.fromTo(card, { scale: 1 }, {
+          scale: () => deckOn ? 1 - (plantCards.length - 1 - index) * .014 : 1,
+          ease: 'none', immediateRender: false,
+          scrollTrigger: {
+            trigger: card, start: () => 'top ' + stickTop(index) + 'px',
+            endTrigger: lastCard, end: () => 'top ' + stickTop(plantCards.length - 1) + 'px',
+            scrub: true, invalidateOnRefresh: true
+          }
+        });
+        deckTriggers[index] = deckTween.scrollTrigger;
+        gsap.fromTo(card, { '--dim': 0 }, {
+          '--dim': .16, ease: 'none',
+          scrollTrigger: { trigger: nextCard, start: 'top 60%', end: () => 'top ' + stickTop(index + 1) + 'px', scrub: true }
+        });
+      } else {
+        deckTriggers[index] = ScrollTrigger.create({ trigger: card, start: () => 'top ' + stickTop(index) + 'px' });
+      }
     }
 
+    const setCurrent = () => { updateSideIndex(index + 1); markJumpLink(card); };
     ScrollTrigger.create({
       trigger: card,
       start: 'top 45%',
       end: 'bottom 45%',
-      onEnter: () => updateSideIndex(index + 1),
-      onEnterBack: () => updateSideIndex(index + 1)
+      onEnter: setCurrent,
+      onEnterBack: setCurrent
     });
+  });
+
+  // Keyboard users: bring a covered card back to the top of the deck when its link gets focus
+  plantsList.addEventListener('focusin', event => {
+    if (!event.target.matches('.card-link:focus-visible')) return;
+    const top = deckScrollTop(event.target.closest('.plant-card'));
+    if (top !== null && lenis) lenis.scrollTo(top, { immediate: true });
+  });
+
+  // Links from other pages (expertise.html#expertise-...) land on the right card
+  addEventListener('load', () => {
+    ScrollTrigger.refresh();
+    const card = location.hash && plantCards.find(item => '#' + item.id === location.hash);
+    const top = card ? deckScrollTop(card) : null;
+    if (top !== null && lenis) lenis.scrollTo(top, { immediate: true });
   });
 
   function updateSideIndex(num) {
