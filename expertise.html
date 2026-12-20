@@ -830,7 +830,8 @@ tailwind.config = {
   const plantsList = $('#plantsList');
   const lastIndex = plantCards.length - 1;
   const places = 3;          // cards visible at once: when a 4th arrives, the oldest leaves upwards and the rest move up one place
-  const closeSteps = .4;     // after the last card lands: the pile slides in behind it...
+  const leaveSteps = .6;     // after the last card lands: scroll used by each card still behind it to leave upwards...
+  const closeSteps = (places - 1) * leaveSteps;
   const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = 100vh of scroll)
   const totalSteps = lastIndex + closeSteps + holdSteps;
   const stackPosition = progress => Math.min(lastIndex, progress * totalSteps);
@@ -917,6 +918,12 @@ tailwind.config = {
           return (place - Math.min(index, places - 1)) * strip();
         };
 
+        const leave = (card, fromY, at, duration) => {
+          tl.fromTo(card, { y: fromY }, { y: leaveY, duration, immediateRender: false }, at);
+          // Its text is hidden first (still covered at this point), so no cut-off line shows in the gap on the way out
+          tl.fromTo(card.querySelectorAll(':scope > div, :scope > p'), { opacity: 1 }, { opacity: 0, duration: .04, immediateRender: false }, at);
+        };
+
         for (let newest = 1; newest <= lastIndex; newest++) {
           const step = newest - 1;
           // Incoming card: from one screen below up to the front place
@@ -927,9 +934,7 @@ tailwind.config = {
             const card = plantCards[index];
             if (depth === places) {
               // Oldest card: its place is needed, so it moves up and off the screen
-              tl.fromTo(card, { y: () => shift(index, newest - 1) }, { y: leaveY, immediateRender: false }, step);
-              // Its text is hidden first (still covered at this point), so no cut-off line shows in the gap on the way out
-              tl.fromTo(card.querySelectorAll(':scope > div, :scope > p'), { opacity: 1 }, { opacity: 0, duration: .04, immediateRender: false }, step);
+              leave(card, () => shift(index, newest - 1), step, 1);
             } else {
               // Others: one place up, a little smaller and dimmer
               tl.fromTo(card,
@@ -939,12 +944,17 @@ tailwind.config = {
           }
         }
 
-        // Last card is in place: the cards still behind it slide down out of sight, so it ends up alone
-        for (let index = lastIndex - places + 1; index < lastIndex; index++) {
-          tl.fromTo(plantCards[index], { y: () => shift(index, lastIndex) }, {
-            y: () => plantCards[lastIndex].offsetTop - plantCards[index].offsetTop + 8,
-            duration: closeSteps, ease: 'sine.inOut', immediateRender: false
-          }, lastIndex);
+        // Last card is in place: the cards still behind it leave the same way, oldest first,
+        // and the rest keep moving up, until the last card is alone in the first place
+        for (let round = 0; round < places - 1; round++) {
+          const at = lastIndex + round * leaveSteps;
+          const oldest = lastIndex - places + 1 + round;
+          leave(plantCards[oldest], () => shift(oldest, lastIndex) - round * strip(), at, leaveSteps);
+          for (let index = oldest + 1; index <= lastIndex; index++) {
+            tl.fromTo(plantCards[index],
+              { y: () => shift(index, lastIndex) - round * strip() },
+              { y: () => shift(index, lastIndex) - (round + 1) * strip(), duration: leaveSteps, immediateRender: false }, at);
+          }
         }
         tl.to({}, { duration: holdSteps });
         nav.classList.toggle('under-jump', stackTrigger.isActive);
