@@ -101,13 +101,16 @@ tailwind.config = {
   /* process cards */
   .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
 
-  /* industry cells */
-  .icell { position: relative; overflow: hidden; isolation: isolate; transition: color .45s; }
-  .icell::before { content:''; position:absolute; inset:0; background: var(--brand); transform: translateY(101%); transition: transform .55s cubic-bezier(.2,.7,.2,1); z-index:-1; }
-  .icell:hover { color:#fff; }
-  .icell:hover::before { transform: translateY(0); }
-  .icell:hover .iarrow { transform: translate(0,0); opacity:1; }
-  .iarrow { transform: translate(-10px,10px); opacity:0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+  /* strengths cards */
+  .scard { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 2rem 1.75rem; border-radius: 1rem; background: var(--paper); border: 1px solid rgba(11,22,51,.12); transition: border-color .5s, box-shadow .5s, translate .5s cubic-bezier(.2,.7,.2,1); }
+  .scard::before { content:''; position:absolute; inset:0; background:#001AB2; transform: scaleY(0); transform-origin: bottom; transition: transform .6s cubic-bezier(.2,.7,.2,1); z-index:-1; }
+  .scard .sline { position:absolute; left:0; top:0; width:100%; height:3px; background: var(--brand); transform-origin: left; }
+  .scard .sstar { color: rgba(11,22,51,.25); display:inline-block; transition: color .4s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .scard .stext { color: rgba(11,22,51,.72); transition: color .4s; }
+  .scard:hover { border-color:#001AB2; translate: 0 -6px; box-shadow: 0 18px 36px -18px rgba(0,26,178,.45); }
+  .scard:hover::before { transform: scaleY(1); }
+  .scard:hover .sstar { color: var(--brand); transform: rotate(180deg); }
+  .scard:hover .stext { color:#fff; }
 
   .industry-carousel { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
   .industry-carousel::-webkit-scrollbar { display:none; }
@@ -398,18 +401,18 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="strengths" class="relative bg-[#001AB2] text-white py-24 md:py-36 overflow-hidden">
+<section id="strengths" class="relative bg-white py-24 md:py-36 overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <div class="grid md:grid-cols-12 gap-10 mb-16">
       <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">04</span> Our strengths</div>
       <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Five Things We Don’t Compromise on.</h2>
     </div>
-    <div class="grid md:grid-cols-5 gap-4" data-stagger>
-      <div class="bg-[#000E70] border border-white/15 rounded-2xl p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] hover:border-white/30 transition-colors duration-500"><span class="eyebrow text-brand">Quality</span><p class="text-lg leading-snug text-white/85">Designed and manufactured to international quality standards.</p></div>
-      <div class="bg-[#000E70] border border-white/15 rounded-2xl p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] hover:border-white/30 transition-colors duration-500"><span class="eyebrow text-brand">Innovation</span><p class="text-lg leading-snug text-white/85">Modern process technology for maximum efficiency.</p></div>
-      <div class="bg-[#000E70] border border-white/15 rounded-2xl p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] hover:border-white/30 transition-colors duration-500"><span class="eyebrow text-brand">Experience</span><p class="text-lg leading-snug text-white/85">Extensive expertise in domestic and overseas projects.</p></div>
-      <div class="bg-[#000E70] border border-white/15 rounded-2xl p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] hover:border-white/30 transition-colors duration-500"><span class="eyebrow text-brand">Customer satisfaction</span><p class="text-lg leading-snug text-white/85">Dedicated technical support throughout the project lifecycle.</p></div>
-      <div class="bg-[#000E70] border border-white/15 rounded-2xl p-7 md:p-8 min-h-[260px] flex flex-col justify-between hover:bg-[#0022EE] hover:border-white/30 transition-colors duration-500"><span class="eyebrow text-brand">Complete responsibility</span><p class="text-lg leading-snug text-white/85">From concept to commissioning, under one roof.</p></div>
+    <div id="strengthGrid" class="grid sm:grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Quality</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Designed and manufactured to international quality standards.</p></div>
+      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Innovation</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Modern process technology for maximum efficiency.</p></div>
+      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Experience</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Extensive expertise in domestic and overseas projects.</p></div>
+      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Customer Satisfaction</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Dedicated technical support throughout the project lifecycle.</p></div>
+      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Complete Responsibility</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">From concept to commissioning, under one roof.</p></div>
     </div>
   </div>
 </section>
@@ -702,11 +705,6 @@ tailwind.config = {
   el('line', { x1: 0, y1: -340, x2: 0, y2: 340 }, cross);
 
  
-  /* strengths hover line: sits inside the card, in line with its text */
-  $$('#strengths [data-stagger] > div').forEach(d => {
-    d.classList.add('relative', 'group');
-    const b = document.createElement('span'); b.className = 'absolute left-7 right-7 md:left-8 md:right-8 top-4 h-[2px] rounded-full bg-brand origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100'; d.appendChild(b);
-  });
 
   /* ---------- word splitting ---------- */
   function splitWords(node, cls = 'w') {
@@ -841,6 +839,14 @@ tailwind.config = {
     });
 
    
+    // strengths cards: rise in one after another, orange top line draws across each
+    const sCards = $$('#strengths .scard'), sLines = $$('#strengths .sline');
+    gsap.set(sLines, { scaleX: 0 });
+    ScrollTrigger.create({ trigger: '#strengthGrid', start: 'top 85%', once: true, onEnter: () => {
+      gsap.from(sCards, { opacity: 0, y: 56, duration: .9, stagger: .11, ease: 'power3.out', clearProps: 'transform,opacity' });
+      gsap.to(sLines, { scaleX: 1, duration: 1.1, stagger: .11, delay: .3, ease: 'power3.inOut' });
+    } });
+
     // horizontal process
     const mm = gsap.matchMedia();
     mm.add('(min-width: 768px)', () => {
