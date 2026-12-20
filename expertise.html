@@ -112,10 +112,10 @@ tailwind.config = {
     #plantsList .plant-card::before { inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
     #plantsList .plant-card > p { max-width:none; display:block; overflow:visible; }
   }
-  /* Stacking cards: the list is (number of cards * 100vh) tall and the stage sticks to the screen while cards slide in.
+  /* Stacking cards: the list is (number of cards * 100vh) tall, plus --tail for the closing step, and the stage sticks to the screen while cards slide in.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
   #plantsList { --strip:10px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
-  #plantsList.is-stacked { height:calc(var(--cards) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
+  #plantsList.is-stacked { height:calc((var(--cards) + var(--tail)) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
   #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
   #plantsList.is-stacked .plant-card {
     --fit-h:calc(100vh - var(--stage-top) - var(--stage-bottom) - (var(--cards) - 1) * var(--strip));
@@ -929,6 +929,10 @@ tailwind.config = {
 
   const plantsList = $('#plantsList');
   const lastIndex = plantCards.length - 1;
+  const closeSteps = .55;    // after the last card lands: the pile slides in behind it...
+  const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = 100vh of scroll)
+  const totalSteps = lastIndex + closeSteps + holdSteps;
+  const cardAtProgress = progress => Math.min(lastIndex, Math.round(progress * totalSteps));
   let cardMotion = null;     // everything GSAP creates for the cards, so it can be undone on resize
   let stackTrigger = null;   // ScrollTrigger of the stacking timeline, null while the cards are a plain list
   let currentCard = -1;
@@ -944,7 +948,7 @@ tailwind.config = {
   function stackScrollTop(card) {
     const index = plantCards.indexOf(card);
     if (!stackTrigger || index < 0) return null;
-    return Math.round(stackTrigger.start + (stackTrigger.end - stackTrigger.start) * index / lastIndex);
+    return Math.round(stackTrigger.start + (stackTrigger.end - stackTrigger.start) * index / totalSteps);
   }
 
   // Turns the stacked layout on if every card's content fits the card height
@@ -953,6 +957,7 @@ tailwind.config = {
     if (reduce) return false;
     const wide = innerWidth >= 1024;
     plantsList.style.setProperty('--cards', plantCards.length);
+    plantsList.style.setProperty('--tail', closeSteps + holdSteps);
     plantCards.forEach((card, index) => card.style.setProperty('--i', index));
     plantsList.classList.add('is-measuring');
     const content = Math.max(...plantCards.map(card => card.offsetHeight));
@@ -974,7 +979,7 @@ tailwind.config = {
 
     cardMotion = gsap.context(() => {
       if (stacked) {
-        const screenHeight = () => plantsList.offsetHeight / plantCards.length;   // 100vh in px
+        const screenHeight = () => plantsList.offsetHeight / (totalSteps + 1);   // 100vh in px
 
         // One timeline for the whole stack, tied to the scrollbar: each incoming card gets 100vh of scroll.
         // Linear and scrubbed, so it follows the scroll exactly and reverses on the way up.
@@ -984,7 +989,7 @@ tailwind.config = {
             trigger: plantsList, start: 'top top', end: 'bottom bottom',
             scrub: true, invalidateOnRefresh: true,
             onToggle: self => nav.classList.toggle('under-jump', self.isActive),
-            onUpdate: self => setCurrentCard(Math.round(self.progress * lastIndex))
+            onUpdate: self => setCurrentCard(cardAtProgress(self.progress))
           }
         });
         stackTrigger = tl.scrollTrigger;
@@ -998,10 +1003,20 @@ tailwind.config = {
           tl.fromTo(plantCards[step],
             { scale: 1, filter: 'brightness(1)' },
             { scale: .94, filter: 'brightness(0.85)', immediateRender: false }, step);
-          tl.to(plantCards[step], { y: -4 }, step);
+          tl.fromTo(plantCards[step], { y: 0 }, { y: -4, immediateRender: false }, step);
         });
+
+        // Last card is in place: every earlier card slides down behind it, so it ends up alone
+        const strip = () => plantCards[1].offsetTop - plantCards[0].offsetTop;
+        plantCards.slice(0, -1).forEach((card, index) => {
+          tl.fromTo(card, { y: -4 }, {
+            y: () => (lastIndex - index) * strip() + 8,
+            duration: closeSteps, ease: 'sine.inOut', immediateRender: false
+          }, lastIndex);
+        });
+        tl.to({}, { duration: holdSteps });
         nav.classList.toggle('under-jump', stackTrigger.isActive);
-        setCurrentCard(Math.round(stackTrigger.progress * lastIndex));
+        setCurrentCard(cardAtProgress(stackTrigger.progress));
         return;
       }
 
