@@ -99,6 +99,9 @@ tailwind.config = {
   #plantsList .plant-card::before { content:''; position:absolute; inset:0 0 0 auto; z-index:0; width:46%; background-image:linear-gradient(90deg, rgba(245,243,238,.80) 0%, rgba(245,243,238,.54) 42%, rgba(245,243,238,.12) 100%), var(--plant-card-bg); background-position:right center; background-size:cover; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); pointer-events:none; transition:background-position .6s ease; }
   #plantsList .plant-card > * { position:relative; z-index:1; }
   #plantsList .plant-card:hover::before { background-position:center; }
+  /* Transparent link over the whole card: click anywhere opens the plant page */
+  #plantsList .plant-card > a.card-link { position:absolute; inset:0; z-index:2; border-radius:inherit; }
+  #plantsList .plant-card > a.card-link:focus-visible { outline:3px solid var(--brand); outline-offset:-4px; }
   #plantsList .plant-card > div:first-child > a.btn,
   #plantsList .plant-card > div.mt-6.flex.flex-wrap.gap-2.pt-2,
   #plantsList .plant-card > div.mt-8.pt-4.flex.flex-wrap.items-center.justify-between { display:none; }
@@ -367,6 +370,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-vegetable-oil-refining.html" class="card-link" aria-label="View Edible Oil Refining Plants"></a>
         </article>
         
         <article id="expertise-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="2">
@@ -401,6 +405,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-solvent-extraction.html" class="card-link" aria-label="View Solvent Extraction Plants"></a>
         </article>
         
         <article id="expertise-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="3">
@@ -435,6 +440,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-oil-milling.html" class="card-link" aria-label="View Oil Milling Plants"></a>
         </article>
         
         <article id="expertise-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="4">
@@ -469,6 +475,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-biodiesel.html" class="card-link" aria-label="View Biodiesel Plants"></a>
         </article>
         
         <article id="expertise-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="5">
@@ -503,6 +510,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-hydrogenation.html" class="card-link" aria-label="View Hydrogenation Plants"></a>
         </article>
         
         <article id="expertise-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="6">
@@ -537,6 +545,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-fat-splitting.html" class="card-link" aria-label="View Fat Splitting Plants"></a>
         </article>
         
         <article id="expertise-fatty-acid-distillation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="7">
@@ -571,6 +580,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-fatty-acid-distillation.html" class="card-link" aria-label="View Fatty Acid Distillation Plants"></a>
         </article>
         
         <article id="expertise-glycerine-recovery" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="8">
@@ -605,6 +615,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-glycerine-recovery.html" class="card-link" aria-label="View Glycerine Recovery Plants"></a>
         </article>
         
         <article id="expertise-winterization-dewaxing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="9">
@@ -639,6 +650,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-winterization-dewaxing.html" class="card-link" aria-label="View Winterization &amp; Dewaxing Plants"></a>
         </article>
         
         <article id="expertise-dry-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="10">
@@ -673,6 +685,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-dry-fractionation.html" class="card-link" aria-label="View Dry Fractionation Plants"></a>
         </article>
         
         <article id="expertise-miscella-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="11">
@@ -707,6 +720,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-miscella-fractionation.html" class="card-link" aria-label="View Miscella Fractionation Plants"></a>
         </article>
         
         <article id="expertise-inter-esterification" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="12">
@@ -741,6 +755,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-inter-esterification.html" class="card-link" aria-label="View Inter-Esterification Plants"></a>
         </article>
         
         <article id="expertise-fatty-acid-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="13">
@@ -775,6 +790,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-fatty-acid-hydrogenation.html" class="card-link" aria-label="View Fatty Acid Hydrogenation Plants"></a>
         </article>
         
         <article id="expertise-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="14">
@@ -809,6 +825,7 @@ tailwind.config = {
               <span>↗</span>
             </a>
           </div>
+          <a href="service-castor-oil-processing.html" class="card-link" aria-label="View Castor Oil Processing &amp; Derivative Plants"></a>
         </article>
         
       </div>
