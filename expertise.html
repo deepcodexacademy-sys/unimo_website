@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>if(location.hash.startsWith('#service-'))location.replace('#expertise-'+location.hash.slice(9));</script>
 <title>Our Expertise — UNIMO Process Tech</title>
-<meta name="description" content="Turnkey process plant expertise for edible oil, oleochemical and renewable energy industries: 14 specialized plant categories from concept to commissioning.">
+<meta name="description" content="Turnkey process plant expertise for edible oil, oleochemical and renewable energy industries: 10 specialized plant categories from concept to commissioning.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/logo-spin.css">
 <script src="assets/logo-spin.js" defer></script>
@@ -96,17 +96,22 @@ tailwind.config = {
   #sideNum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
 
   #plantsList .plant-card { isolation:isolate; overflow:hidden; transition-property:border-color, box-shadow; }
-  #plantsList .plant-card::before { content:''; position:absolute; inset:0 0 0 auto; z-index:0; width:46%; background-image:linear-gradient(90deg, rgba(245,243,238,.80) 0%, rgba(245,243,238,.54) 42%, rgba(245,243,238,.12) 100%), var(--plant-card-bg); background-position:right center; background-size:cover; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); pointer-events:none; transition:background-position .6s ease; }
+  #plantsList .plant-card::before { content:''; position:absolute; inset:0 0 0 auto; z-index:0; width:46%; background-image:linear-gradient(90deg, rgba(245,243,238,.80) 0%, rgba(245,243,238,.54) 42%, rgba(245,243,238,.12) 100%), var(--plant-card-bg); background-position:var(--plant-card-pos, right center); background-size:cover; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); pointer-events:none; transition:background-position .6s ease; }
   #plantsList .plant-card > * { position:relative; z-index:1; }
   #plantsList .plant-card:hover::before { background-position:center; }
   /* Transparent link over the whole card: click anywhere opens the plant page */
   #plantsList .plant-card > a.card-link { position:absolute; inset:0; z-index:2; border-radius:inherit; }
   #plantsList .plant-card > a.card-link:focus-visible { outline:3px solid var(--brand); outline-offset:-4px; }
-  #plantsList .plant-card > div:first-child > a.btn,
-  #plantsList .plant-card > div.mt-6.flex.flex-wrap.gap-2.pt-2,
-  #plantsList .plant-card > div.mt-8.pt-4.flex.flex-wrap.items-center.justify-between { display:none; }
-  #plantsList .plant-card > div:first-child > div:first-child { flex:1; }
   #plantsList .plant-card > p { max-width:min(100%, 40ch); margin-top:1.5rem; font-size:clamp(1.0625rem, 1.25vw, 1.2rem); line-height:1.7; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  @media (min-width:1024px) {
+    #plantsList .plant-card > div:first-child { max-width:54%; }
+  }
+  /* Phones and tablets: photo on top of the card, text below it */
+  @media (max-width:1023px) {
+    #plantsList .plant-card { --plant-photo-h:clamp(190px, 46vw, 300px); padding-top:calc(var(--plant-photo-h) + 1.25rem); }
+    #plantsList .plant-card::before { inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
+    #plantsList .plant-card > p { max-width:none; display:block; overflow:visible; }
+  }
 
   .plant-jump {
     position: sticky;
@@ -256,7 +261,7 @@ tailwind.config = {
 
     <div class="mt-10 flex flex-wrap gap-3" data-fade>
       <a href="#plants" class="btn btn-dark mag">
-        <span>Explore 14 Plants</span>
+        <span>Explore 10 Plants</span>
         <span aria-hidden="true">↓</span>
       </a>
       <a href="contact.html" class="btn btn-line mag">
@@ -269,13 +274,15 @@ tailwind.config = {
   <div class="relative mt-16 border-t border-ink/15 overflow-hidden py-4 bg-white/50" data-fade>
     <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
       <div class="flex items-center gap-8 pr-8" id="mq1">
-        <span>Edible Oil Refineries</span><i class="text-brand not-italic">✦</i>
         <span>Solvent Extraction</span><i class="text-brand not-italic">✦</i>
+        <span>Edible Oil Refineries</span><i class="text-brand not-italic">✦</i>
         <span>Oil Milling</span><i class="text-brand not-italic">✦</i>
-        <span>Biodiesel Production</span><i class="text-brand not-italic">✦</i>
+        <span>Herbal Extraction</span><i class="text-brand not-italic">✦</i>
+        <span>Acid Oil</span><i class="text-brand not-italic">✦</i>
+        <span>Lecithin</span><i class="text-brand not-italic">✦</i>
+        <span>Biodiesel</span><i class="text-brand not-italic">✦</i>
+        <span>Hydrogenation &amp; Margarine</span><i class="text-brand not-italic">✦</i>
         <span>Fat Splitting &amp; Distillation</span><i class="text-brand not-italic">✦</i>
-        <span>Glycerine Purification</span><i class="text-brand not-italic">✦</i>
-        <span>Dry &amp; Miscella Fractionation</span><i class="text-brand not-italic">✦</i>
         <span>Castor Oil Derivatives</span><i class="text-brand not-italic">✦</i>
       </div>
     </div>
@@ -290,19 +297,15 @@ tailwind.config = {
       <nav class="jump-track flex-1 py-1" id="jumpTrack" aria-label="Jump to a plant">
         <div class="jump-ticker" id="jumpTicker">
           <div class="jump-list" id="jumpList">
-            <a href="#expertise-vegetable-oil-refining" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Edible Oil Refining Plants</a>
             <a href="#expertise-solvent-extraction" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Solvent Extraction Plants</a>
+            <a href="#expertise-vegetable-oil-refining" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Edible Oil Refinery Plants</a>
             <a href="#expertise-oil-milling" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Oil Milling Plants</a>
+            <a href="#expertise-herbal-extraction" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Herbal Extraction Plants</a>
+            <a href="#expertise-acid-oil" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Acid Oil Plants</a>
+            <a href="#expertise-lecithin" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Lecithin Plants</a>
             <a href="#expertise-biodiesel" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Biodiesel Plants</a>
-            <a href="#expertise-hydrogenation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Hydrogenation Plants</a>
-            <a href="#expertise-fat-splitting" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fat Splitting Plants</a>
-            <a href="#expertise-fatty-acid-distillation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fatty Acid Distillation Plants</a>
-            <a href="#expertise-glycerine-recovery" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Glycerine Recovery Plants</a>
-            <a href="#expertise-winterization-dewaxing" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Winterization &amp; Dewaxing Plants</a>
-            <a href="#expertise-dry-fractionation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Dry Fractionation Plants</a>
-            <a href="#expertise-miscella-fractionation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Miscella Fractionation Plants</a>
-            <a href="#expertise-inter-esterification" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Inter-Esterification Plants</a>
-            <a href="#expertise-fatty-acid-hydrogenation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fatty Acid Hydrogenation Plants</a>
+            <a href="#expertise-hydrogenation" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Hydrogenation &amp; Margarine Plants</a>
+            <a href="#expertise-fat-splitting" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Fat Splitting &amp; Fatty Acid Distillation Plants</a>
             <a href="#expertise-castor-oil-processing" class="jump-link px-4 py-2 rounded-full text-xs font-mono font-medium">Castor Oil Processing &amp; Derivative Plants</a>
           </div>
         </div>
@@ -317,7 +320,7 @@ tailwind.config = {
       <aside class="hidden md:block md:col-span-3" aria-hidden="true">
         <div class="sticky top-[180px]">
           <div id="sideNum" class="display text-[clamp(90px,10vw,160px)] leading-none text-brand">01</div>
-          <div class="eyebrow mt-3 text-ink/60">of 14 turnkey plant types</div>
+          <div class="eyebrow mt-3 text-ink/60">of 10 turnkey plant types</div>
           <div class="mt-6 flex items-center gap-3">
             <svg id="sideGear" viewBox="-60 -60 120 120" class="w-14 text-brand" fill="none" stroke="currentColor" stroke-width="2">
               <circle r="46" stroke="currentColor" stroke-dasharray="7 7"/>
@@ -337,494 +340,174 @@ tailwind.config = {
       </aside>
 
       <div class="md:col-span-9 space-y-8" id="plantsList">
-        
-        <article id="expertise-vegetable-oil-refining" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="1">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">01</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 01 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Edible Oil Refining Plants
-              </h2>
+
+        <article id="expertise-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/solvent-extraction.webp);--plant-card-pos:62% center" data-plant-id="1">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">01</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 01 of 10</span>
             </div>
-            <a href="service-vegetable-oil-refining.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Solvent Extraction Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Complete refining lines (degumming, neutralization, bleaching, deodorization) that turn crude oil into clean, stable, edible-grade oil. Available as batch, semi-continuous, or fully continuous plants, in physical or chemical refining configurations.
+            Customized plants for the vegetable oil industry, achieving efficient oil recovery through extraction, desolventizing and solvent recovery systems.
           </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Batch</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Semi-continuous</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Continuous</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Physical refining</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Chemical refining</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-vegetable-oil-refining.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-vegetable-oil-refining.html" class="card-link" aria-label="View Edible Oil Refining Plants"></a>
-        </article>
-        
-        <article id="expertise-solvent-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="2">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">02</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 02 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Solvent Extraction Plants
-              </h2>
-            </div>
-            <a href="service-solvent-extraction.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Turnkey plants that recover oil from oilseeds and oil cakes using food-grade hexane, with high yield and very low residual oil in the meal. Designed for efficient solvent recovery, safety, and low steam and power consumption.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Oilseeds</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Oil cakes</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High yield</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Solvent recovery</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-solvent-extraction.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
           <a href="service-solvent-extraction.html" class="card-link" aria-label="View Solvent Extraction Plants"></a>
         </article>
-        
-        <article id="expertise-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="3">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">03</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 03 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Oil Milling Plants
-              </h2>
+
+        <article id="expertise-vegetable-oil-refining" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/edible-oil-refinery.webp);--plant-card-pos:55% center" data-plant-id="2">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">02</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 02 of 10</span>
             </div>
-            <a href="service-oil-milling.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Edible Oil Refinery Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Seed cleaning, conditioning, and mechanical pressing systems for extracting oil with expellers. Suitable for stand-alone mills or as pre-pressing ahead of solvent extraction.
+            Integrated refinery systems that transform crude vegetable oils into refined oils meeting the required quality, purity and end-product specifications.
           </p>
+          <a href="service-vegetable-oil-refining.html" class="card-link" aria-label="View Edible Oil Refinery Plants"></a>
+        </article>
 
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Seed cleaning</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Conditioning</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Expeller pressing</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pre-pressing</span>
+        <article id="expertise-oil-milling" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/oil-milling.webp);--plant-card-pos:30% center" data-plant-id="3">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">03</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 03 of 10</span>
+            </div>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Oil Milling Plants
+            </h2>
           </div>
 
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-oil-milling.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
+            Customized plants for various oil-bearing seeds and nuts, with coordinated material preparation, mechanical extraction and oil handling systems.
+          </p>
           <a href="service-oil-milling.html" class="card-link" aria-label="View Oil Milling Plants"></a>
         </article>
-        
-        <article id="expertise-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="4">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">04</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 04 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Biodiesel Plants
-              </h2>
+
+        <article id="expertise-herbal-extraction" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/herbal-extraction.webp);--plant-card-pos:right center" data-plant-id="4">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">04</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 04 of 10</span>
             </div>
-            <a href="service-biodiesel.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Herbal Extraction Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that convert vegetable oils, used cooking oil, and fatty acid feedstocks into biodiesel (FAME) through esterification and transesterification. Include methanol recovery and product purification to meet fuel quality standards.
+            Plants for processing medicinal plants, herbs and other botanical materials through extraction, filtration, concentration and solvent recovery.
           </p>
+          <a href="service-herbal-extraction.html" class="card-link" aria-label="View Herbal Extraction Plants"></a>
+        </article>
 
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Esterification</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Transesterification</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Methanol recovery</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">FAME</span>
+        <article id="expertise-acid-oil" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/acid-oil.webp);--plant-card-pos:70% center" data-plant-id="5">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">05</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 05 of 10</span>
+            </div>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Acid Oil Plants
+            </h2>
           </div>
 
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-biodiesel.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
+            Plants that recover fatty matter from the soapstock generated during vegetable oil refining, converting it into acid oil through acidulation.
+          </p>
+          <a href="service-acid-oil.html" class="card-link" aria-label="View Acid Oil Plants"></a>
+        </article>
+
+        <article id="expertise-lecithin" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/lecithin.webp);--plant-card-pos:40% center" data-plant-id="6">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">06</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 06 of 10</span>
+            </div>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Lecithin Plants
+            </h2>
           </div>
+
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
+            Plants that recover and process natural lecithin, a valuable emulsifier, from the gums generated during vegetable oil degumming.
+          </p>
+          <a href="service-lecithin.html" class="card-link" aria-label="View Lecithin Plants"></a>
+        </article>
+
+        <article id="expertise-biodiesel" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/biodiesel.webp);--plant-card-pos:70% center" data-plant-id="7">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">07</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 07 of 10</span>
+            </div>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Biodiesel Plants
+            </h2>
+          </div>
+
+          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
+            Customized plants for producing biodiesel from vegetable oils, non-edible oils, used cooking oils and other suitable feedstocks.
+          </p>
           <a href="service-biodiesel.html" class="card-link" aria-label="View Biodiesel Plants"></a>
         </article>
-        
-        <article id="expertise-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="5">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">05</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 05 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Hydrogenation Plants
-              </h2>
+
+        <article id="expertise-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/hydrogenation-margarine.webp);--plant-card-pos:55% center" data-plant-id="8">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">08</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 08 of 10</span>
             </div>
-            <a href="service-hydrogenation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Hydrogenation &amp; Margarine Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Systems that harden liquid oils into semi-solid and solid fats using hydrogen and a catalyst. Used to produce vanaspati, margarine, and bakery fats with controlled melting properties.
+            Customized plants for controlled hydrogenation of vegetable oils and fats and the production of specialty fats and margarine.
           </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Vanaspati</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Margarine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Bakery fats</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-hydrogenation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-hydrogenation.html" class="card-link" aria-label="View Hydrogenation Plants"></a>
+          <a href="service-hydrogenation.html" class="card-link" aria-label="View Hydrogenation &amp; Margarine Plants"></a>
         </article>
-        
-        <article id="expertise-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="6">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">06</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 06 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fat Splitting Plants
-              </h2>
+
+        <article id="expertise-fat-splitting" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/fat-splitting-distillation.webp);--plant-card-pos:60% center" data-plant-id="9">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">09</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 09 of 10</span>
             </div>
-            <a href="service-fat-splitting.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Fat Splitting &amp; Fatty Acid Distillation Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            High-pressure, continuous hydrolysis plants that split fats and oils into fatty acids and sweet water (glycerine). A core process for oleochemical production.
+            Customized plants for processing vegetable oils and fats into valuable oleochemical products through fat splitting and fatty acid recovery.
           </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High pressure</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Continuous hydrolysis</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Fatty acids</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Sweet water</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fat-splitting.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-fat-splitting.html" class="card-link" aria-label="View Fat Splitting Plants"></a>
+          <a href="service-fat-splitting.html" class="card-link" aria-label="View Fat Splitting &amp; Fatty Acid Distillation Plants"></a>
         </article>
-        
-        <article id="expertise-fatty-acid-distillation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="7">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">07</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 07 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fatty Acid Distillation Plants
-              </h2>
+
+        <article id="expertise-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(assets/plants/castor-oil-processing.webp);--plant-card-pos:80% center" data-plant-id="10">
+          <div class="pb-6 border-b border-ink/10">
+            <div class="flex items-center gap-4 mb-3">
+              <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">10</span>
+              <span class="eyebrow text-ink/50 tracking-widest">Plant Type 10 of 10</span>
             </div>
-            <a href="service-fatty-acid-distillation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
+              Castor Oil Processing &amp; Derivative Plants
+            </h2>
           </div>
 
           <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Vacuum distillation systems that separate and purify fatty acids into specific grades and fractions. Built for high purity, good color quality, and energy-efficient heat recovery.
+            Customized plants for efficient processing, refining and conversion of castor oil into value-added industrial derivatives.
           </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Vacuum distillation</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">High purity</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Heat recovery</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fatty-acid-distillation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-fatty-acid-distillation.html" class="card-link" aria-label="View Fatty Acid Distillation Plants"></a>
-        </article>
-        
-        <article id="expertise-glycerine-recovery" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="8">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">08</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 08 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Glycerine Recovery Plants
-              </h2>
-            </div>
-            <a href="service-glycerine-recovery.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that concentrate and purify glycerine from sweet water produced in fat splitting and biodiesel. Output ranges from crude to refined, pharmaceutical-grade glycerine.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Crude glycerine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Refined glycerine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pharma grade</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-glycerine-recovery.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-glycerine-recovery.html" class="card-link" aria-label="View Glycerine Recovery Plants"></a>
-        </article>
-        
-        <article id="expertise-winterization-dewaxing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="9">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">09</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 09 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Winterization &amp; Dewaxing Plants
-              </h2>
-            </div>
-            <a href="service-winterization-dewaxing.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Chilling and filtration systems that remove waxes and high-melting components, so oils stay clear at low temperatures. Commonly used for sunflower, rice bran, and cottonseed oils.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Sunflower oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Rice bran oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Cottonseed oil</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-winterization-dewaxing.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-winterization-dewaxing.html" class="card-link" aria-label="View Winterization &amp; Dewaxing Plants"></a>
-        </article>
-        
-        <article id="expertise-dry-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="10">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">10</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 10 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Dry Fractionation Plants
-              </h2>
-            </div>
-            <a href="service-dry-fractionation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Solvent-free separation of oils such as palm into liquid (olein) and solid (stearin) fractions by controlled crystallization. A cost-effective way to create higher-value products with different melting profiles.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Solvent-free</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Olein</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stearin</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Palm oil</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-dry-fractionation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-dry-fractionation.html" class="card-link" aria-label="View Dry Fractionation Plants"></a>
-        </article>
-        
-        <article id="expertise-miscella-fractionation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="11">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">11</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 11 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Miscella Fractionation Plants
-              </h2>
-            </div>
-            <a href="service-miscella-fractionation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Fractionation of oil dissolved in solvent (miscella) to separate waxes and high-melting fractions directly during extraction. Improves oil quality early in the process and reduces downstream refining load.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Wax removal</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Early quality gain</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lower refining load</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-miscella-fractionation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-miscella-fractionation.html" class="card-link" aria-label="View Miscella Fractionation Plants"></a>
-        </article>
-        
-        <article id="expertise-inter-esterification" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="12">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">12</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 12 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Inter-Esterification Plants
-              </h2>
-            </div>
-            <a href="service-inter-esterification.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Plants that rearrange fatty acids within the oil to get the desired texture and melting behavior without trans fats. Used to make margarine, shortening, and specialty fats.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">No trans fats</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Margarine</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Shortening</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Specialty fats</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-inter-esterification.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-inter-esterification.html" class="card-link" aria-label="View Inter-Esterification Plants"></a>
-        </article>
-        
-        <article id="expertise-fatty-acid-hydrogenation" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="13">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">13</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 13 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Fatty Acid Hydrogenation Plants
-              </h2>
-            </div>
-            <a href="service-fatty-acid-hydrogenation.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            Systems that saturate fatty acids to produce stable, high-melting products such as stearic acid. Used in soaps, cosmetics, lubricants, and other industrial applications.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Stearic acid</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Soaps</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Cosmetics</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lubricants</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-fatty-acid-hydrogenation.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
-          <a href="service-fatty-acid-hydrogenation.html" class="card-link" aria-label="View Fatty Acid Hydrogenation Plants"></a>
-        </article>
-        
-        <article id="expertise-castor-oil-processing" class="plant-card relative p-7 sm:p-10 md:p-12 rounded-[28px] border border-ink/15 bg-white transition-all duration-300 hover:border-brand hover:shadow-xl hover:shadow-brand/5 group" style="--plant-card-bg:url(https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=1600&amp;q=80)" data-plant-id="14">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-ink/10">
-            <div>
-              <div class="flex items-center gap-4 mb-3">
-                <span class="display text-4xl sm:text-5xl md:text-6xl text-brand leading-none">14</span>
-                <span class="eyebrow text-ink/50 tracking-widest">Plant Type 14 of 14</span>
-              </div>
-              <h2 class="display text-2xl sm:text-3xl md:text-4xl text-ink tracking-tight group-hover:text-brand transition-colors">
-                Castor Oil Processing &amp; Derivative Plants
-              </h2>
-            </div>
-            <a href="service-castor-oil-processing.html" class="btn btn-dark mag shrink-0 self-start lg:self-center">
-              <span>View Plant Details</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="mt-6 text-base sm:text-lg text-ink/75 leading-relaxed max-w-4xl">
-            End-to-end processing of castor seed into refined oil and value-added derivatives such as hydrogenated castor oil and 12-hydroxystearic acid. Serves the lubricant, coating, cosmetic, and pharmaceutical industries.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-2 pt-2">
-            <span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Refined castor oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Hydrogenated castor oil</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">12-HSA</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Lubricants</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Coatings</span><span class="px-3 py-1.5 rounded-full border border-ink/15 text-xs font-mono bg-paper/60 text-ink/80">Pharma</span>
-          </div>
-
-          <div class="mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ink/60 border-t border-ink/5">
-            <span>Turnkey Engineering · UNIMO Process Tech</span>
-            <a href="service-castor-oil-processing.html" class="inline-flex items-center gap-1.5 text-brand font-semibold hover:underline">
-              <span>Full Specifications &amp; Process Flow</span>
-              <span>↗</span>
-            </a>
-          </div>
           <a href="service-castor-oil-processing.html" class="card-link" aria-label="View Castor Oil Processing &amp; Derivative Plants"></a>
         </article>
         
