@@ -95,7 +95,7 @@ tailwind.config = {
   #sideNum { -webkit-text-stroke: 1.5px var(--ink); color: transparent; transition: color .4s, -webkit-text-stroke-color .4s; }
   #sideNum.on { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
 
-  #plantsList .plant-card { isolation:isolate; overflow:hidden; }
+  #plantsList .plant-card { isolation:isolate; overflow:hidden; transition-property:border-color, box-shadow; }
   #plantsList .plant-card::before { content:''; position:absolute; inset:0 0 0 auto; z-index:0; width:46%; background-image:linear-gradient(90deg, rgba(245,243,238,.80) 0%, rgba(245,243,238,.54) 42%, rgba(245,243,238,.12) 100%), var(--plant-card-bg); background-position:right center; background-size:cover; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 100%); pointer-events:none; transition:background-position .6s ease; }
   #plantsList .plant-card > * { position:relative; z-index:1; }
   #plantsList .plant-card:hover::before { background-position:center; }
@@ -1215,17 +1215,17 @@ tailwind.config = {
   });
 
   plantCards.forEach((card, index) => {
-    gsap.from(card, {
-      opacity: 0,
-      y: 45,
-      duration: 0.45,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 85%',
-        once: true
-      }
-    });
+    // Tied to scroll position (not time) and never faded, so cards stay visible at any scroll speed.
+    // Scaling from the top edge keeps the card's anchor position exact for the jump links.
+    if (!reduce) {
+      gsap.timeline({
+        defaults: { ease: 'power2.out', duration: 1 },
+        scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 55%', scrub: true }
+      })
+        .from(card, { scale: .9, transformOrigin: '50% 0%' }, 0)
+        .from(card.querySelector(':scope > div'), { y: 28 }, 0)
+        .from(card.querySelector(':scope > p'), { y: 44 }, 0);
+    }
 
     ScrollTrigger.create({
       trigger: card,
