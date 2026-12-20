@@ -102,15 +102,15 @@ tailwind.config = {
   .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
 
   /* strengths cards */
-  .scard { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 2rem 1.75rem; border-radius: 1rem; background: var(--paper); border: 1px solid rgba(11,22,51,.12); transition: border-color .5s, box-shadow .5s, translate .5s cubic-bezier(.2,.7,.2,1); }
-  .scard::before { content:''; position:absolute; inset:0; background:#001AB2; transform: scaleY(0); transform-origin: bottom; transition: transform .6s cubic-bezier(.2,.7,.2,1); z-index:-1; }
+  .scard { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 2rem 1.75rem; border-radius: 1rem; background: var(--paper); border: 1px solid rgba(11,22,51,.12); transition: background-color .5s, border-color .5s, box-shadow .5s, translate .5s cubic-bezier(.2,.7,.2,1); }
+  .scard::before { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:#001AB2; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .scard .sline { position:absolute; left:0; top:0; width:100%; height:3px; background: var(--brand); transform-origin: left; }
   .scard .sstar { color: rgba(11,22,51,.25); display:inline-block; transition: color .4s, transform .8s cubic-bezier(.2,.7,.2,1); }
   .scard .stext { color: rgba(11,22,51,.72); transition: color .4s; }
-  .scard:hover { border-color:#001AB2; translate: 0 -6px; box-shadow: 0 18px 36px -18px rgba(0,26,178,.45); }
-  .scard:hover::before { transform: scaleY(1); }
+  .scard:hover { background-color:#EEF1FF; border-color:rgba(0,26,178,.45); translate: 0 -6px; box-shadow: 0 18px 36px -20px rgba(0,26,178,.35); }
+  .scard:hover::before { transform: scaleX(1); }
   .scard:hover .sstar { color: var(--brand); transform: rotate(180deg); }
-  .scard:hover .stext { color:#fff; }
+  .scard:hover .stext { color: var(--ink); }
 
   .industry-carousel { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
   .industry-carousel::-webkit-scrollbar { display:none; }
