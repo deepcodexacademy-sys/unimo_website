@@ -112,29 +112,32 @@ tailwind.config = {
     #plantsList .plant-card::before { inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
     #plantsList .plant-card > p { max-width:none; display:block; overflow:visible; }
   }
-  /* Stacking cards: the list is --scroll-screens screens tall (worked out by the script) and the stage sticks to the screen while cards slide in.
+  /* Stacking cards: cards scroll up normally and lock near the top; the ones underneath keep drifting up slowly,
+     so their title strips stay visible while the next card slides over them.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
-  #plantsList { --strip:22px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
-  #plantsList.is-stacked { height:calc(var(--scroll-screens) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
-  #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
+  #plantsList { --gap:80px; }
   #plantsList.is-stacked .plant-card {
-    --fit-h:calc(100vh - var(--stage-top) - var(--stage-bottom) - (var(--places) - 1) * var(--strip));
-    position:absolute; left:0; right:0; margin:0;
-    top:calc(var(--stage-top) + var(--place) * var(--strip));
-    height:min(70vh, var(--fit-h));
-    display:flex; flex-direction:column; justify-content:center;
-    transform-origin:50% 0; will-change:transform, filter;
-    box-shadow:0 -6px 16px -12px rgba(11,22,51,.16);
+    min-height:var(--card-h, 0px);
+    padding-top:1.25rem;
+    will-change:transform;
+    box-shadow:0 -10px 30px -14px rgba(11,22,51,.22);
   }
-  @supports (height:100svh) {
-    #plantsList.is-stacked .plant-card { --fit-h:calc(100svh - var(--stage-top) - var(--stage-bottom) - (var(--places) - 1) * var(--strip)); }
+  #plantsList.is-stacked .plant-card + .plant-card { margin-top:var(--gap); }
+  /* One-line header (number + title) so it reads inside the strip */
+  #plantsList.is-stacked .plant-card > div:first-child { display:flex; align-items:center; gap:1.25rem; padding-bottom:1rem; }
+  #plantsList.is-stacked .plant-card > div:first-child > div { margin:0; }
+  #plantsList.is-stacked .plant-card > div:first-child .eyebrow { display:none; }
+  @media (min-width:1024px) {
+    #plantsList.is-stacked .plant-card > div:first-child { max-width:64%; }
   }
   @media (max-width:1023px) {
-    #plantsList { --strip:12px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
-    #plantsList.is-stacked .plant-card { --plant-photo-h:var(--stack-photo-h); height:var(--fit-h); justify-content:flex-start; }
+    #plantsList { --gap:32px; }
+    /* Phones and tablets: title first, then the photo, then the text */
+    #plantsList.is-stacked .plant-card { --plant-photo-h:clamp(130px, 24vh, 300px); }
+    #plantsList.is-stacked .plant-card::before { top:var(--head-h, 80px); }
+    #plantsList.is-stacked .plant-card > div:first-child { min-height:calc(var(--head-h, 80px) - 1.25rem - 4px); margin-bottom:var(--plant-photo-h); }
   }
   #nav.under-jump { transform:translateY(-110%); }  /* the jump bar is in its place while cards stack */
-  #plantsList.is-measuring .plant-card { --plant-photo-h:0px; height:auto; }
 
   .plant-jump {
     position: sticky;
@@ -830,15 +833,8 @@ tailwind.config = {
 
   const plantsList = $('#plantsList');
   const lastIndex = plantCards.length - 1;
-  const places = 3;          // cards visible at once: when a 4th arrives, the oldest leaves upwards and the rest move up one place
-  const stepScroll = .7;     // screens of scroll per card: lower = quicker to get through, same movement
-  const leaveSteps = .6;     // after the last card lands: scroll used by each card still behind it to leave upwards...
-  const closeSteps = (places - 1) * leaveSteps;
-  const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = the scroll for one card)
-  const totalSteps = lastIndex + closeSteps + holdSteps;
-  const stackPosition = progress => Math.min(lastIndex, progress * totalSteps);
   let cardMotion = null;     // everything GSAP creates for the cards, so it can be undone on resize
-  let stackTrigger = null;   // ScrollTrigger of the stacking timeline, null while the cards are a plain list
+  let stack = null;          // { trigger, step, lockLine } while the cards stack, null while they are a plain list
   let currentCard = -1;
 
   function setCurrentCard(index) {
@@ -848,8 +844,7 @@ tailwind.config = {
     markJumpLink(plantCards[index]);
   }
 
-  function followStack(progress) {
-    const position = stackPosition(progress);
+  function followStack(position) {
     setCurrentCard(Math.round(position));
     followJumpBar(position);
   }
@@ -859,107 +854,73 @@ tailwind.config = {
     followJumpBar(index);
   }
 
-  // Scroll position where a card has just landed on the stack
+  // Scroll position where a card has just locked in place
   function stackScrollTop(card) {
     const index = plantCards.indexOf(card);
-    if (!stackTrigger || index < 0) return null;
-    return Math.round(stackTrigger.start + (stackTrigger.end - stackTrigger.start) * index / totalSteps);
+    if (!stack || index < 0) return null;
+    return Math.round(stack.trigger.start + stack.step * index);
   }
 
-  // Turns the stacked layout on if every card's content fits the card height
+  // Turns the stacked layout on if a card fits on the screen, and returns its measurements
   function layoutStack() {
     plantsList.classList.remove('is-stacked');
-    if (reduce) return false;
-    const wide = innerWidth >= 1024;
-    plantsList.style.setProperty('--scroll-screens', (1 + totalSteps * stepScroll).toFixed(3));
-    plantsList.style.setProperty('--places', places);
-    plantCards.forEach((card, index) => card.style.setProperty('--place', Math.min(index, places - 1)));
-    plantsList.classList.add('is-measuring');
-    const content = Math.max(...plantCards.map(card => card.offsetHeight));
-    plantsList.classList.remove('is-measuring');
+    ['--card-h', '--head-h'].forEach(name => plantsList.style.removeProperty(name));
+    if (reduce) return null;
     plantsList.classList.add('is-stacked');
-    const room = plantCards[0].offsetHeight - content;
-    // On phones and tablets the photo takes whatever height the text leaves free
-    plantsList.style.setProperty('--stack-photo-h', Math.max(room, 0) + 'px');
-    const fits = room >= (wide ? 0 : 110);
-    plantsList.classList.toggle('is-stacked', fits);
-    return fits;
+    // strip = how much of a covered card stays visible: down to the bottom of its header
+    const strip = Math.max(...plantCards.map(card => card.firstElementChild.offsetTop + card.firstElementChild.offsetHeight)) + 4;
+    plantsList.style.setProperty('--head-h', strip + 'px');
+    const content = Math.max(...plantCards.map(card => card.offsetHeight));
+    const height = innerWidth >= 1024 ? Math.max(content, Math.min(460, Math.max(300, innerHeight * .52))) : content;
+    const jumpBar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jump-bar-height'));
+    const lockLine = jumpBar + 12 + strip;     // room above it for the previous card's strip
+    if (lockLine + height > innerHeight) {
+      plantsList.classList.remove('is-stacked');
+      return null;
+    }
+    plantsList.style.setProperty('--card-h', height + 'px');
+    const step = plantCards[1].offsetTop - plantCards[0].offsetTop;   // scroll between one card locking and the next
+    return { strip, step, lockLine };
   }
 
   function buildCardMotion() {
     if (cardMotion) cardMotion.revert();
-    stackTrigger = null;
+    plantCards.forEach(card => { card.style.transform = ''; });
+    stack = null;
     nav.classList.remove('under-jump');
-    const stacked = layoutStack();
+    const layout = layoutStack();
 
     cardMotion = gsap.context(() => {
-      if (stacked) {
-        const screenHeight = () => $('.plant-stage').offsetHeight;   // 100vh in px
+      if (layout) {
+        const { strip, step, lockLine } = layout;
+        const total = step * lastIndex;           // scroll from the first card locking to the last one locking
+        const drift = strip / step;               // covered cards move up at this share of the scroll speed
 
-        // One timeline for the whole stack, tied to the scrollbar: each incoming card gets 100vh of scroll.
-        // Linear and scrubbed, so it follows the scroll exactly and reverses on the way up.
-        const tl = gsap.timeline({
-          defaults: { ease: 'none', duration: 1 },
-          scrollTrigger: {
-            trigger: plantsList, start: 'top top', end: 'bottom bottom',
-            scrub: true, invalidateOnRefresh: true,
-            onToggle: self => nav.classList.toggle('under-jump', self.isActive),
-            onUpdate: self => followStack(self.progress)
-          }
+        // A card moves with the page until it locks, then at the drift speed; after the last one locks,
+        // the whole stack moves with the page again
+        const place = scrolled => {
+          plantCards.forEach((card, index) => {
+            const y = Math.max(0, scrolled * (1 - drift) - index * (step - strip));
+            card.style.transform = y ? `translate3d(0,${y}px,0)` : '';
+          });
+          followStack(scrolled / step);
+        };
+
+        const trigger = ScrollTrigger.create({
+          trigger: plantsList,
+          start: `top top+=${lockLine}`,
+          end: `+=${total}`,
+          onUpdate: self => place(self.progress * total),
+          onRefresh: self => place(self.progress * total)
         });
-        stackTrigger = tl.scrollTrigger;
+        stack = { trigger, step, lockLine };
 
-        const strip = () => plantCards[1].offsetTop - plantCards[0].offsetTop;
-        const leaveY = () => -(plantCards[places - 1].offsetTop + plantCards[0].offsetHeight + 10);
-        // How a card looks with `depth` newer cards in front of it
-        const look = depth => ({ scale: 1 - depth * .03, filter: `brightness(${1 - depth * .075})` });
-        // Where a card sits (relative to where it landed) once card `newest` is in front
-        const shift = (index, newest) => {
-          const place = Math.min(newest, places - 1) - (newest - index);
-          return (place - Math.min(index, places - 1)) * strip();
-        };
-
-        const leave = (card, fromY, at, duration) => {
-          tl.fromTo(card, { y: fromY }, { y: leaveY, duration, immediateRender: false }, at);
-          // Its text is hidden first (still covered at this point), so no cut-off line shows in the gap on the way out
-          tl.fromTo(card.querySelectorAll(':scope > div, :scope > p'), { opacity: 1 }, { opacity: 0, duration: .04, immediateRender: false }, at);
-        };
-
-        for (let newest = 1; newest <= lastIndex; newest++) {
-          const step = newest - 1;
-          // Incoming card: from one screen below up to the front place
-          tl.fromTo(plantCards[newest], { y: screenHeight }, { y: 0 }, step);
-
-          for (let index = Math.max(0, newest - places); index < newest; index++) {
-            const depth = newest - index;
-            const card = plantCards[index];
-            if (depth === places) {
-              // Oldest card: its place is needed, so it moves up and off the screen
-              leave(card, () => shift(index, newest - 1), step, 1);
-            } else {
-              // Others: one place up, a little smaller and dimmer
-              tl.fromTo(card,
-                { y: () => shift(index, newest - 1), ...look(depth - 1) },
-                { y: () => shift(index, newest), ...look(depth), immediateRender: false }, step);
-            }
-          }
-        }
-
-        // Last card is in place: the cards still behind it leave the same way, oldest first,
-        // and the rest keep moving up, until the last card is alone in the first place
-        for (let round = 0; round < places - 1; round++) {
-          const at = lastIndex + round * leaveSteps;
-          const oldest = lastIndex - places + 1 + round;
-          leave(plantCards[oldest], () => shift(oldest, lastIndex) - round * strip(), at, leaveSteps);
-          for (let index = oldest + 1; index <= lastIndex; index++) {
-            tl.fromTo(plantCards[index],
-              { y: () => shift(index, lastIndex) - round * strip() },
-              { y: () => shift(index, lastIndex) - (round + 1) * strip(), duration: leaveSteps, immediateRender: false }, at);
-          }
-        }
-        tl.to({}, { duration: holdSteps });
-        nav.classList.toggle('under-jump', stackTrigger.isActive);
-        followStack(stackTrigger.progress);
+        // The jump bar takes the header's place while the stack is on screen
+        ScrollTrigger.create({
+          trigger: plantsList, start: `top top+=${lockLine}`, end: 'bottom top',
+          onToggle: self => nav.classList.toggle('under-jump', self.isActive)
+        });
+        place(trigger.progress * total);
         return;
       }
 
