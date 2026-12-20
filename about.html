@@ -1224,6 +1224,8 @@ tailwind.config = {
     const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
     window.addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    // Embedded maps swallow mouse movement, so hide the pointer there instead of leaving it stuck
+    document.querySelectorAll('iframe').forEach(f => f.addEventListener('mouseenter', () => cur.classList.remove('on', 'big')));
     document.querySelectorAll('a, button, .pillar-card, .why-card, .bento-item').forEach(e => {
       e.addEventListener('mouseenter', () => cur.classList.add('big'));
       e.addEventListener('mouseleave', () => cur.classList.remove('big'));
