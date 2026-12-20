@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacking cards scroll demo</title>
+<style>
+  :root {
+    --cards: 4;      /* number of cards */
+    --strip: 64px;   /* visible strip of each earlier card */
+    --pad: 24px;     /* space around the stack */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #f5f3ee; color: #0b1633; }
+  .spacer { height: 70vh; display: grid; place-items: center; }
+
+  /* Default: a plain list. Used for reduced motion, and if the scripts do not load. */
+  .stack { display: grid; gap: var(--pad); padding: var(--pad); }
+  .card { height: 70vh; border-radius: 28px; padding: 18px 32px; font-size: 22px; font-weight: 600; color: #fff; }
+  .card:nth-child(1) { background: #001ab2; }
+  .card:nth-child(2) { background: #f96302; }
+  .card:nth-child(3) { background: #0f766e; }
+  .card:nth-child(4) { background: #7c3aed; }
+
+  /* Animated: the section is cards * 100vh tall and the stage inside it sticks to the viewport. */
+  .is-animated { height: calc(var(--cards) * 100vh); }
+  .is-animated .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .is-animated .stack { display: block; position: absolute; inset: var(--pad); padding: 0; }
+  .is-animated .card {
+    position: absolute; left: 0; right: 0;
+    top: calc(var(--i) * var(--strip));            /* index * 64px */
+    /* 70vh, or a little less on short screens so the last card still fits */
+    height: min(70vh, calc(100vh - (var(--cards) - 1) * var(--strip) - 2 * var(--pad)));
+    transform-origin: 50% 0;                       /* shrink towards the top edge, so the strip stays put */
+    will-change: transform, filter;
+  }
+</style>
+</head>
+<body>
+
+<div class="spacer">Scroll down</div>
+
+<section class="stack-section">
+  <div class="stage">
+    <div class="stack">
+      <article class="card">Card 1</article>
+      <article class="card">Card 2</article>
+      <article class="card">Card 3</article>
+      <article class="card">Card 4</article>
+    </div>
+  </div>
+</section>
+
+<div class="spacer">End of section</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector('.stack-section');
+  const cards = gsap.utils.toArray('.card');
+
+  // Runs only when the visitor has not asked for reduced motion, and cleans up if that setting changes.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    section.style.setProperty('--cards', cards.length);
+    cards.forEach((card, i) => card.style.setProperty('--i', i));
+    section.classList.add('is-animated');
+
+    // Lenis smooths the scroll itself; GSAP's ticker drives it so both update in the same frame.
+    let lenis = null;
+    const raf = time => lenis.raf(time * 1000);
+    if (window.Lenis) {
+      lenis = new Lenis();
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // One timeline for the whole section, tied to the scrollbar.
+    // Section = 4 * 100vh and the stage is 100vh, so it stays stuck for 300vh:
+    // 3 incoming cards * 100vh of scroll each. Card 1 is already in place.
+    const tl = gsap.timeline({
+      defaults: { ease: 'none', duration: 1 },   // linear: motion follows the scrollbar exactly
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: true,                             // progress = scroll position, so scrolling up reverses it
+        invalidateOnRefresh: true                // re-measure the viewport height after a resize
+      }
+    });
+
+    cards.forEach((card, i) => {
+      if (i === 0) return;
+      const step = i - 1;                        // timeline second in which this card arrives
+
+      // Incoming card: from one viewport below, up to its resting place at top = index * 64px.
+      tl.fromTo(card, { y: () => window.innerHeight }, { y: 0 }, step);
+
+      // Card being covered, over the same scroll range: shrink, dim and lift a few px.
+      tl.fromTo(cards[i - 1],
+        { scale: 1, filter: 'brightness(1)' },
+        { scale: 0.94, filter: 'brightness(0.85)', immediateRender: false }, step);
+      tl.to(cards[i - 1], { y: -8 }, step);
+    });
+
+    return () => {
+      section.classList.remove('is-animated');
+      if (lenis) { gsap.ticker.remove(raf); lenis.destroy(); }
+    };
+  });
+})();
+</script>
+</body>
+</html>
