@@ -1,0 +1,22 @@
+/* Header logo, in layers cut from logo.svg and centred on the gear.
+   .logo-open keeps the ring's opening in place while the teeth turn behind it, as on the home page gear.
+   The hover turn itself, and its speed, are in logo-spin.js. */
+.logo-spin {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.logo-spin > * {
+  position: absolute;
+  left: .9%;
+  top: -9.9%;
+  width: 108.9%;
+  height: 108.9%;
+  max-width: none;
+}
+
+.logo-open { clip-path: polygon(0.00% 0.00%,36.27% 0.00%,36.27% 50.00%,77.32% 61.61%,99.68% 100.00%,0.00% 100.00%); }
+.logo-open img { display: block; width: 100%; height: 100%; max-width: none; }
