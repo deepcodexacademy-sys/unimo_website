@@ -1,5 +1,5 @@
 @media (min-width: 768px) {
-  .advantage-col-sticky {
+  .advantage-card.advantage-col-sticky {
     position: sticky;
     top: 96px;
     align-self: start;
@@ -79,7 +79,7 @@
 
 @media (max-width: 767px) {
   .advantage-col-sticky {
-    position: static;
+    position: relative;
   }
   .advantage-gear-wrap {
     display: none;
