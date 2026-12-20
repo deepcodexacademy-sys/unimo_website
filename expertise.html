@@ -114,7 +114,7 @@ tailwind.config = {
   }
   /* Stacking cards: the list is (number of cards * 100vh) tall and the stage sticks to the screen while cards slide in.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
-  #plantsList { --strip:16px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
+  #plantsList { --strip:10px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
   #plantsList.is-stacked { height:calc(var(--cards) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
   #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
   #plantsList.is-stacked .plant-card {
@@ -130,7 +130,7 @@ tailwind.config = {
     #plantsList.is-stacked .plant-card { --fit-h:calc(100svh - var(--stage-top) - var(--stage-bottom) - (var(--cards) - 1) * var(--strip)); }
   }
   @media (max-width:1023px) {
-    #plantsList { --strip:8px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
+    #plantsList { --strip:6px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
     #plantsList.is-stacked .plant-card { --plant-photo-h:var(--stack-photo-h); height:var(--fit-h); justify-content:flex-start; }
   }
   #nav.under-jump { transform:translateY(-110%); }  /* the jump bar is in its place while cards stack */
@@ -998,7 +998,7 @@ tailwind.config = {
           tl.fromTo(plantCards[step],
             { scale: 1, filter: 'brightness(1)' },
             { scale: .94, filter: 'brightness(0.85)', immediateRender: false }, step);
-          tl.to(plantCards[step], { y: -8 }, step);
+          tl.to(plantCards[step], { y: -4 }, step);
         });
         nav.classList.toggle('under-jump', stackTrigger.isActive);
         setCurrentCard(Math.round(stackTrigger.progress * lastIndex));
