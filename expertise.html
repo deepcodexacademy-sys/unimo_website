@@ -112,10 +112,10 @@ tailwind.config = {
     #plantsList .plant-card::before { inset:0 0 auto 0; width:100%; height:var(--plant-photo-h); background-image:var(--plant-card-bg); -webkit-mask-image:linear-gradient(180deg, #000 78%, transparent 100%); mask-image:linear-gradient(180deg, #000 78%, transparent 100%); }
     #plantsList .plant-card > p { max-width:none; display:block; overflow:visible; }
   }
-  /* Stacking cards: the list is (number of cards * 100vh) tall, plus --tail for the closing step, and the stage sticks to the screen while cards slide in.
+  /* Stacking cards: the list is --scroll-screens screens tall (worked out by the script) and the stage sticks to the screen while cards slide in.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
   #plantsList { --strip:22px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
-  #plantsList.is-stacked { height:calc((var(--cards) + var(--tail)) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
+  #plantsList.is-stacked { height:calc(var(--scroll-screens) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
   #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
   #plantsList.is-stacked .plant-card {
     --fit-h:calc(100vh - var(--stage-top) - var(--stage-bottom) - (var(--places) - 1) * var(--strip));
@@ -830,9 +830,10 @@ tailwind.config = {
   const plantsList = $('#plantsList');
   const lastIndex = plantCards.length - 1;
   const places = 3;          // cards visible at once: when a 4th arrives, the oldest leaves upwards and the rest move up one place
+  const stepScroll = .7;     // screens of scroll per card: lower = quicker to get through, same movement
   const leaveSteps = .6;     // after the last card lands: scroll used by each card still behind it to leave upwards...
   const closeSteps = (places - 1) * leaveSteps;
-  const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = 100vh of scroll)
+  const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = the scroll for one card)
   const totalSteps = lastIndex + closeSteps + holdSteps;
   const stackPosition = progress => Math.min(lastIndex, progress * totalSteps);
   let cardMotion = null;     // everything GSAP creates for the cards, so it can be undone on resize
@@ -869,8 +870,7 @@ tailwind.config = {
     plantsList.classList.remove('is-stacked');
     if (reduce) return false;
     const wide = innerWidth >= 1024;
-    plantsList.style.setProperty('--cards', plantCards.length);
-    plantsList.style.setProperty('--tail', closeSteps + holdSteps);
+    plantsList.style.setProperty('--scroll-screens', (1 + totalSteps * stepScroll).toFixed(3));
     plantsList.style.setProperty('--places', places);
     plantCards.forEach((card, index) => card.style.setProperty('--place', Math.min(index, places - 1)));
     plantsList.classList.add('is-measuring');
@@ -893,7 +893,7 @@ tailwind.config = {
 
     cardMotion = gsap.context(() => {
       if (stacked) {
-        const screenHeight = () => plantsList.offsetHeight / (totalSteps + 1);   // 100vh in px
+        const screenHeight = () => $('.plant-stage').offsetHeight;   // 100vh in px
 
         // One timeline for the whole stack, tied to the scrollbar: each incoming card gets 100vh of scroll.
         // Linear and scrubbed, so it follows the scroll exactly and reverses on the way up.
