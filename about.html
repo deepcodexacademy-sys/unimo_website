@@ -156,6 +156,8 @@ tailwind.config = {
   #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--signal, #F96302); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
   #cursor.on { opacity: 1; }
   #cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .22; }
+  /* Hide the pointer anywhere over the map card: the embedded map doesn't report mouse movement, so the dot would stick */
+  body:has([data-map-card]:hover) #cursor { opacity: 0; }
   @media (hover: none) { #cursor { display: none; } }
 </style>
 </head>
@@ -672,7 +674,7 @@ tailwind.config = {
       </div>
 
       <!-- Map Embed Card -->
-      <div class="lg:col-span-7 rounded-[28px] bg-slatecard border border-white/10 p-3 md:p-4 flex flex-col justify-between min-h-[440px]">
+      <div data-map-card class="lg:col-span-7 rounded-[28px] bg-slatecard border border-white/10 p-3 md:p-4 flex flex-col justify-between min-h-[440px]">
         <div class="flex items-center justify-between px-3 py-2 font-mono text-xs text-slate-400 border-b border-white/10 mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-signal"></span>
@@ -1224,8 +1226,6 @@ tailwind.config = {
     const yTo = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
     window.addEventListener('mousemove', e => { cur.classList.add('on'); xTo(e.clientX); yTo(e.clientY); });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
-    // Embedded maps swallow mouse movement, so hide the pointer there instead of leaving it stuck
-    document.querySelectorAll('iframe').forEach(f => f.addEventListener('mouseenter', () => cur.classList.remove('on', 'big')));
     document.querySelectorAll('a, button, .pillar-card, .why-card, .bento-item').forEach(e => {
       e.addEventListener('mouseenter', () => cur.classList.add('big'));
       e.addEventListener('mouseleave', () => cur.classList.remove('big'));
