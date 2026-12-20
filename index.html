@@ -64,6 +64,8 @@ tailwind.config = {
   #cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: var(--brand); pointer-events: none; z-index: 95; mix-blend-mode: normal; transition: width .25s, height .25s, margin .25s, opacity .25s; opacity: 0; }
   #cursor.on { opacity: 1; }
   #cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: .22; }
+  /* Hide the pointer anywhere over the map card: the embedded map doesn't report mouse movement, so the dot would stick */
+  body:has([data-map-card]:hover) #cursor { opacity: 0; }
   @media (hover: none) { #cursor { display: none; } }
 
   /* nav */
@@ -169,6 +171,7 @@ tailwind.config = {
     .flare { animation: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/logo-bullet.css">
 </head>
 <body class="antialiased overflow-x-hidden">
 
@@ -500,7 +503,7 @@ tailwind.config = {
       </div>
 
       <!-- Right Column: Interactive Embedded Map -->
-      <div class="order-1 rounded-[28px] border border-ink/15 bg-white p-3 md:p-4 shadow-sm flex flex-col justify-between min-h-[420px] md:min-h-[500px]">
+      <div data-map-card class="lg:col-span-7 rounded-[28px] border border-ink/15 bg-white p-3 md:p-4 shadow-sm flex flex-col justify-between min-h-[460px] md:min-h-[520px]">
         <div class="flex items-center justify-between px-3 py-2 text-xs font-mono text-ink/60 border-b border-ink/10 mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
