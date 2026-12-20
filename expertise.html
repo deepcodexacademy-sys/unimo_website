@@ -114,7 +114,7 @@ tailwind.config = {
   }
   /* Stacking cards: the list is (number of cards * 100vh) tall, plus --tail for the closing step, and the stage sticks to the screen while cards slide in.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
-  #plantsList { --strip:10px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
+  #plantsList { --strip:6px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
   #plantsList.is-stacked { height:calc((var(--cards) + var(--tail)) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
   #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
   #plantsList.is-stacked .plant-card {
@@ -130,7 +130,7 @@ tailwind.config = {
     #plantsList.is-stacked .plant-card { --fit-h:calc(100svh - var(--stage-top) - var(--stage-bottom) - (var(--cards) - 1) * var(--strip)); }
   }
   @media (max-width:1023px) {
-    #plantsList { --strip:6px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
+    #plantsList { --strip:4px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
     #plantsList.is-stacked .plant-card { --plant-photo-h:var(--stack-photo-h); height:var(--fit-h); justify-content:flex-start; }
   }
   #nav.under-jump { transform:translateY(-110%); }  /* the jump bar is in its place while cards stack */
@@ -1003,13 +1003,13 @@ tailwind.config = {
           tl.fromTo(plantCards[step],
             { scale: 1, filter: 'brightness(1)' },
             { scale: .94, filter: 'brightness(0.85)', immediateRender: false }, step);
-          tl.fromTo(plantCards[step], { y: 0 }, { y: -4, immediateRender: false }, step);
+          tl.fromTo(plantCards[step], { y: 0 }, { y: -2, immediateRender: false }, step);
         });
 
         // Last card is in place: every earlier card slides down behind it, so it ends up alone
         const strip = () => plantCards[1].offsetTop - plantCards[0].offsetTop;
         plantCards.slice(0, -1).forEach((card, index) => {
-          tl.fromTo(card, { y: -4 }, {
+          tl.fromTo(card, { y: -2 }, {
             y: () => (lastIndex - index) * strip() + 8,
             duration: closeSteps, ease: 'sine.inOut', immediateRender: false
           }, lastIndex);
