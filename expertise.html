@@ -114,23 +114,23 @@ tailwind.config = {
   }
   /* Stacking cards: the list is (number of cards * 100vh) tall, plus --tail for the closing step, and the stage sticks to the screen while cards slide in.
      The script adds .is-stacked when the cards fit; otherwise they stay a normal list. */
-  #plantsList { --strip:6px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
+  #plantsList { --strip:22px; --stage-top:calc(var(--jump-bar-height) + 20px); --stage-bottom:24px; }
   #plantsList.is-stacked { height:calc((var(--cards) + var(--tail)) * 100vh); margin-top:calc(-1 * var(--stage-top)); }
   #plantsList.is-stacked .plant-stage { position:sticky; top:0; height:100vh; }
   #plantsList.is-stacked .plant-card {
-    --fit-h:calc(100vh - var(--stage-top) - var(--stage-bottom) - (var(--cards) - 1) * var(--strip));
+    --fit-h:calc(100vh - var(--stage-top) - var(--stage-bottom) - (var(--places) - 1) * var(--strip));
     position:absolute; left:0; right:0; margin:0;
-    top:calc(var(--stage-top) + var(--i) * var(--strip));
+    top:calc(var(--stage-top) + var(--place) * var(--strip));
     height:min(70vh, var(--fit-h));
     display:flex; flex-direction:column; justify-content:center;
     transform-origin:50% 0; will-change:transform, filter;
     box-shadow:0 -6px 16px -12px rgba(11,22,51,.16);
   }
   @supports (height:100svh) {
-    #plantsList.is-stacked .plant-card { --fit-h:calc(100svh - var(--stage-top) - var(--stage-bottom) - (var(--cards) - 1) * var(--strip)); }
+    #plantsList.is-stacked .plant-card { --fit-h:calc(100svh - var(--stage-top) - var(--stage-bottom) - (var(--places) - 1) * var(--strip)); }
   }
   @media (max-width:1023px) {
-    #plantsList { --strip:4px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
+    #plantsList { --strip:12px; --stage-top:calc(var(--jump-bar-height) + 12px); --stage-bottom:14px; }
     #plantsList.is-stacked .plant-card { --plant-photo-h:var(--stack-photo-h); height:var(--fit-h); justify-content:flex-start; }
   }
   #nav.under-jump { transform:translateY(-110%); }  /* the jump bar is in its place while cards stack */
@@ -829,7 +829,8 @@ tailwind.config = {
 
   const plantsList = $('#plantsList');
   const lastIndex = plantCards.length - 1;
-  const closeSteps = .55;    // after the last card lands: the pile slides in behind it...
+  const places = 3;          // cards visible at once: when a 4th arrives, the oldest leaves upwards and the rest move up one place
+  const closeSteps = .4;     // after the last card lands: the pile slides in behind it...
   const holdSteps = .2;      // ...then the last card rests alone before the page moves on (1 step = 100vh of scroll)
   const totalSteps = lastIndex + closeSteps + holdSteps;
   const stackPosition = progress => Math.min(lastIndex, progress * totalSteps);
@@ -869,7 +870,8 @@ tailwind.config = {
     const wide = innerWidth >= 1024;
     plantsList.style.setProperty('--cards', plantCards.length);
     plantsList.style.setProperty('--tail', closeSteps + holdSteps);
-    plantCards.forEach((card, index) => card.style.setProperty('--i', index));
+    plantsList.style.setProperty('--places', places);
+    plantCards.forEach((card, index) => card.style.setProperty('--place', Math.min(index, places - 1)));
     plantsList.classList.add('is-measuring');
     const content = Math.max(...plantCards.map(card => card.offsetHeight));
     plantsList.classList.remove('is-measuring');
@@ -905,26 +907,45 @@ tailwind.config = {
         });
         stackTrigger = tl.scrollTrigger;
 
-        plantCards.forEach((card, index) => {
-          if (index === 0) return;
-          const step = index - 1;
-          // Incoming card: from one screen below up to its place on the stack
-          tl.fromTo(card, { y: screenHeight }, { y: 0 }, step);
-          // Card being covered, over the same scroll: shrink, dim and lift a few px
-          tl.fromTo(plantCards[step],
-            { scale: 1, filter: 'brightness(1)' },
-            { scale: .94, filter: 'brightness(0.85)', immediateRender: false }, step);
-          tl.fromTo(plantCards[step], { y: 0 }, { y: -2, immediateRender: false }, step);
-        });
-
-        // Last card is in place: every earlier card slides down behind it, so it ends up alone
         const strip = () => plantCards[1].offsetTop - plantCards[0].offsetTop;
-        plantCards.slice(0, -1).forEach((card, index) => {
-          tl.fromTo(card, { y: -2 }, {
-            y: () => (lastIndex - index) * strip() + 8,
+        const leaveY = () => -(plantCards[places - 1].offsetTop + plantCards[0].offsetHeight + 10);
+        // How a card looks with `depth` newer cards in front of it
+        const look = depth => ({ scale: 1 - depth * .03, filter: `brightness(${1 - depth * .075})` });
+        // Where a card sits (relative to where it landed) once card `newest` is in front
+        const shift = (index, newest) => {
+          const place = Math.min(newest, places - 1) - (newest - index);
+          return (place - Math.min(index, places - 1)) * strip();
+        };
+
+        for (let newest = 1; newest <= lastIndex; newest++) {
+          const step = newest - 1;
+          // Incoming card: from one screen below up to the front place
+          tl.fromTo(plantCards[newest], { y: screenHeight }, { y: 0 }, step);
+
+          for (let index = Math.max(0, newest - places); index < newest; index++) {
+            const depth = newest - index;
+            const card = plantCards[index];
+            if (depth === places) {
+              // Oldest card: its place is needed, so it moves up and off the screen
+              tl.fromTo(card, { y: () => shift(index, newest - 1) }, { y: leaveY, immediateRender: false }, step);
+              // Its text is hidden first (still covered at this point), so no cut-off line shows in the gap on the way out
+              tl.fromTo(card.querySelectorAll(':scope > div, :scope > p'), { opacity: 1 }, { opacity: 0, duration: .04, immediateRender: false }, step);
+            } else {
+              // Others: one place up, a little smaller and dimmer
+              tl.fromTo(card,
+                { y: () => shift(index, newest - 1), ...look(depth - 1) },
+                { y: () => shift(index, newest), ...look(depth), immediateRender: false }, step);
+            }
+          }
+        }
+
+        // Last card is in place: the cards still behind it slide down out of sight, so it ends up alone
+        for (let index = lastIndex - places + 1; index < lastIndex; index++) {
+          tl.fromTo(plantCards[index], { y: () => shift(index, lastIndex) }, {
+            y: () => plantCards[lastIndex].offsetTop - plantCards[index].offsetTop + 8,
             duration: closeSteps, ease: 'sine.inOut', immediateRender: false
           }, lastIndex);
-        });
+        }
         tl.to({}, { duration: holdSteps });
         nav.classList.toggle('under-jump', stackTrigger.isActive);
         followStack(stackTrigger.progress);
