@@ -127,9 +127,9 @@ tailwind.config = {
   .industry-card:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
   .industry-card-arrow { display:grid; width:42px; height:42px; place-items:center; border:1px solid rgba(11,22,51,.18); border-radius:50%; transition:background .3s, color .3s, border-color .3s, transform .3s; }
   .industry-card:hover .industry-card-arrow { transform:translateX(3px); border-color:var(--brand); background:var(--brand); color:#fff; }
-  .industry-carousel-button { display:grid; width:44px; height:44px; place-items:center; border:1px solid rgba(11,22,51,.2); border-radius:50%; transition:background .25s, color .25s, border-color .25s; }
+  .industry-carousel-button { display:grid; width:44px; height:44px; place-items:center; border:1px solid rgba(11,22,51,.2); border-radius:50%; transition:background .25s, color .25s, border-color .25s, opacity .25s; }
   .industry-carousel-button:hover:not(:disabled) { border-color:#001AB2; background:#001AB2; color:#fff; }
-  .industry-carousel-button:disabled { cursor:default; }
+  .industry-carousel-button:disabled { opacity:.28; cursor:not-allowed; }
   @media (max-width: 1023px) { .industry-card { flex-basis:calc((100% - 1rem) / 2); } }
   @media (max-width: 639px) { .industry-card { flex-basis:100%; min-height:300px; } .industry-card-image-wrap { height:148px; } }
   @media (prefers-reduced-motion: reduce) { .industry-carousel { scroll-behavior:auto; } .industry-card, .industry-card-image { transition:none; } }
@@ -255,8 +255,8 @@ tailwind.config = {
         </div>
       </div>
       <div class="industry-carousel" id="industryCards" role="region" aria-roledescription="carousel" aria-label="Industries we serve">
-        <a class="industry-card" href="service-vegetable-oil-refining.html">
-          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Golden vegetable oil being poured" loading="lazy"></span>
+        <a class="industry-card" href="service-oil-milling.html">
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="assets/cards/oil-mill.webp" alt="Oil mill plant with seed preparation and pressing equipment" style="object-position:50% 55%" loading="lazy"></span>
           <span class="industry-card-content" data-watermark="01">
             <span class="eyebrow text-brand">01 / Edible oils</span>
             <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Edible oil industries</span>
@@ -264,7 +264,7 @@ tailwind.config = {
           </span>
         </a>
         <a class="industry-card" href="service-solvent-extraction.html">
-          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Industrial processing equipment and pipework" loading="lazy"></span>
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="assets/cards/solvent-extraction.webp" alt="Solvent extraction plant under construction" style="object-position:50% 55%" loading="lazy"></span>
           <span class="industry-card-content" data-watermark="02">
             <span class="eyebrow text-brand">02 / Extraction</span>
             <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Solvent extraction plants</span>
@@ -272,7 +272,7 @@ tailwind.config = {
           </span>
         </a>
         <a class="industry-card" href="service-vegetable-oil-refining.html">
-          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Engineer inspecting industrial machinery" loading="lazy"></span>
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="assets/cards/edible-oil-refinery.webp" alt="Edible oil refinery plant" style="object-position:50% 50%" loading="lazy"></span>
           <span class="industry-card-content" data-watermark="03">
             <span class="eyebrow text-brand">03 / Refining</span>
             <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Edible oil refineries</span>
@@ -280,7 +280,7 @@ tailwind.config = {
           </span>
         </a>
         <a class="industry-card" href="service-biodiesel.html">
-          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Renewable energy infrastructure" loading="lazy"></span>
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="assets/cards/biodiesel.webp" alt="Biodiesel plant with storage tanks and process towers" style="object-position:50% 45%" loading="lazy"></span>
           <span class="industry-card-content" data-watermark="04">
             <span class="eyebrow text-brand">04 / Renewables</span>
             <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Biodiesel plants</span>
@@ -288,7 +288,7 @@ tailwind.config = {
           </span>
         </a>
         <a class="industry-card" href="service-fat-splitting.html">
-          <span class="industry-card-image-wrap"><img class="industry-card-image" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Large-scale industrial plant" loading="lazy"></span>
+          <span class="industry-card-image-wrap"><img class="industry-card-image" src="assets/cards/fat-splitting.webp" alt="Fat splitting and fatty acid distillation columns" style="object-position:50% 40%" loading="lazy"></span>
           <span class="industry-card-content" data-watermark="05">
             <span class="eyebrow text-brand">05 / Oleochemicals</span>
             <span class="relative z-10 max-w-[16ch] text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">Oleochemical industries</span>
