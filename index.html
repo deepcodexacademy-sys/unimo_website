@@ -49,7 +49,6 @@ tailwind.config = {
   .wi { display: inline-block; will-change: transform; }
   html.js [data-reveal] .wi, html.js [data-hero] .wi { transform: translateY(110%); }
   html.js [data-fade] { opacity: 0; transform: translateY(28px); }
-  .scrub-w { opacity: .14; }
 
   .rule { height: 1px; background: currentColor; transform-origin: left; opacity: .2; }
 
@@ -241,7 +240,7 @@ tailwind.config = {
 
   <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-16">
     <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-[#001AB2]"></span>UNIMO Process Tech Pvt. Ltd.</div>
-    <h1 class="display max-w-[13ch] md:max-w-[11ch]" style="font-size: clamp(1.75rem, 6.5vw, 6.5rem)" data-hero>
+    <h1 class="display max-w-[16ch]" style="font-size: clamp(1.75rem, 4.5vw, 4.25rem); line-height: 1.05" data-hero>
       Process Technologies &amp; Turnkey Solutions.
     </h1>
     <p class="mt-8 max-w-md text-[17px] leading-relaxed text-ink/70" data-fade data-hero-fade>
@@ -313,29 +312,50 @@ tailwind.config = {
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="relative py-28 md:py-44">
+<section id="about" class="relative py-24 md:py-32">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-10">
-      <div class="md:col-span-3">
-        <div class="eyebrow flex items-center gap-3"><span class="text-brand">01</span> About us</div>
+    <div class="eyebrow mb-8 flex items-center gap-3"><span class="text-brand">01</span> About us</div>
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+      <div class="lg:col-span-7">
+        <h2 class="display text-4xl md:text-6xl !leading-[1.05]" data-reveal>Turnkey processing plants, <span class="text-brand">from design to commissioning.</span></h2>
       </div>
-      <div class="md:col-span-9">
-        <p class="display text-[24px] sm:text-3xl md:text-6xl lg:text-[76px] !leading-[1.02]" data-scrub>
-          UNIMO is a leading engineering company in the design, manufacturing, supply, installation and commissioning of complete turnkey processing plants for the edible oil, oleochemical and renewable energy industries.
-        </p>
+      <div class="lg:col-span-5">
+        <p class="max-w-lg text-[17px] leading-relaxed text-ink/70" data-fade>Design, manufacturing, supply and installation under one roof, for edible oil, oleochemical and renewable energy industries.</p>
+        <div class="mt-9" data-fade><a href="about.html" class="btn btn-dark mag">More about us <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
 
-    <div class="grid md:grid-cols-12 gap-10 mt-20 md:mt-32">
-      <div class="md:col-start-4 md:col-span-4" data-fade>
+    <div class="mt-14 grid md:grid-cols-3 gap-4">
+      <div data-fade>
+        <a href="service-vegetable-oil-refining.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
+          <span><span class="eyebrow block mb-2 text-brand">01</span><span class="text-xl font-semibold tracking-tight">Edible oil</span></span>
+          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div data-fade>
+        <a href="service-fat-splitting.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
+          <span><span class="eyebrow block mb-2 text-brand">02</span><span class="text-xl font-semibold tracking-tight">Oleochemicals</span></span>
+          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div data-fade>
+        <a href="service-biodiesel.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
+          <span><span class="eyebrow block mb-2 text-brand">03</span><span class="text-xl font-semibold tracking-tight">Renewable energy</span></span>
+          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-16 md:mt-24 grid md:grid-cols-2 gap-10">
+      <div data-fade>
         <div class="rule mb-6"></div>
         <h3 class="eyebrow mb-4">Who We Are</h3>
-        <p class="text-[16px] leading-[1.7] text-ink/75">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
+        <p class="max-w-xl text-[16px] leading-[1.7] text-ink/75">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
       </div>
-      <div class="md:col-span-4" data-fade>
+      <div data-fade>
         <div class="rule mb-6"></div>
         <h3 class="eyebrow mb-4">Our Commitment</h3>
-        <p class="text-[16px] leading-[1.7] text-ink/75">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
+        <p class="max-w-xl text-[16px] leading-[1.7] text-ink/75">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
       </div>
     </div>
   </div>
@@ -734,19 +754,6 @@ tailwind.config = {
   const heroWords = splitWords($('[data-hero]'));
   $$('[data-reveal]').forEach(e => { e._w = splitWords(e); });
 
-  // scrub paragraph: words dim -> bright
-  const scrubEl = $('[data-scrub]');
-  const scrubWords = [];
-  (function () {
-    const txt = scrubEl.textContent.trim().split(/\s+/);
-    scrubEl.textContent = '';
-    txt.forEach((t, i) => {
-      const s = document.createElement('span'); s.className = 'scrub-w'; s.textContent = t;
-      scrubEl.appendChild(s); if (i < txt.length - 1) scrubEl.appendChild(document.createTextNode(' '));
-      scrubWords.push(s);
-    });
-  })();
-
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
@@ -827,9 +834,6 @@ tailwind.config = {
     $$('[data-reveal]').forEach(e => {
       gsap.to(e._w, { y: 0, duration: 1.1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: e, start: 'top 85%', once: true } });
     });
-
-    // scrubbed paragraph
-    gsap.to(scrubWords, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: scrubEl, start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
     // generic fades
     $$('[data-fade]:not([data-hero-fade])').forEach(e => {
