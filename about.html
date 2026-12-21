@@ -21,6 +21,7 @@ tailwind.config = {
         slatecard: '#0D1326',
         ivory: '#FAF9F6',
         signal: '#F96302',
+        brand: '#F96302',
         electric: '#1D4ED8',
         cobalt: '#001AB2'
       },
@@ -153,6 +154,20 @@ tailwind.config = {
   /* Hide the pointer anywhere over the map card: the embedded map doesn't report mouse movement, so the dot would stick */
   body:has([data-map-card]:hover) #cursor { opacity: 0; }
   @media (hover: none) { #cursor { display: none; } }
+  /* footer, matching index.html */
+  #contact .display { font-stretch:88%; font-weight:700; letter-spacing:-.03em; line-height:.95; }
+  #contact .eyebrow { font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  #contact .navlink { position:relative; }
+  #contact .navlink::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:#F96302; transform:scaleX(0); transform-origin:right; transition:transform .4s cubic-bezier(.2,.7,.2,1); }
+  #contact .navlink:hover::after { transform:scaleX(1); transform-origin:left; }
+  #contact .btn { position:relative; display:inline-flex; align-items:center; gap:.6rem; padding:.95rem 1.5rem; border-radius:99px; font-weight:600; font-size:14px; overflow:hidden; isolation:isolate; transition:color .4s; }
+  #contact .btn::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:99px; background:#F96302; transform:translateY(101%); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  #contact .btn:hover::before { transform:translateY(0); }
+  #contact .btn-light { background:#fff; color:#0B1633; }
+  #contact .btn-light:hover { color:#fff; }
+  #contact .btn-line { border:1px solid rgba(255,255,255,.3); }
+  #contact .btn-line:hover { border-color:#F96302; }
+  body:has([data-map-card]:hover) #cursor { opacity:0; }
 </style>
 <link rel="stylesheet" href="assets/logo-bullet.css">
 </head>
@@ -212,88 +227,9 @@ tailwind.config = {
 <main>
 
 <!-- =====================================================================
-     1. CINEMATIC CURTAIN HERO (Dark Obsidian -> Scrubbed Rounded Frame)
-     ===================================================================== -->
-<section id="heroSection" class="relative pt-20">
-  <div id="heroCurtain" class="relative min-h-[94svh] bg-white light-grid flex flex-col justify-between overflow-hidden">
-    <!-- Soft corner glow -->
-    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(circle at 100% 100%, rgba(249,99,2,.08), transparent 45%)"></div>
-
-    <div class="max-w-[1400px] w-full mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-12 relative z-10 flex-1 flex flex-col justify-center">
-      <!-- Top Eyebrow Pill -->
-      <div class="flex flex-wrap items-center gap-3 mb-8 hero-fade opacity-0">
-        <span class="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 font-mono text-[11px] uppercase tracking-[0.18em] text-signal">
-          Company Profile · About Us
-        </span>
-        <span class="font-mono text-xs text-slate-500">UNIMO Process Tech Pvt. Ltd.</span>
-      </div>
-
-      <!-- Editorial Split Headline -->
-      <div class="grid lg:grid-cols-12 gap-10 items-end">
-        <div class="lg:col-span-8">
-          <h1 class="text-5xl sm:text-7xl md:text-[84px] font-extrabold tracking-tight leading-[0.98] text-obsidian">
-            <span class="line-mask"><span class="line-inner">Engineering</span></span>
-            <span class="line-mask"><span class="line-inner"><span class="font-serif italic font-normal text-signal pr-2">Turnkey</span> Process</span></span>
-            <span class="line-mask"><span class="line-inner">Ecosystems.</span></span>
-          </h1>
-        </div>
-
-        <div class="lg:col-span-4 space-y-6 hero-fade opacity-0">
-          <p class="text-slate-600 text-base md:text-lg leading-relaxed">
-            Design, manufacturing, supply, installation, and commissioning of complete processing plants for edible oil, oleochemical, and renewable energy industries.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a href="#identity" class="px-6 py-3.5 rounded-full bg-signal text-white font-bold text-sm hover:bg-orange-500 transition-colors">
-              Discover UNIMO ↓
-            </a>
-            <a href="#location" class="px-6 py-3.5 rounded-full border border-slate-200 text-obsidian font-semibold text-sm hover:border-signal transition-colors">
-              Our Location
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Quick-Spec Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-8 border-t border-slate-200 hero-fade opacity-0">
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Core Focus</div>
-          <div class="text-lg font-bold text-obsidian mt-1">Turnkey Process Plants</div>
-        </div>
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Primary Sectors</div>
-          <div class="text-lg font-bold text-obsidian mt-1">Edible Oil &amp; Oleochemicals</div>
-        </div>
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Clean Tech</div>
-          <div class="text-lg font-bold text-signal mt-1">Renewable Energy &amp; Biodiesel</div>
-        </div>
-        <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Execution Model</div>
-          <div class="text-lg font-bold text-obsidian mt-1">Concept to Commissioning</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Velocity Kinetic Ticker -->
-    <div class="border-t border-slate-200 bg-slate-50 py-4 overflow-hidden">
-      <div class="ticker-wrap font-mono text-xs uppercase tracking-[0.22em] text-slate-600" id="velocityTicker">
-        <div class="flex items-center gap-8 pr-8">
-          <span>Engineering Innovation</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-          <span>Quality</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-          <span>Reliability</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-          <span>Advanced Technology</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-          <span>Superior Performance</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-          <span>Domestic &amp; International Turnkey Execution</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
      2. WHO WE ARE & COMMITMENT (High-Contrast Warm Ivory Editorial Section)
      ===================================================================== -->
-<section id="identity" class="relative bg-ivory text-obsidian light-grid py-28 md:py-40 rounded-t-[36px] -mt-4 z-20 shadow-2xl">
+<section id="identity" class="relative bg-ivory text-obsidian light-grid pt-32 pb-28 md:pt-36 md:pb-40">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12">
     <div class="grid lg:grid-cols-12 gap-12 items-start">
       <!-- Left Sticky Column -->
@@ -301,9 +237,9 @@ tailwind.config = {
         <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-signal font-bold">
           <span class="w-8 h-[2px] bg-signal"></span> 01 / Who We Are
         </div>
-        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">
           Built for Global Quality &amp; Industrial Endurance.
-        </h2>
+        </h1>
         <p class="text-slate-600 text-base leading-relaxed">
           From initial process design and 3D engineering to precision manufacturing and on-site commissioning—UNIMO takes complete project responsibility under one roof.
         </p>
@@ -394,362 +330,60 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- =====================================================================
-     3. OUR STRENGTHS — PINNED INTERACTIVE BENTO SHOWCASE (Dark Section)
-     ===================================================================== -->
-<section id="strengths" class="relative bg-white text-obsidian light-grid py-28 md:py-40">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal-up">
-      <div>
-        <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-signal font-bold mb-4">
-          <span class="w-8 h-[2px] bg-signal"></span> 02 / Our Strengths
-        </div>
-        <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.02]">
-          Five Pillars Behind <span class="font-serif italic font-normal text-signal">Superior</span> Performance.
-        </h2>
-      </div>
-      <p class="text-slate-500 max-w-md text-sm md:text-base leading-relaxed">
-        Every UNIMO plant is engineered on five non-negotiable operational standards that safeguard yield, safety, and long-term plant uptime.
-      </p>
-    </div>
-
-    <!-- Asymmetric 12-Col Bento Grid -->
-    <div class="grid md:grid-cols-12 gap-5">
-      <!-- Card 1: Quality (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 01</span>
-          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-        </div>
-        <div class="mt-10">
-          <h3 class="text-2xl font-bold mb-2.5">Quality</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Designed and manufactured to international quality standards with rigorous multi-stage inspection.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 2: Innovation (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 02</span>
-          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-        </div>
-        <div class="mt-10">
-          <h3 class="text-2xl font-bold mb-2.5">Innovation</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Modern process technology and 3D engineering engineered for maximum efficiency and energy recovery.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 3: Experience (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 03</span>
-          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-        </div>
-        <div class="mt-10">
-          <h3 class="text-2xl font-bold mb-2.5">Experience</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Extensive expertise executing complex domestic and overseas turnkey process plant projects.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 4: Customer Satisfaction (Span 6) -->
-      <div class="md:col-span-6 pillar-card rounded-3xl bg-gradient-to-br from-white to-slate-100 border border-slate-200 p-8 md:p-10 flex flex-col justify-between min-h-[260px] bento-item">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 04</span>
-          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-obsidian">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-        </div>
-        <div class="mt-8">
-          <h3 class="text-2xl md:text-3xl font-bold mb-2.5">Customer Satisfaction</h3>
-          <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-lg">
-            Dedicated technical support, hands-on operator training, and responsive after-sales service throughout the entire project lifecycle.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 5: Complete Project Responsibility (Span 6) -->
-      <div class="md:col-span-6 pillar-card rounded-3xl bg-gradient-to-br from-signal to-orange-700 text-white p-8 md:p-10 flex flex-col justify-between min-h-[260px] bento-item shadow-xl shadow-signal/20">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-white/85 uppercase tracking-widest">Pillar 05 · Single-Point Accountability</span>
-          <div class="w-11 h-11 rounded-2xl bg-[#001AB2]/20 flex items-center justify-center text-white">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          </div>
-        </div>
-        <div class="mt-8">
-          <h3 class="text-2xl md:text-3xl font-bold mb-2.5">Complete Project Responsibility</h3>
-          <p class="text-white/90 text-sm md:text-base leading-relaxed max-w-lg">
-            From concept and consultation to precision equipment manufacturing, installation, and commissioning—all delivered under one roof.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     4. WHY CHOOSE UNIMO — SCROLL-SCRUBBED VERTICAL RAIL TIMELINE
-     ===================================================================== -->
-<section id="why-unimo" class="relative bg-ivory text-obsidian py-28 md:py-40">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-    <div class="grid lg:grid-cols-12 gap-12">
-      <!-- Left Sticky Header -->
-      <div class="lg:col-span-5 lg:sticky lg:top-28 h-fit space-y-6 reveal-up">
-        <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-signal font-bold">
-          <span class="w-8 h-[2px] bg-signal"></span> 03 / Why Choose UNIMO?
-        </div>
-        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.03]">
-          The UNIMO Engineering Advantage.
-        </h2>
-        <p class="text-slate-600 text-base leading-relaxed">
-          Eight distinct competitive strengths that make UNIMO the preferred partner for greenfield turnkey installations and plant modernization projects worldwide.
-        </p>
-        <div class="pt-2">
-          <button type="button" 
-                  id="openProcessModalBtn" 
-                  class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#001AB2] text-white font-bold text-sm hover:bg-signal transition-all duration-300 shadow-lg hover:shadow-signal/25 cursor-pointer">
-            <span>View Our 8-Step Process</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Right Progress Rail List -->
-      <div class="lg:col-span-7 relative pl-8 md:pl-12" id="whyListWrap">
-        <!-- Background Track Line -->
-        <div class="absolute left-2 md:left-3 top-2 bottom-2 w-[2px] bg-slate-200"></div>
-        <!-- Animated Scroll Fill Line -->
-        <div id="whyRailFill" class="rail-fill absolute left-2 md:left-3 top-2 bottom-2 w-[2px] bg-signal"></div>
-
-        <div class="space-y-6" id="whyItems">
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-signal"></span>
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <span class="font-mono text-xs text-signal font-bold">01</span>
-                <h3 class="text-xl font-bold mt-1">Complete Turnkey Solutions</h3>
-                <p class="text-slate-600 text-sm mt-2 leading-relaxed">End-to-end execution covering process engineering, equipment fabrication, supply, installation, and commissioning.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">02</span>
-            <h3 class="text-xl font-bold mt-1">Experienced Engineering Team</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Multifaceted specialists in chemical process design, P&amp;ID development, 3D modeling, and field commissioning.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">03</span>
-            <h3 class="text-xl font-bold mt-1">Customized Plant Designs</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Bespoke layouts and utility architectures tailored to your exact raw materials, throughput targets, and site footprint.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">04</span>
-            <h3 class="text-xl font-bold mt-1">International Quality Standards</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Heavy-duty pressure vessels, reactors, heat exchangers, and stainless steel fabrication adhering to global codes.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">05</span>
-            <h3 class="text-xl font-bold mt-1">Energy Efficient Systems</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Advanced thermal integration and solvent recovery systems engineered to minimize steam, electrical, and utility losses.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">06</span>
-            <h3 class="text-xl font-bold mt-1">Timely Project Execution</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Synchronized manufacturing schedules and global logistics management ensuring predictable, on-time plant handover.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-signal transition-all">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-ivory border-4 border-obsidian"></span>
-            <span class="font-mono text-xs text-signal font-bold">07</span>
-            <h3 class="text-xl font-bold mt-1">Reliable After-Sales Service</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Comprehensive operator training, preventive maintenance guidance, and continuous technical support post-commissioning.</p>
-          </div>
-
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-signal shadow-lg">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-signal border-4 border-ivory"></span>
-            <span class="font-mono text-xs text-signal font-bold">08</span>
-            <h3 class="text-xl font-bold mt-1">Cost-Effective Solutions</h3>
-            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Optimized capital expenditure paired with high extraction yields and low operating overhead for rapid return on investment.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     5. LOCATION & WORKS
-     ===================================================================== -->
-<section id="location" class="relative py-20 md:py-28 bg-white border-t border-slate-200 light-grid">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-    <div class="grid lg:grid-cols-12 gap-8 items-end mb-12 reveal-up">
-      <div class="lg:col-span-8">
-        <div class="flex items-center gap-2 font-mono text-xs text-signal uppercase tracking-widest mb-3">
-          <span class="w-2 h-2 rounded-full bg-signal"></span>
-          Our Location · Works &amp; Headquarters
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-obsidian leading-[1.08]">
-          Engineering and Fabrication <span class="font-serif italic font-normal text-signal">Headquarters</span>.
-        </h2>
-      </div>
-      <div class="lg:col-span-4 text-slate-500 text-sm md:text-base leading-relaxed">
-        Located in Palakkad, Kerala with comprehensive logistics and industrial infrastructure to engineer and dispatch turnkey process plants worldwide.
-      </div>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal-up">
-      <!-- Address & Info Card -->
-      <div class="lg:col-span-5 rounded-[28px] bg-white border border-slate-200 p-8 flex flex-col justify-between relative overflow-hidden">
-        <div class="space-y-6">
-          <div class="flex items-center justify-between pb-4 border-b border-slate-200">
-            <span class="font-mono text-xs uppercase tracking-wider text-signal font-bold">Palakkad Facility</span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Operational
-            </span>
-          </div>
-
-          <div>
-            <h3 class="text-xl font-bold text-obsidian mb-2">UNIMO Process Tech Pvt. Ltd.</h3>
-            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
-              Kizhakkancherry Kavu, Kallekkad,<br>
-              Palakkad, Parali, Kerala 678006, India
-            </p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">State / District</span>
-              <span class="text-sm font-semibold text-obsidian">Palakkad, Kerala</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">PIN Code</span>
-              <span class="text-sm font-semibold text-obsidian">678006</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">Facility</span>
-              <span class="text-sm font-semibold text-obsidian">Design &amp; Works</span>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">Hours</span>
-              <span class="text-sm font-semibold text-obsidian">Mon–Sat: 9am–6pm</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-6 mt-6 border-t border-slate-200 flex flex-wrap gap-3">
-          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-signal hover:bg-orange-500 text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-lg shadow-signal/25">
-            Open in Google Maps ↗
-          </a>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 hover:border-signal text-obsidian font-mono text-xs uppercase tracking-wider font-semibold transition-all">
-            Get Directions →
-          </a>
-        </div>
-      </div>
-
-      <!-- Map Embed Card -->
-      <div data-map-card class="lg:col-span-7 rounded-[28px] bg-white border border-slate-200 p-3 md:p-4 flex flex-col justify-between min-h-[440px]">
-        <div class="flex items-center justify-between px-3 py-2 font-mono text-xs text-slate-500 border-b border-slate-200 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-signal"></span>
-            <span class="text-slate-600">Palakkad, Kerala · Map View</span>
-          </div>
-          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="hover:text-signal transition-colors">
-            Fullscreen ↗
-          </a>
-        </div>
-        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden min-h-[360px] bg-white">
-          <iframe
-            title="UNIMO Process Tech Location Map"
-            src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-            class="absolute inset-0 w-full h-full border-0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<!-- =====================================================================
-     7. FOOTER & PARTNER CTA (Matching Brochure Contact Block)
-     ===================================================================== -->
-<footer id="contact" class="bg-[#0B1633] text-white border-t border-white/10">
-  <div class="max-w-[1400px] mx-auto px-6 md:px-12 pt-24 pb-12">
-    <!-- Top Banner CTA -->
-    <div class="rounded-[32px] bg-gradient-to-r from-signal to-orange-700 p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-20 reveal-up">
-      <div class="max-w-2xl">
-        <div class="font-mono text-xs uppercase tracking-[0.2em] text-white/80 mb-3">UNIMO Process Tech Pvt. Ltd.</div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-          Your Trusted Partner for Complete Turnkey Process Plants.
-        </h2>
+<footer id="contact" class="relative bg-[#001AB2] text-white overflow-hidden">
+  <div class="absolute -right-[18vw] -bottom-[18vw] w-[60vw] max-w-[820px] aspect-square opacity-[.09] pointer-events-none">
+    <svg id="footGear" viewBox="-300 -300 600 600" class="w-full h-full"><defs><mask id="gap-footGear" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800"><rect x="-400" y="-400" width="800" height="800" fill="#fff"/><path d="M0 0 L10.0,-499.9 A500 500 0 0 1 450.2,217.5 Z" fill="#000"/></mask></defs><g mask="url(#gap-footGear)"><path fill="#fff" fill-rule="evenodd" d="M-51.4,-213.9 L-44.6,-281.5 L44.6,-281.5 L51.4,-213.9 A220 220 0 0 1 114.9,-187.6 L114.9,-187.6 L167.5,-230.6 L230.6,-167.5 L187.6,-114.9 A220 220 0 0 1 213.9,-51.4 L213.9,-51.4 L281.5,-44.6 L281.5,44.6 L213.9,51.4 A220 220 0 0 1 187.6,114.9 L187.6,114.9 L230.6,167.5 L167.5,230.6 L114.9,187.6 A220 220 0 0 1 51.4,213.9 L51.4,213.9 L44.6,281.5 L-44.6,281.5 L-51.4,213.9 A220 220 0 0 1 -114.9,187.6 L-114.9,187.6 L-167.5,230.6 L-230.6,167.5 L-187.6,114.9 A220 220 0 0 1 -213.9,51.4 L-213.9,51.4 L-281.5,44.6 L-281.5,-44.6 L-213.9,-51.4 A220 220 0 0 1 -187.6,-114.9 L-187.6,-114.9 L-230.6,-167.5 L-167.5,-230.6 L-114.9,-187.6 A220 220 0 0 1 -51.4,-213.9 ZM165 0 A165 165 0 1 0 -165 0 A165 165 0 1 0 165 0 Z"/></g></svg>
+  </div>
+
+  <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-10 md:pt-12 pb-8">
+    <h2 class="display text-5xl md:text-7xl text-center">Contact</h2>
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 mt-8 md:mt-10">
+      <div class="space-y-10">
+        <div>
+          <h3 class="eyebrow text-white/50 mb-3">Our Commitment</h3>
+          <p class="text-lg leading-relaxed text-white/85 max-w-md">Delivering innovative engineering solutions with uncompromising quality, efficiency and customer satisfaction.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-8">
+          <div class="min-w-0">
+          <h3 class="eyebrow text-white/50 mb-3">Products &amp; Solutions</h3>
+          <ul class="text-base text-white/85 space-y-2">
+            <li>Turnkey projects</li><li>Process equipment</li><li>Engineering services</li><li>Plant modernization</li><li>Technical consultancy</li>
+          </ul>
+          </div>
+          <div class="min-w-0">
+          <h3 class="eyebrow text-white/50 mb-3">Reach Us</h3>
+          <ul class="text-base text-white/85 space-y-2 break-words">
+            <li><a class="navlink inline" href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener">Kizhakkancherry Kavu, Kallekkad, Palakkad, Parali, Kerala 678006</a></li>
+            <li><a class="navlink" href="tel:+919159052879">+91 9159052879</a></li>
+            <li><a class="navlink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info.unimoprocesstech@gmail.com" target="_blank" rel="noopener noreferrer">info.unimoprocesstech@gmail.com</a></li>
+            <!-- <li><a class="navlink" href="https://www.unimoprocess.com" target="_blank" rel="noopener">www.unimoprocess.com</a></li> -->
+            <li class="text-white/60">Mon – Sat: 9am – 6pm</li>
+          </ul>
+          </div>
+        </div>
+        <div class="space-y-4 border-t border-white/15 pt-8">
+          <h3 class="eyebrow text-white/50">Tell Us About Your Plant</h3>
+        <p class="text-xl md:text-2xl font-medium leading-snug text-white/90 max-w-lg">Plant type, capacity, location — share your project and our engineers will get back to you.</p>
+        <a href="contact.html#form-section" class="btn btn-light mag">Send an enquiry <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="shrink-0">
-        <a href="https://wa.me/919159052879" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0B1633] text-white font-bold text-sm hover:bg-white hover:text-obsidian transition-all shadow-xl">
-          Request Consultation <span>→</span>
-        </a>
+
+      <div class="flex flex-col gap-4">
+        <div data-map-card class="relative flex-1 min-h-[360px] overflow-hidden rounded-3xl border border-white/20 bg-white/10">
+          <iframe title="UNIMO Process Tech Private Limited Google Map" src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="btn btn-light mag">Open in Google Maps <span aria-hidden="true">↗</span></a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="btn btn-line border-white/30 text-white mag">Get Directions <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
 
-    <!-- Footer Columns -->
-    <div class="grid md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
-      <div class="md:col-span-5 space-y-4">
-        <div class="font-extrabold text-2xl tracking-tight">UNIMO <span class="text-signal">PROCESS TECH</span></div>
-        <div class="font-mono text-xs uppercase tracking-widest text-slate-400">Our Commitment</div>
-        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-md">
-          Delivering innovative engineering solutions with uncompromising quality, efficiency, and customer satisfaction.
-        </p>
-      </div>
-
-      <div class="md:col-span-3 space-y-3">
-        <div class="font-mono text-xs uppercase tracking-widest text-signal font-bold">Products &amp; Solutions</div>
-        <ul class="space-y-2 text-sm text-slate-300">
-          <li>Turnkey Projects</li>
-          <li>Process Equipment</li>
-          <li>Engineering Services</li>
-          <li>Plant Modernization</li>
-          <li>Technical Consultancy</li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-4 space-y-3">
-        <div class="font-mono text-xs uppercase tracking-widest text-signal font-bold">Contact Us</div>
-        <ul class="space-y-2 text-sm text-slate-300">
-          <li>Office Address: <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="hover:text-signal transition-colors">Kizhakkancherry Kavu, Kallekkad, Palakkad, Parali, Kerala 678006</a></li>
-          <li><a href="tel:+919159052879" class="hover:text-signal transition-colors">+91 9159052879</a></li>
-          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info.unimoprocesstech@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-signal transition-colors">info.unimoprocesstech@gmail.com</a></li>
-          <!-- <li><a href="https://www.unimoprocess.com" target="_blank" rel="noopener" class="hover:text-signal transition-colors">www.unimoprocess.com</a></li> -->
-        </ul>
-      </div>
-    </div>
-
-    <div class="pt-8 flex items-center justify-end gap-4 text-xs font-mono text-slate-500">
-      <a href="#heroSection" class="text-slate-300 hover:text-signal transition-colors">BACK TO TOP ↑</a>
+    <div class="mt-10 pt-6 border-t border-white/15 flex gap-3 justify-end text-sm text-white/55">
+      <a href="#identity" class="navlink w-fit">Back to top ↑</a>
     </div>
   </div>
 </footer>
@@ -761,10 +395,10 @@ tailwind.config = {
       <span>&copy; <span data-yr></span> UNIMO Process Tech Pvt. Ltd. All rights reserved.</span>
     </div>
   </div>
-  <div class="strip-curve pointer-events-none absolute top-0 left-0 right-0 h-[34px]" aria-hidden="true" style="background:#0B1633">
+  <div class="strip-curve pointer-events-none absolute top-0 left-0 right-0 h-[34px]" aria-hidden="true" style="background:#001AB2">
     <svg class="absolute bottom-0 left-0 w-[130px] h-[34px] overflow-visible" viewBox="0 0 260 68" fill="none">
       <path d="M0 74V0H70C96 0 104 14 118 32C134 54 152 68 190 68V74Z" fill="#fff"/>
-      <path d="M70 0H84C114 0 122 14 136 32C152 54 170 68 204 68H190C152 68 134 54 118 32C104 14 96 0 70 0Z" fill="#001AB2"/>
+      <path d="M70 0H84C114 0 122 14 136 32C152 54 170 68 204 68H190C152 68 134 54 118 32C104 14 96 0 70 0Z" fill="#0022EE"/>
       <path d="M84 0H112C140 0 150 16 164 34C178 52 196 66 214 68H204C170 68 152 54 136 32C122 14 114 0 84 0Z" fill="#F96302"/>
     </svg>
   </div>
@@ -1014,12 +648,6 @@ tailwind.config = {
     mobileDrawer.classList.toggle('translate-x-full', !menuOpen);
   });
 
-  // 2. Hero Entrance Choreography
-  const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  heroTl
-    .to('.line-inner', { y: 0, duration: 1.1, stagger: 0.12 })
-    .to('.hero-fade', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.65');
-
   // 4. Velocity-Reactive Kinetic Ticker
   const ticker = document.getElementById('velocityTicker');
   if (ticker) {
@@ -1058,58 +686,6 @@ tailwind.config = {
       }
     });
   });
-
-  // 6. Staggered Bento Pillars Entrance
-  gsap.from('.bento-item', {
-    y: 45,
-    opacity: 0,
-    scale: 0.96,
-    duration: 0.85,
-    stagger: 0.1,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: '#strengths',
-      start: 'top 78%',
-      once: true
-    }
-  });
-
-  // 7. Vertical Progress Rail Fill ("Why Choose UNIMO")
-  gsap.to('#whyRailFill', {
-    scaleY: 1,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#whyListWrap',
-      start: 'top 65%',
-      end: 'bottom 65%',
-      scrub: 0.3
-    }
-  });
-
-  // Highlight active Why cards on scroll
-  gsap.utils.toArray('.why-card').forEach((card) => {
-    gsap.from(card, {
-      x: 24,
-      opacity: 0,
-      duration: 0.75,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 88%',
-        once: true
-      }
-    });
-  });
-
-  // 8. Animated Trajectory Arcs on Global Map
-  if (!prefersReduced) {
-    gsap.to('.arc-line', {
-      strokeDashoffset: -20,
-      duration: 1.5,
-      repeat: -1,
-      ease: 'none'
-    });
-  }
 
   const processModal = document.getElementById('processModal');
   const modalDialog = document.getElementById('modalDialog');
