@@ -168,11 +168,37 @@ tailwind.config = {
   .astep svg { width:24px; height:24px; }
   .astep + .astep::before { content:''; width:clamp(1.5rem, 6vw, 5rem); height:1px; margin:0 .5rem 0 .25rem; background:rgba(11,22,51,.22); }
   @keyframes a-step { 0%,22% { color:var(--brand); } 30%,100% { color:#001AB2; } }
-  .acols { border-top:1px solid rgba(11,22,51,.14); }
-  .acols > div { padding:1.75rem 0 0; }
-  @media (min-width:768px) { .acols > div { padding:1.75rem 2.5rem 0; } .acols > div + div { border-left:1px solid rgba(11,22,51,.14); } }
+  /* about cards: light travels round the border, icon floats */
+  @property --a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  .abox { position:relative; display:flex; flex-direction:column; align-items:center; gap:.75rem; padding:3.25rem 1.75rem 1.75rem; border-radius:22px; border:2px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--a), rgba(11,22,51,.1) 0 62%, #001AB2 78%, #F96302 90%, rgba(11,22,51,.1)) border-box;
+    box-shadow:0 16px 38px -24px rgba(11,22,51,.4); animation:abox-run 6s linear infinite; transition:translate .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+  .abox + .abox { animation-delay:-3s; }
+  .abox:hover { translate:0 -6px; box-shadow:0 26px 46px -22px rgba(0,26,178,.45); }
+  .abox-icon { position:absolute; top:-30px; display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:#001AB2; color:#fff; box-shadow:0 0 0 6px var(--paper); animation:abox-float 3s ease-in-out infinite alternate; transition:background-color .4s; }
+  .abox-icon svg { width:28px; height:28px; transition:transform .6s; }
+  .abox:hover .abox-icon { background:var(--brand); }
+  .abox:hover .abox-icon svg { transform:rotateY(360deg); }
+  .abox-line { width:36px; height:3px; border-radius:3px; background:var(--brand); transition:width .45s; }
+  .abox:hover .abox-line { width:110px; }
+  @keyframes abox-run { to { --a:360deg; } }
+  @keyframes abox-float { from { transform:translateY(-3px); } to { transform:translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .abox, .abox-icon { animation:none; } .abox, .abox-icon svg, .abox-line { transition:none; } }
   @media (max-width:639px) { .aflow { display:grid; grid-template-columns:repeat(2,max-content); gap:.9rem 2.5rem; } .astep + .astep::before { display:none; } }
   @media (prefers-reduced-motion: reduce) { .astep { animation:none; } }
+
+  /* line drawings that fill the side margins of About on wide screens */
+  .aside-art { display:none; position:absolute; bottom:2.5rem; height:min(70%,460px); fill:none; stroke:#001AB2; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.38; pointer-events:none; }
+  .aside-left { left:1.5rem; } .aside-right { right:1.5rem; }
+  .aside-art .pipe { stroke:var(--brand); stroke-width:2.4; stroke-dasharray:8 7; animation:aside-flow 1.2s linear infinite; }
+  .aside-art .dot { fill:var(--brand); stroke:none; }
+  .aside-art .o { stroke:var(--brand); }
+  .aside-art .turn { stroke-linecap:butt; }
+  .aside-art .turn { transform-box:fill-box; transform-origin:center; animation:fig-spin 14s linear infinite; }
+  .aside-art .back { animation-direction:reverse; animation-duration:9s; }
+  @keyframes aside-flow { to { stroke-dashoffset:-15; } }
+  @media (min-width:1280px) { .aside-art { display:block; width:calc((100vw - 1040px) / 2 - 1.5rem); max-width:230px; } }
+  @media (prefers-reduced-motion: reduce) { .aside-art * { animation:none !important; } }
 
   /* process card figures */
   .pfig { display:block; align-self:center; width:128px; height:96px; margin:.75rem 0; fill:none; stroke:#001AB2; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
@@ -370,11 +396,15 @@ tailwind.config = {
 <div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
 
 <!-- ABOUT -->
-<section id="about" class="relative py-8 md:py-10">
-  <div class="mx-auto max-w-[1040px] px-5 md:px-10 text-center">
+<section id="about" class="relative overflow-hidden py-8 md:py-10">
+  <svg class="aside-art aside-left" viewBox="0 0 200 420" aria-hidden="true"><path d="M0 410H196"/><rect x="36" y="80" width="62" height="330" rx="12"/><path d="M36 94Q67 40 98 94M36 140H98M36 186H98M36 232H98M36 278H98M36 324H98M36 370H98"/><rect x="134" y="236" width="50" height="174" rx="10"/><path d="M134 248Q159 208 184 248M134 290H184M134 344H184"/><path class="pipe" d="M67 67V30H159V228"/><path class="pipe" d="M98 392H134"/><circle class="dot" cx="67" cy="67" r="4"/><circle class="dot" cx="159" cy="228" r="4"/></svg>
+  <svg class="aside-art aside-right" viewBox="0 0 200 420" aria-hidden="true"><path d="M4 410H200"/><rect x="96" y="250" width="92" height="160" rx="8"/><path d="M96 260Q142 214 188 260M96 302H188M96 356H188M176 250V410"/><path class="pipe" d="M142 236V190H62V300H16V410"/><g class="turn"><circle cx="124" cy="90" r="40" stroke-width="12" stroke-dasharray="10 10.9"/><circle cx="124" cy="90" r="32"/><circle cx="124" cy="90" r="11"/></g><g class="turn back"><circle class="o" cx="68" cy="142" r="24" stroke-width="9" stroke-dasharray="7 8.1"/><circle class="o" cx="68" cy="142" r="19"/><circle class="o" cx="68" cy="142" r="6"/></g></svg>
+  <div class="relative mx-auto max-w-[1120px] px-5 md:px-10 text-center">
     <h2 class="display text-4xl md:text-5xl mb-6" data-reveal>About Us</h2>
-    <p class="mx-auto max-w-3xl text-2xl md:text-[30px] font-semibold leading-snug tracking-tight" data-fade>Turnkey processing plants, <span class="text-brand">from design to commissioning.</span></p>
-    <p class="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-ink/70" data-fade>Design, manufacturing, supply and installation under one roof, for edible oil, oleochemical and renewable energy industries.</p>
+    <div class="mx-auto max-w-5xl space-y-4 text-[16px] md:text-[18px] leading-relaxed text-ink/75" data-fade>
+      <p>UNIMO PROCESS TECH PVT. LTD. is an engineering company specializing in the design, engineering, manufacturing and supply of customized industrial process plants and turnkey solutions. Based in Palakkad, Kerala, India, we serve the vegetable oil, solvent extraction, biodiesel, herbal extraction and oleochemical industries.</p>
+      <p>With a focus on engineering excellence, process efficiency and quality workmanship, we provide integrated solutions tailored to customer requirements. From individual equipment manufacturing to complete plant execution, our commitment is to deliver reliable solutions backed by technical expertise, professional service and customer satisfaction.</p>
+    </div>
 
     <ol class="aflow mt-9" aria-label="What we do under one roof" data-fade>
       <li class="astep" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span>Design</span></li>
@@ -383,15 +413,19 @@ tailwind.config = {
       <li class="astep" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3 18l3 3 6.3-6.2a4 4 0 0 0 5.2-5.3l-2.8 2.8-3-.3-.3-3z"/></svg><span>Installation</span></li>
     </ol>
 
-    <div class="acols mt-9 grid md:grid-cols-2" data-fade>
-      <div>
-        <h3 class="text-xl font-semibold tracking-tight mb-2">Who We Are</h3>
+    <div class="mt-12 grid md:grid-cols-2 gap-x-5 gap-y-12" data-fade>
+      <article class="abox">
+        <span class="abox-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.200c2.400.3 4 2.200 4 5.300"/></svg></span>
+        <h3 class="text-xl font-semibold tracking-tight">Who We Are</h3>
+        <span class="abox-line" aria-hidden="true"></span>
         <p class="text-[15px] leading-relaxed text-ink/70">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
-      </div>
-      <div>
-        <h3 class="text-xl font-semibold tracking-tight mb-2">Our Commitment</h3>
+      </article>
+      <article class="abox">
+        <span class="abox-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span>
+        <h3 class="text-xl font-semibold tracking-tight">Our Commitment</h3>
+        <span class="abox-line" aria-hidden="true"></span>
         <p class="text-[15px] leading-relaxed text-ink/70">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
-      </div>
+      </article>
     </div>
 
     <div class="mt-9" data-fade><a href="about.html" class="btn btn-dark mag">More about us <span aria-hidden="true">→</span></a></div>
