@@ -46,8 +46,8 @@ tailwind.config = {
   .lenis.lenis-stopped { overflow: hidden; }
 
   body {
-    background-color:#001AB2;
-    color: #F8FAFC;
+    background-color:#fff;
+    color: #060913;
     font-family: 'Roboto', system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -72,17 +72,11 @@ tailwind.config = {
 
   /* Glass Nav */
   .glass-nav {
-    background: rgba(6, 9, 19, 0.92);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(6, 9, 19, 0.08);
   }
   @media (max-width: 767px) {
-    .glass-nav { background: rgba(6, 9, 19, 0.96); padding-top: env(safe-area-inset-top); }
-  }
-
-  /* Scroll-driven Curtain Clip */
-  .hero-curtain {
-    clip-path: inset(0% 0% 0% 0% round 0px);
-    will-change: clip-path, transform;
+    .glass-nav { background: rgba(255, 255, 255, 0.97); padding-top: env(safe-area-inset-top); }
   }
 
   /* Character / Line Split Masks */
@@ -172,18 +166,18 @@ tailwind.config = {
     <a href="index.html" class="flex items-center gap-3 group" aria-label="UNIMO home">
       <span class="logo-spin" aria-hidden="true"><span class="logo-open"><img class="logo-ring" src="assets/logo-ring.svg" alt=""></span><img class="logo-gear" src="assets/logo-gear.svg" alt=""><img class="logo-mark" src="assets/logo-mark.svg" alt=""></span>
       <div class="flex flex-col">
-        <span class="uppercase font-extrabold leading-[1.15] tracking-[0.01em] text-[11px] sm:text-[13px] md:text-[14px]" style="font-family:'Montserrat','Roboto',system-ui,sans-serif;color:#ffffff">Unimo Process Tech<br>Private Limited</span>
+        <span class="uppercase font-extrabold leading-[1.15] tracking-[0.01em] text-[11px] sm:text-[13px] md:text-[14px]" style="font-family:'Montserrat','Roboto',system-ui,sans-serif;color:#0B1633">Unimo Process Tech<br>Private Limited</span>
       </div>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-300">
-      <a href="about.html" class="text-white font-semibold flex items-center gap-2" aria-current="page">
+    <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-600">
+      <a href="about.html" class="text-obsidian font-semibold flex items-center gap-2" aria-current="page">
         <span class="w-1.5 h-1.5 rounded-full bg-signal"></span> About
       </a>
-      <a href="services.html" class="hover:text-white transition-colors">Our Scope</a>
-      <a href="expertise.html" class="hover:text-white transition-colors">Expertise</a>
-      <a href="other-services.html" class="hover:text-white transition-colors">Other Services</a>
-      <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+      <a href="services.html" class="hover:text-obsidian transition-colors">Our Scope</a>
+      <a href="expertise.html" class="hover:text-obsidian transition-colors">Expertise</a>
+      <a href="other-services.html" class="hover:text-obsidian transition-colors">Other Services</a>
+      <a href="contact.html" class="hover:text-obsidian transition-colors">Contact</a>
     </nav>
 
     <div class="flex items-center gap-4">
@@ -199,15 +193,15 @@ tailwind.config = {
 </header>
 
 <!-- MOBILE DRAWER -->
-<div id="mobileDrawer" class="fixed inset-0 z-40 bg-[#001AB2]/98 flex flex-col justify-between p-8 pt-28 translate-x-full transition-transform duration-500">
+<div id="mobileDrawer" class="fixed inset-0 z-40 bg-white flex flex-col justify-between p-8 pt-28 translate-x-full transition-transform duration-500">
   <div class="flex flex-col gap-5 text-3xl font-bold">
     <a href="about.html" class="text-signal">About</a>
-    <a href="services.html" class="text-slate-400 hover:text-white">Our Scope</a>
-    <a href="expertise.html" class="text-slate-400 hover:text-white">Expertise</a>
-    <a href="other-services.html" class="text-slate-400 hover:text-white">Other Services</a>
-    <a href="contact.html" class="text-slate-400 hover:text-white">Contact</a>
+    <a href="services.html" class="text-slate-500 hover:text-obsidian">Our Scope</a>
+    <a href="expertise.html" class="text-slate-500 hover:text-obsidian">Expertise</a>
+    <a href="other-services.html" class="text-slate-500 hover:text-obsidian">Other Services</a>
+    <a href="contact.html" class="text-slate-500 hover:text-obsidian">Contact</a>
   </div>
-  <div class="border-t border-white/10 pt-6 font-mono text-xs text-slate-400">
+  <div class="border-t border-slate-200 pt-6 font-mono text-xs text-slate-500">
     UNIMO PROCESS TECH PVT. LTD.<br>
     Engineering Innovation · Quality · Reliability
   </div>
@@ -219,24 +213,23 @@ tailwind.config = {
      1. CINEMATIC CURTAIN HERO (Dark Obsidian -> Scrubbed Rounded Frame)
      ===================================================================== -->
 <section id="heroSection" class="relative pt-20">
-  <div id="heroCurtain" class="hero-curtain relative min-h-[94svh] bg-[#001AB2] tech-grid flex flex-col justify-between overflow-hidden">
-    <!-- Ambient Radial Glows -->
-    <div class="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-electric/20 blur-[140px] pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-signal/15 blur-[150px] pointer-events-none"></div>
+  <div id="heroCurtain" class="relative min-h-[94svh] bg-white light-grid flex flex-col justify-between overflow-hidden">
+    <!-- Soft corner glow -->
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(circle at 100% 100%, rgba(249,99,2,.08), transparent 45%)"></div>
 
     <div class="max-w-[1400px] w-full mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-12 relative z-10 flex-1 flex flex-col justify-center">
       <!-- Top Eyebrow Pill -->
       <div class="flex flex-wrap items-center gap-3 mb-8 hero-fade opacity-0">
-        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] uppercase tracking-[0.18em] text-signal">
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 font-mono text-[11px] uppercase tracking-[0.18em] text-signal">
           Company Profile · About Us
         </span>
-        <span class="font-mono text-xs text-slate-400">UNIMO Process Tech Pvt. Ltd.</span>
+        <span class="font-mono text-xs text-slate-500">UNIMO Process Tech Pvt. Ltd.</span>
       </div>
 
       <!-- Editorial Split Headline -->
       <div class="grid lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
-          <h1 class="text-5xl sm:text-7xl md:text-[84px] font-extrabold tracking-tight leading-[0.98] text-white">
+          <h1 class="text-5xl sm:text-7xl md:text-[84px] font-extrabold tracking-tight leading-[0.98] text-obsidian">
             <span class="line-mask"><span class="line-inner">Engineering</span></span>
             <span class="line-mask"><span class="line-inner"><span class="font-serif italic font-normal text-signal pr-2">Turnkey</span> Process</span></span>
             <span class="line-mask"><span class="line-inner">Ecosystems.</span></span>
@@ -244,14 +237,14 @@ tailwind.config = {
         </div>
 
         <div class="lg:col-span-4 space-y-6 hero-fade opacity-0">
-          <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+          <p class="text-slate-600 text-base md:text-lg leading-relaxed">
             Design, manufacturing, supply, installation, and commissioning of complete processing plants for edible oil, oleochemical, and renewable energy industries.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="#identity" class="px-6 py-3.5 rounded-full bg-white text-obsidian font-bold text-sm hover:bg-signal hover:text-white transition-colors">
+            <a href="#identity" class="px-6 py-3.5 rounded-full bg-signal text-white font-bold text-sm hover:bg-orange-500 transition-colors">
               Discover UNIMO ↓
             </a>
-            <a href="#location" class="px-6 py-3.5 rounded-full border border-white/20 text-white font-semibold text-sm hover:border-signal transition-colors">
+            <a href="#location" class="px-6 py-3.5 rounded-full border border-slate-200 text-obsidian font-semibold text-sm hover:border-signal transition-colors">
               Our Location
             </a>
           </div>
@@ -259,29 +252,29 @@ tailwind.config = {
       </div>
 
       <!-- Bottom Quick-Spec Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-8 border-t border-white/10 hero-fade opacity-0">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-8 border-t border-slate-200 hero-fade opacity-0">
         <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Core Focus</div>
-          <div class="text-lg font-bold text-white mt-1">Turnkey Process Plants</div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Core Focus</div>
+          <div class="text-lg font-bold text-obsidian mt-1">Turnkey Process Plants</div>
         </div>
         <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Primary Sectors</div>
-          <div class="text-lg font-bold text-white mt-1">Edible Oil &amp; Oleochemicals</div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Primary Sectors</div>
+          <div class="text-lg font-bold text-obsidian mt-1">Edible Oil &amp; Oleochemicals</div>
         </div>
         <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Clean Tech</div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Clean Tech</div>
           <div class="text-lg font-bold text-signal mt-1">Renewable Energy &amp; Biodiesel</div>
         </div>
         <div>
-          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Execution Model</div>
-          <div class="text-lg font-bold text-white mt-1">Concept to Commissioning</div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-500">Execution Model</div>
+          <div class="text-lg font-bold text-obsidian mt-1">Concept to Commissioning</div>
         </div>
       </div>
     </div>
 
     <!-- Velocity Kinetic Ticker -->
-    <div class="border-t border-white/10 bg-white/[0.02] py-4 overflow-hidden">
-      <div class="ticker-wrap font-mono text-xs uppercase tracking-[0.22em] text-slate-300" id="velocityTicker">
+    <div class="border-t border-slate-200 bg-slate-50 py-4 overflow-hidden">
+      <div class="ticker-wrap font-mono text-xs uppercase tracking-[0.22em] text-slate-600" id="velocityTicker">
         <div class="flex items-center gap-8 pr-8">
           <span>Engineering Innovation</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
           <span>Quality</span><span class="text-signal"><span class="logo-bullet" aria-hidden="true"></span></span>
@@ -344,18 +337,18 @@ tailwind.config = {
 
         <!-- Two-Column Narrative Split -->
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="p-8 rounded-3xl bg-[#001AB2] text-white space-y-4 reveal-up">
+          <div class="p-8 rounded-3xl bg-white text-obsidian border border-slate-200 space-y-4 reveal-up">
             <div class="w-11 h-11 rounded-2xl bg-signal/20 border border-signal/40 text-signal flex items-center justify-center font-mono font-bold">01</div>
             <h3 class="text-xl font-bold">Trusted Market Partner</h3>
-            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
               With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient, and cost-effective process solutions that meet global quality standards.
             </p>
           </div>
 
-          <div class="p-8 rounded-3xl bg-cobalt text-white space-y-4 reveal-up">
-            <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center font-mono font-bold">02</div>
+          <div class="p-8 rounded-3xl bg-white text-obsidian border border-slate-200 space-y-4 reveal-up">
+            <div class="w-11 h-11 rounded-2xl bg-signal/10 border border-signal/40 text-signal flex items-center justify-center font-mono font-bold">02</div>
             <h3 class="text-xl font-bold">Unwavering Commitment</h3>
-            <p class="text-blue-100 text-sm md:text-base leading-relaxed">
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
               Our commitment to innovation, engineering excellence, and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors—delivering superior performance at every operational milestone.
             </p>
           </div>
@@ -402,7 +395,7 @@ tailwind.config = {
 <!-- =====================================================================
      3. OUR STRENGTHS — PINNED INTERACTIVE BENTO SHOWCASE (Dark Section)
      ===================================================================== -->
-<section id="strengths" class="relative bg-[#001AB2] text-white tech-grid py-28 md:py-40">
+<section id="strengths" class="relative bg-white text-obsidian light-grid py-28 md:py-40">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal-up">
       <div>
@@ -413,7 +406,7 @@ tailwind.config = {
           Five Pillars Behind <span class="font-serif italic font-normal text-signal">Superior</span> Performance.
         </h2>
       </div>
-      <p class="text-slate-400 max-w-md text-sm md:text-base leading-relaxed">
+      <p class="text-slate-500 max-w-md text-sm md:text-base leading-relaxed">
         Every UNIMO plant is engineered on five non-negotiable operational standards that safeguard yield, safety, and long-term plant uptime.
       </p>
     </div>
@@ -421,64 +414,64 @@ tailwind.config = {
     <!-- Asymmetric 12-Col Bento Grid -->
     <div class="grid md:grid-cols-12 gap-5">
       <!-- Card 1: Quality (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between min-h-[290px] bento-item">
+      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 01</span>
-          <div class="w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center text-signal">
+          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
         </div>
         <div class="mt-10">
           <h3 class="text-2xl font-bold mb-2.5">Quality</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
+          <p class="text-slate-600 text-sm leading-relaxed">
             Designed and manufactured to international quality standards with rigorous multi-stage inspection.
           </p>
         </div>
       </div>
 
       <!-- Card 2: Innovation (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between min-h-[290px] bento-item">
+      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 02</span>
-          <div class="w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center text-signal">
+          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
           </div>
         </div>
         <div class="mt-10">
           <h3 class="text-2xl font-bold mb-2.5">Innovation</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
+          <p class="text-slate-600 text-sm leading-relaxed">
             Modern process technology and 3D engineering engineered for maximum efficiency and energy recovery.
           </p>
         </div>
       </div>
 
       <!-- Card 3: Experience (Span 4) -->
-      <div class="md:col-span-4 pillar-card rounded-3xl bg-slatecard border border-white/10 p-8 flex flex-col justify-between min-h-[290px] bento-item">
+      <div class="md:col-span-4 pillar-card rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between min-h-[290px] bento-item">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 03</span>
-          <div class="w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center text-signal">
+          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-signal">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
         </div>
         <div class="mt-10">
           <h3 class="text-2xl font-bold mb-2.5">Experience</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
+          <p class="text-slate-600 text-sm leading-relaxed">
             Extensive expertise executing complex domestic and overseas turnkey process plant projects.
           </p>
         </div>
       </div>
 
       <!-- Card 4: Customer Satisfaction (Span 6) -->
-      <div class="md:col-span-6 pillar-card rounded-3xl bg-gradient-to-br from-slatecard to-cobalt/40 border border-white/10 p-8 md:p-10 flex flex-col justify-between min-h-[260px] bento-item">
+      <div class="md:col-span-6 pillar-card rounded-3xl bg-gradient-to-br from-white to-slate-100 border border-slate-200 p-8 md:p-10 flex flex-col justify-between min-h-[260px] bento-item">
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs text-signal uppercase tracking-widest">Pillar 04</span>
-          <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-white">
+          <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center text-obsidian">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
         </div>
         <div class="mt-8">
           <h3 class="text-2xl md:text-3xl font-bold mb-2.5">Customer Satisfaction</h3>
-          <p class="text-slate-200 text-sm md:text-base leading-relaxed max-w-lg">
+          <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-lg">
             Dedicated technical support, hands-on operator training, and responsive after-sales service throughout the entire project lifecycle.
           </p>
         </div>
@@ -591,11 +584,11 @@ tailwind.config = {
             <p class="text-slate-600 text-sm mt-2 leading-relaxed">Comprehensive operator training, preventive maintenance guidance, and continuous technical support post-commissioning.</p>
           </div>
 
-          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-[#001AB2] text-white border border-obsidian shadow-lg">
-            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-signal border-4 border-obsidian"></span>
+          <div class="why-card relative p-6 md:p-8 rounded-2xl bg-white border border-signal shadow-lg">
+            <span class="absolute -left-[31px] md:-left-[43px] top-8 w-4 h-4 rounded-full bg-signal border-4 border-ivory"></span>
             <span class="font-mono text-xs text-signal font-bold">08</span>
             <h3 class="text-xl font-bold mt-1">Cost-Effective Solutions</h3>
-            <p class="text-slate-300 text-sm mt-2 leading-relaxed">Optimized capital expenditure paired with high extraction yields and low operating overhead for rapid return on investment.</p>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Optimized capital expenditure paired with high extraction yields and low operating overhead for rapid return on investment.</p>
           </div>
         </div>
       </div>
@@ -606,7 +599,7 @@ tailwind.config = {
 <!-- =====================================================================
      5. LOCATION & WORKS
      ===================================================================== -->
-<section id="location" class="relative py-20 md:py-28 bg-[#001AB2] border-t border-white/10 tech-grid">
+<section id="location" class="relative py-20 md:py-28 bg-white border-t border-slate-200 light-grid">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12">
     <div class="grid lg:grid-cols-12 gap-8 items-end mb-12 reveal-up">
       <div class="lg:col-span-8">
@@ -614,20 +607,20 @@ tailwind.config = {
           <span class="w-2 h-2 rounded-full bg-signal"></span>
           Our Location · Works &amp; Headquarters
         </div>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-obsidian leading-[1.08]">
           Engineering and Fabrication <span class="font-serif italic font-normal text-signal">Headquarters</span>.
         </h2>
       </div>
-      <div class="lg:col-span-4 text-slate-400 text-sm md:text-base leading-relaxed">
+      <div class="lg:col-span-4 text-slate-500 text-sm md:text-base leading-relaxed">
         Located in Palakkad, Kerala with comprehensive logistics and industrial infrastructure to engineer and dispatch turnkey process plants worldwide.
       </div>
     </div>
 
     <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal-up">
       <!-- Address & Info Card -->
-      <div class="lg:col-span-5 rounded-[28px] bg-slatecard border border-white/10 p-8 flex flex-col justify-between relative overflow-hidden">
+      <div class="lg:col-span-5 rounded-[28px] bg-white border border-slate-200 p-8 flex flex-col justify-between relative overflow-hidden">
         <div class="space-y-6">
-          <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200">
             <span class="font-mono text-xs uppercase tracking-wider text-signal font-bold">Palakkad Facility</span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -636,55 +629,55 @@ tailwind.config = {
           </div>
 
           <div>
-            <h3 class="text-xl font-bold text-white mb-2">UNIMO Process Tech Pvt. Ltd.</h3>
-            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            <h3 class="text-xl font-bold text-obsidian mb-2">UNIMO Process Tech Pvt. Ltd.</h3>
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
               Kizhakkancherry Kavu, Kallekkad,<br>
               Palakkad, Parali, Kerala 678006, India
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
-              <span class="font-mono text-[10px] uppercase text-slate-400 block mb-1">State / District</span>
-              <span class="text-sm font-semibold text-white">Palakkad, Kerala</span>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">State / District</span>
+              <span class="text-sm font-semibold text-obsidian">Palakkad, Kerala</span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
-              <span class="font-mono text-[10px] uppercase text-slate-400 block mb-1">PIN Code</span>
-              <span class="text-sm font-semibold text-white">678006</span>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">PIN Code</span>
+              <span class="text-sm font-semibold text-obsidian">678006</span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
-              <span class="font-mono text-[10px] uppercase text-slate-400 block mb-1">Facility</span>
-              <span class="text-sm font-semibold text-white">Design &amp; Works</span>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">Facility</span>
+              <span class="text-sm font-semibold text-obsidian">Design &amp; Works</span>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
-              <span class="font-mono text-[10px] uppercase text-slate-400 block mb-1">Hours</span>
-              <span class="text-sm font-semibold text-white">Mon–Sat: 9am–6pm</span>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="font-mono text-[10px] uppercase text-slate-500 block mb-1">Hours</span>
+              <span class="text-sm font-semibold text-obsidian">Mon–Sat: 9am–6pm</span>
             </div>
           </div>
         </div>
 
-        <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-3">
+        <div class="pt-6 mt-6 border-t border-slate-200 flex flex-wrap gap-3">
           <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-signal hover:bg-orange-500 text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-lg shadow-signal/25">
             Open in Google Maps ↗
           </a>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 hover:border-signal text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 hover:border-signal text-obsidian font-mono text-xs uppercase tracking-wider font-semibold transition-all">
             Get Directions →
           </a>
         </div>
       </div>
 
       <!-- Map Embed Card -->
-      <div data-map-card class="lg:col-span-7 rounded-[28px] bg-slatecard border border-white/10 p-3 md:p-4 flex flex-col justify-between min-h-[440px]">
-        <div class="flex items-center justify-between px-3 py-2 font-mono text-xs text-slate-400 border-b border-white/10 mb-3">
+      <div data-map-card class="lg:col-span-7 rounded-[28px] bg-white border border-slate-200 p-3 md:p-4 flex flex-col justify-between min-h-[440px]">
+        <div class="flex items-center justify-between px-3 py-2 font-mono text-xs text-slate-500 border-b border-slate-200 mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-signal"></span>
-            <span class="text-slate-200">Palakkad, Kerala · Map View</span>
+            <span class="text-slate-600">Palakkad, Kerala · Map View</span>
           </div>
           <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="hover:text-signal transition-colors">
             Fullscreen ↗
           </a>
         </div>
-        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden min-h-[360px] bg-[#001AB2]">
+        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden min-h-[360px] bg-white">
           <iframe
             title="UNIMO Process Tech Location Map"
             src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
@@ -704,10 +697,10 @@ tailwind.config = {
 <!-- =====================================================================
      7. FOOTER & PARTNER CTA (Matching Brochure Contact Block)
      ===================================================================== -->
-<footer id="contact" class="bg-[#001AB2] text-white border-t border-white/10">
+<footer id="contact" class="bg-[#0B1633] text-white border-t border-white/10">
   <div class="max-w-[1400px] mx-auto px-6 md:px-12 pt-24 pb-12">
     <!-- Top Banner CTA -->
-    <div class="rounded-[32px] bg-gradient-to-r from-cobalt via-electric to-signal p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-20 reveal-up">
+    <div class="rounded-[32px] bg-gradient-to-r from-signal to-orange-700 p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-20 reveal-up">
       <div class="max-w-2xl">
         <div class="font-mono text-xs uppercase tracking-[0.2em] text-white/80 mb-3">UNIMO Process Tech Pvt. Ltd.</div>
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
@@ -715,7 +708,7 @@ tailwind.config = {
         </h2>
       </div>
       <div class="shrink-0">
-        <a href="https://wa.me/919159052879" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#001AB2] text-white font-bold text-sm hover:bg-white hover:text-obsidian transition-all shadow-xl">
+        <a href="https://wa.me/919159052879" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0B1633] text-white font-bold text-sm hover:bg-white hover:text-obsidian transition-all shadow-xl">
           Request Consultation <span>→</span>
         </a>
       </div>
@@ -766,10 +759,10 @@ tailwind.config = {
       <span>&copy; <span data-yr></span> UNIMO Process Tech Pvt. Ltd. All rights reserved.</span>
     </div>
   </div>
-  <div class="strip-curve pointer-events-none absolute top-0 left-0 right-0 h-[34px]" aria-hidden="true" style="background:#001AB2">
+  <div class="strip-curve pointer-events-none absolute top-0 left-0 right-0 h-[34px]" aria-hidden="true" style="background:#0B1633">
     <svg class="absolute bottom-0 left-0 w-[130px] h-[34px] overflow-visible" viewBox="0 0 260 68" fill="none">
       <path d="M0 74V0H70C96 0 104 14 118 32C134 54 152 68 190 68V74Z" fill="#fff"/>
-      <path d="M70 0H84C114 0 122 14 136 32C152 54 170 68 204 68H190C152 68 134 54 118 32C104 14 96 0 70 0Z" fill="#0022EE"/>
+      <path d="M70 0H84C114 0 122 14 136 32C152 54 170 68 204 68H190C152 68 134 54 118 32C104 14 96 0 70 0Z" fill="#001AB2"/>
       <path d="M84 0H112C140 0 150 16 164 34C178 52 196 66 214 68H204C170 68 152 54 136 32C122 14 114 0 84 0Z" fill="#F96302"/>
     </svg>
   </div>
@@ -1024,21 +1017,6 @@ tailwind.config = {
   heroTl
     .to('.line-inner', { y: 0, duration: 1.1, stagger: 0.12 })
     .to('.hero-fade', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, '-=0.65');
-
-  // 3. Scroll-Driven Hero Curtain Inset & Scale Morph
-  if (!prefersReduced) {
-    gsap.to('#heroCurtain', {
-      clipPath: 'inset(2% 3% 4% 3% round 32px)',
-      scale: 0.97,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#heroSection',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-  }
 
   // 4. Velocity-Reactive Kinetic Ticker
   const ticker = document.getElementById('velocityTicker');
