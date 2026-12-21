@@ -167,6 +167,7 @@ tailwind.config = {
 
 </style>
 <link rel="stylesheet" href="assets/logo-bullet.css">
+<link rel="stylesheet" href="assets/wa-fab.css">
 </head>
 <body class="antialiased overflow-x-hidden">
 
@@ -212,12 +213,12 @@ tailwind.config = {
 <main id="top">
 
 <section id="services-hero" class="relative min-h-[64svh] pt-28 md:pt-32 pb-0 flex flex-col overflow-hidden">
-  <div class="hidden md:block absolute right-[1vw] lg:right-[3vw] top-[16%] w-[min(40vw,560px)] text-ink opacity-35 pointer-events-none" aria-hidden="true">
-    <svg viewBox="0 0 520 410" class="w-full h-auto" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" pathLength="1" style="animation-delay:0.07s" d="M10 392H510"/><rect class="draw" pathLength="1" style="animation-delay:0.14s" x="20" y="70" width="480" height="22" rx="3"/><rect class="draw" pathLength="1" style="animation-delay:0.21s" x="20" y="214" width="480" height="22" rx="3"/><path class="draw" pathLength="1" style="animation-delay:0.28s" d="M20.0 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.35s" d="M88.6 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.42s" d="M157.1 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.49s" d="M225.7 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.56s" d="M294.3 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.63s" d="M362.9 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.70s" d="M431.4 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.77s" d="M500.0 92V214"/><path class="draw" pathLength="1" style="animation-delay:0.84s" d="M20.0 92L88.6 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:0.91s" d="M88.6 214L157.1 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:0.98s" d="M157.1 92L225.7 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.05s" d="M225.7 214L294.3 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.12s" d="M294.3 92L362.9 214" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.19s" d="M362.9 214L431.4 92" stroke-width="1.5"/><path class="draw" pathLength="1" style="animation-delay:1.26s" d="M431.4 92L500.0 214" stroke-width="1.5"/><rect class="draw" pathLength="1" style="animation-delay:1.33s" x="84" y="236" width="22" height="146" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.40s" x="70" y="382" width="50" height="10" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.47s" x="414" y="236" width="22" height="146" rx="2"/><rect class="draw" pathLength="1" style="animation-delay:1.54s" x="400" y="382" width="50" height="10" rx="2"/><path class="draw" pathLength="1" style="animation-delay:1.61s" d="M106 250L414 370M414 250L106 370" stroke-width="1"/><path d="M106 310H414" stroke-width="1" stroke-dasharray="3 7"/><path d="M20 40H500M20 32V48M500 32V48" stroke-width="1"/><circle cx="20.0" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="20.0" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="88.6" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="88.6" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="157.1" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="157.1" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="225.7" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="225.7" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="294.3" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="294.3" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="362.9" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="362.9" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="431.4" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="431.4" cy="214" r="4.5" fill="#F96302" stroke="none"/><circle cx="500.0" cy="92" r="4.5" fill="#F96302" stroke="none"/><circle cx="500.0" cy="214" r="4.5" fill="#F96302" stroke="none"/><path class="flow" stroke="#F96302" d="M106 250L414 250" stroke-width="2"/></svg>
+  <div class="absolute -right-[22vw] md:right-[4vw] top-[46%] -translate-y-1/2 w-[80vw] md:w-[min(30vw,400px)] aspect-square opacity-15 md:opacity-100 pointer-events-none" id="heroGearWrap" aria-hidden="true">
+    <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
   </div>
 
   <div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex-1 flex items-center py-14 md:py-16">
-    <div class="max-w-[960px]">
+    <div class="max-w-[960px] md:max-w-[62%]">
       <div class="eyebrow mb-8 flex items-center gap-3" data-fade>
         <span class="inline-block w-8 h-px bg-brand"></span>
         UNIMO PROCESS TECH · OTHER SERVICES
@@ -661,5 +662,10 @@ tailwind.config = {
   $('#yr').textContent = new Date().getFullYear();
 })();
 </script>
+<a class="wa-fab" href="https://wa.me/919159052879?text=Hello%20UNIMO%20Process%20Tech%2C%20I%20am%20interested%20in%20your%20process%20plant%20solutions.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <span aria-hidden="true">Chat on WhatsApp</span>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.500 15l-1.400 5 5.200-1.360A9.900 9.900 0 1 0 12.040 2zm0 18.100a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.060.8.82-2.980-.2-.31a8.200 8.200 0 1 1 6.940 3.820zm4.500-6.150c-.25-.12-1.460-.72-1.690-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.040-.38-1.980-1.220a7.400 7.400 0 0 1-1.370-1.700c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.350-.77-1.840-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.060 0 1.220.89 2.400 1.010 2.560.12.17 1.750 2.670 4.240 3.740.59.26 1.050.41 1.410.52.59.19 1.130.16 1.560.1.48-.07 1.460-.6 1.670-1.180.21-.58.21-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>
+</a>
+<script src="assets/hero-gear.js"></script>
 </body>
 </html>

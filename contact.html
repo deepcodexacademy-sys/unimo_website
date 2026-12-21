@@ -136,6 +136,7 @@ tailwind.config = {
 
 </style>
 <link rel="stylesheet" href="assets/logo-bullet.css">
+<link rel="stylesheet" href="assets/wa-fab.css">
 </head>
 <body class="antialiased overflow-x-hidden">
 
@@ -187,12 +188,16 @@ tailwind.config = {
 
 <!-- HERO -->
 <section class="relative pt-[72px] overflow-hidden">
+  <div class="absolute -right-[22vw] md:right-[4vw] top-[46%] -translate-y-1/2 w-[80vw] md:w-[min(30vw,400px)] aspect-square opacity-15 md:opacity-100 pointer-events-none" id="heroGearWrap" aria-hidden="true">
+    <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
+  </div>
+
   <!-- Blueprint grid background -->
   <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(11,22,51,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.04) 1px, transparent 1px); background-size: 72px 72px;"></div>
 
   <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-20 md:pt-32 pb-20 md:pb-28">
-    <div class="grid lg:grid-cols-12 gap-10 items-end">
-      <div class="lg:col-span-7">
+    <div class="md:max-w-[62%]">
+      <div>
         <div class="eyebrow mb-6 flex items-center gap-3 fade-up"><span class="inline-block w-8 h-px bg-[#001AB2]"></span>Get in touch</div>
         <h1 class="display text-[12vw] sm:text-[9vw] md:text-[7vw] lg:text-[5.8vw] fade-up">
           Let's Build Your Next Plant.
@@ -201,7 +206,7 @@ tailwind.config = {
           Whether you're planning a new facility, upgrading an existing plant, or need technical consultation — we're here to engineer your vision into reality.
         </p>
       </div>
-      <div class="lg:col-span-5 flex flex-col gap-4 fade-up">
+      <div class="mt-10 flex flex-col gap-4 fade-up">
         <div class="flex flex-wrap gap-3">
           <a href="#form-section" class="btn btn-dark mag">Send enquiry <span aria-hidden="true">↓</span></a>
           <a href="tel:+919159052879" class="btn btn-line mag flex items-center gap-2"><span>Call us: +91 9159052879</span> <span aria-hidden="true">→</span></a>
@@ -469,6 +474,7 @@ tailwind.config = {
 <script>document.querySelectorAll('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 (() => {
   /* ---------- year ---------- */
@@ -579,5 +585,10 @@ tailwind.config = {
   });
 })();
 </script>
+<a class="wa-fab" href="https://wa.me/919159052879?text=Hello%20UNIMO%20Process%20Tech%2C%20I%20am%20interested%20in%20your%20process%20plant%20solutions.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <span aria-hidden="true">Chat on WhatsApp</span>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.500 15l-1.400 5 5.200-1.360A9.900 9.900 0 1 0 12.040 2zm0 18.100a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.060.8.82-2.980-.2-.31a8.200 8.200 0 1 1 6.940 3.820zm4.500-6.150c-.25-.12-1.460-.72-1.690-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.040-.38-1.980-1.220a7.400 7.400 0 0 1-1.370-1.700c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.350-.77-1.840-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.060 0 1.220.89 2.400 1.010 2.560.12.17 1.750 2.670 4.240 3.740.59.26 1.050.41 1.410.52.59.19 1.130.16 1.560.1.48-.07 1.460-.6 1.670-1.180.21-.58.21-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>
+</a>
+<script src="assets/hero-gear.js"></script>
 </body>
 </html>

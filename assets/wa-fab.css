@@ -1,0 +1,9 @@
+/* floating WhatsApp button */
+.wa-fab { position:fixed; right:1.25rem; bottom:calc(1.25rem + env(safe-area-inset-bottom)); z-index:85; display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff; box-shadow:0 12px 28px -8px rgba(11,22,51,.45); transition:transform .3s; }
+.wa-fab::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:50%; background:#25D366; animation:wa-pulse 2.2s ease-out infinite; }
+.wa-fab svg { width:30px; height:30px; }
+.wa-fab span { position:absolute; right:calc(100% + .75rem); white-space:nowrap; padding:.5rem .85rem; border-radius:99px; background:#fff; color:#0B1633; font-size:13px; font-weight:600; box-shadow:0 8px 22px -10px rgba(11,22,51,.45); opacity:0; transform:translateX(8px); transition:opacity .3s, transform .3s; pointer-events:none; }
+.wa-fab:hover, .wa-fab:focus-visible { transform:scale(1.08); }
+.wa-fab:hover span, .wa-fab:focus-visible span { opacity:1; transform:none; }
+@keyframes wa-pulse { from { transform:scale(1); opacity:.55; } to { transform:scale(1.7); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .wa-fab::before { animation:none; opacity:0; } .wa-fab, .wa-fab span { transition:none; } }
