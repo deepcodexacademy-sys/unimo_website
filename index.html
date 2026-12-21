@@ -200,6 +200,16 @@ tailwind.config = {
   @media (min-width:1280px) { .aside-art { display:block; width:calc((100vw - 1040px) / 2 - 1.5rem); max-width:230px; } }
   @media (prefers-reduced-motion: reduce) { .aside-art * { animation:none !important; } }
 
+  /* floating WhatsApp button */
+  .wa-fab { position:fixed; right:1.25rem; bottom:calc(1.25rem + env(safe-area-inset-bottom)); z-index:85; display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff; box-shadow:0 12px 28px -8px rgba(11,22,51,.45); transition:transform .3s; }
+  .wa-fab::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:50%; background:#25D366; animation:wa-pulse 2.2s ease-out infinite; }
+  .wa-fab svg { width:30px; height:30px; }
+  .wa-fab span { position:absolute; right:calc(100% + .75rem); white-space:nowrap; padding:.5rem .85rem; border-radius:99px; background:#fff; color:#0B1633; font-size:13px; font-weight:600; box-shadow:0 8px 22px -10px rgba(11,22,51,.45); opacity:0; transform:translateX(8px); transition:opacity .3s, transform .3s; pointer-events:none; }
+  .wa-fab:hover, .wa-fab:focus-visible { transform:scale(1.08); }
+  .wa-fab:hover span, .wa-fab:focus-visible span { opacity:1; transform:none; }
+  @keyframes wa-pulse { from { transform:scale(1); opacity:.55; } to { transform:scale(1.7); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .wa-fab::before { animation:none; opacity:0; } .wa-fab, .wa-fab span { transition:none; } }
+
   /* process card figures */
   .pfig { display:block; align-self:center; width:128px; height:96px; margin:.75rem 0; fill:none; stroke:#001AB2; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
   .pfig .o { stroke:var(--brand); }
@@ -261,6 +271,10 @@ tailwind.config = {
 </div>
 
 <div id="progress"></div>
+<a class="wa-fab" href="https://wa.me/919159052879?text=Hello%20UNIMO%20Process%20Tech%2C%20I%20am%20interested%20in%20your%20process%20plant%20solutions.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <span aria-hidden="true">Chat on WhatsApp</span>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.500 15l-1.400 5 5.200-1.360A9.900 9.900 0 1 0 12.040 2zm0 18.100a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.060.8.82-2.980-.2-.31a8.200 8.200 0 1 1 6.940 3.820zm4.500-6.150c-.25-.12-1.460-.72-1.690-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.040-.38-1.980-1.220a7.400 7.400 0 0 1-1.370-1.700c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.350-.77-1.840-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.060 0 1.220.89 2.400 1.010 2.560.12.17 1.750 2.670 4.240 3.740.59.26 1.050.41 1.410.52.59.19 1.130.16 1.560.1.48-.07 1.460-.6 1.670-1.180.21-.58.21-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>
+</a>
 <div id="cursor"></div>
 
 <!-- NAV -->
