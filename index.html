@@ -99,9 +99,6 @@ tailwind.config = {
   .xrow:hover .xnum { color: var(--brand); }
   .xarrow { transform: translateX(-12px); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 
-  /* process cards */
-  .pcard { flex: 0 0 auto; width: min(80vw, 420px); }
-
   /* why-choose rows */
   .wrow { position: relative; display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid rgba(11,22,51,.14); }
   .wrow::before { content:''; position:absolute; left:0; top:-1px; width:100%; height:2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -113,15 +110,19 @@ tailwind.config = {
   .wrow:hover .wtext { transform: translateX(6px); }
 
   /* strengths cards */
-  .scard { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; padding: 2rem 1.75rem; border-radius: 1rem; background: var(--paper); border: 1px solid rgba(11,22,51,.12); transition: background-color .5s, border-color .5s, box-shadow .5s, translate .5s cubic-bezier(.2,.7,.2,1); }
-  .scard::before { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:#001AB2; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .scard .sline { position:absolute; left:0; top:0; width:100%; height:3px; background: var(--brand); transform-origin: left; }
-  .scard .sstar { color: rgba(11,22,51,.25); display:inline-block; transition: color .4s, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .scard .stext { color: rgba(11,22,51,.72); transition: color .4s; }
-  .scard:hover { background-color:#EEF1FF; border-color:rgba(0,26,178,.45); translate: 0 -6px; box-shadow: 0 18px 36px -20px rgba(0,26,178,.35); }
-  .scard:hover::before { transform: scaleX(1); }
-  .scard:hover .sstar { color: var(--brand); transform: rotate(180deg); }
-  .scard:hover .stext { color: var(--ink); }
+  .scard { position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; align-items:center; text-align:center; padding:2rem 1.25rem 1.75rem; border-radius:20px; background:#fff; border:1px solid rgba(11,22,51,.1); box-shadow:0 14px 34px -22px rgba(11,22,51,.35); transition:box-shadow .5s, translate .5s cubic-bezier(.2,.7,.2,1); }
+  .scard::before { content:''; position:absolute; inset:0; z-index:-1; background:#001AB2; clip-path:circle(0 at 50% 62px); transition:clip-path .6s cubic-bezier(.2,.7,.2,1); }
+  .scard .sicon { display:grid; place-items:center; width:60px; height:60px; border-radius:18px; background:#001AB2; color:#fff; box-shadow:6px 6px 0 rgba(249,99,2,.22); transition:background-color .4s, color .4s, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .scard .sicon svg { width:30px; height:30px; }
+  .scard h3 { display:flex; align-items:center; justify-content:center; min-height:3rem; margin-top:1.25rem; font-size:18px; font-weight:700; line-height:1.3; letter-spacing:-.01em; transition:color .4s; }
+  .scard .sline { display:block; width:36px; height:3px; margin:.75rem 0; border-radius:3px; background:var(--brand); }
+  .scard .stext { font-size:14.5px; line-height:1.65; color:rgba(11,22,51,.68); transition:color .4s; }
+  .scard:hover { translate:0 -6px; box-shadow:0 22px 40px -20px rgba(0,26,178,.5); }
+  .scard:hover::before { clip-path:circle(150% at 50% 62px); }
+  .scard:hover .sicon { background:#fff; color:#001AB2; transform:rotate(-8deg) scale(1.06); }
+  .scard:hover h3 { color:#fff; }
+  .scard:hover .stext { color:rgba(255,255,255,.85); }
+  @media (prefers-reduced-motion: reduce) { .scard, .scard::before, .scard .sicon { transition:none; } }
 
   .industry-carousel { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
   .industry-carousel::-webkit-scrollbar { display:none; }
@@ -144,10 +145,56 @@ tailwind.config = {
   @media (max-width: 1023px) { .industry-card { flex-basis:calc((100% - 1rem) / 2); } }
   @media (max-width: 639px) { .industry-card { flex-basis:100%; min-height:300px; } .industry-card-image-wrap { height:148px; } }
   @media (prefers-reduced-motion: reduce) { .industry-carousel { scroll-behavior:auto; } .industry-card, .industry-card-image { transition:none; } }
+  .process-carousel { padding:8px 0 28px; }
+  .process-carousel .industry-card { flex-basis:calc((100% - 3rem) / 4); min-height:340px; height:auto; }
+  .process-carousel .industry-card-content { justify-content:space-between; }
+  @media (max-width: 1023px) { .process-carousel .industry-card { flex-basis:calc((100% - 1rem) / 2); } }
+  @media (max-width: 639px) { .process-carousel .industry-card { flex-basis:100%; min-height:300px; } }
 
   input, textarea { background: transparent; border-bottom: 1px solid rgba(255,255,255,.25); padding: .9rem 0; width: 100%; color:#fff; outline: none; transition: border-color .3s; border-radius: 0; font-size: 15px; }
   input:focus, textarea:focus { border-color: var(--brand); }
   input::placeholder, textarea::placeholder { color: rgba(255,255,255,.45); }
+
+  /* section divider: hairline with a slow turning gear */
+  .sdiv { display:flex; align-items:center; gap:1rem; max-width:1440px; margin:0 auto; padding:4px 1.25rem; }
+  @media (min-width:768px) { .sdiv { padding-left:2.5rem; padding-right:2.5rem; } }
+  .sdiv::before, .sdiv::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(11,22,51,.28)); }
+  .sdiv::after { transform:scaleX(-1); }
+  .sdiv svg { width:24px; height:24px; color:var(--brand); animation:fig-spin 9s linear infinite; }
+
+  /* about: open layout, no boxes */
+  .aflow { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.75rem 0; }
+  .astep { display:flex; align-items:center; gap:.5rem; font-size:14px; font-weight:600; animation:a-step 8s ease-in-out infinite; animation-delay:calc(var(--i) * 2s); }
+  .astep svg { width:24px; height:24px; }
+  .astep + .astep::before { content:''; width:clamp(1.5rem, 6vw, 5rem); height:1px; margin:0 .5rem 0 .25rem; background:rgba(11,22,51,.22); }
+  @keyframes a-step { 0%,22% { color:var(--brand); } 30%,100% { color:#001AB2; } }
+  .acols { border-top:1px solid rgba(11,22,51,.14); }
+  .acols > div { padding:1.75rem 0 0; }
+  @media (min-width:768px) { .acols > div { padding:1.75rem 2.5rem 0; } .acols > div + div { border-left:1px solid rgba(11,22,51,.14); } }
+  @media (max-width:639px) { .aflow { display:grid; grid-template-columns:repeat(2,max-content); gap:.9rem 2.5rem; } .astep + .astep::before { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .astep { animation:none; } }
+
+  /* process card figures */
+  .pfig { display:block; align-self:center; width:128px; height:96px; margin:.75rem 0; fill:none; stroke:#001AB2; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+  .pfig .o { stroke:var(--brand); }
+  .pfig path[d$="h.1"] { stroke-width:5; }
+  .pfig .spin, .pfig .rspin { transform-box:fill-box; transform-origin:center; animation:fig-spin 8s linear infinite; }
+  .pfig .rspin { animation-direction:reverse; animation-duration:5.3s; }
+  .pfig .blink { animation:fig-blink 1.5s ease-in-out infinite; }
+  .pfig .d2 { animation-delay:.25s; } .pfig .d3 { animation-delay:.5s; }
+  .pfig .scan { animation:fig-scan 2.6s ease-in-out infinite alternate; }
+  .pfig .seek { animation:fig-seek 3s ease-in-out infinite alternate; }
+  .pfig .road { stroke-dasharray:10 8; animation:fig-road .9s linear infinite; }
+  .pfig .bob { animation:fig-bob 1.8s ease-in-out infinite alternate; }
+  .pfig .needle { transform-origin:60px 68px; animation:fig-needle 2.4s ease-in-out infinite alternate; }
+  @keyframes fig-spin { to { transform:rotate(360deg); } }
+  @keyframes fig-blink { 0%,100% { opacity:.2; } 50% { opacity:1; } }
+  @keyframes fig-scan { from { transform:translateY(0); } to { transform:translateY(52px); } }
+  @keyframes fig-seek { from { transform:translate(-10px,-6px); } to { transform:translate(10px,6px); } }
+  @keyframes fig-road { to { stroke-dashoffset:-18; } }
+  @keyframes fig-bob { from { transform:translateY(-4px); } to { transform:translateY(8px); } }
+  @keyframes fig-needle { from { transform:rotate(-60deg); } to { transform:rotate(55deg); } }
+  @media (prefers-reduced-motion: reduce) { .pfig *, .sdiv svg { animation:none !important; } }
 
   /* paper grain */
   body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; 
@@ -238,14 +285,22 @@ tailwind.config = {
     <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
   </div>
 
-  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-16">
-    <div class="eyebrow mb-8 flex items-center gap-3" data-fade data-hero-fade><span class="inline-block w-8 h-px bg-[#001AB2]"></span>UNIMO Process Tech Pvt. Ltd.</div>
-    <h1 class="display max-w-[16ch]" style="font-size: clamp(1.75rem, 4.5vw, 4.25rem); line-height: 1.05" data-hero>
-      Process Technologies &amp; Turnkey Solutions.
+  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8">
+    <div class="mb-7 flex items-stretch gap-4" data-fade data-hero-fade>
+      <span class="w-[5px] shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+      <p class="uppercase font-extrabold leading-[1.2] tracking-[0.01em]" style="font-family:'Montserrat','Roboto',system-ui,sans-serif;color:#124094;font-size:clamp(1.25rem, 2.4vw, 2.125rem)">UNIMO Process Tech <span class="block">Pvt. Ltd.</span></p>
+    </div>
+    <h1 class="display max-w-[16ch]" style="font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.05" data-hero>
+      Process Technologies &amp; <span class="text-navy">Turnkey Solutions<span class="text-brand">.</span></span>
     </h1>
-    <p class="mt-8 max-w-md text-[17px] leading-relaxed text-ink/70" data-fade data-hero-fade>
+    <p class="mt-7 max-w-md text-[17px] leading-relaxed text-ink/70" data-fade data-hero-fade>
       Complete turnkey solutions. Design, engineering, manufacturing, installation and commissioning — under one roof.
     </p>
+    <ul class="mt-6 flex max-w-xl flex-wrap gap-2" data-fade data-hero-fade>
+      <li class="rounded-full border border-navy/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-navy">Edible oil</li>
+      <li class="rounded-full border border-navy/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-navy">Oleochemicals</li>
+      <li class="rounded-full border border-navy/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-navy">Renewable energy</li>
+    </ul>
     <div class="mt-10 flex flex-wrap gap-3" data-fade data-hero-fade>
       <a href="#contact" class="btn btn-dark mag">Start a project <span aria-hidden="true">→</span></a>
       <a href="expertise.html" class="btn btn-line mag">Our expertise</a>
@@ -254,12 +309,13 @@ tailwind.config = {
 
   </section>
 
-<section id="industryPreview" class="relative border-t border-ink/15 py-8 md:py-10">
+<div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+
+<section id="industryPreview" class="relative py-8 md:py-10">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-      <div class="mb-5 flex items-center justify-between gap-4">
-        <div>
-          <div class="eyebrow">Industries we serve</div>
-          <h2 class="display mt-2 text-2xl sm:text-3xl">Built for Essential Industries.</h2>
+      <div class="mb-6 flex flex-col items-center gap-4 text-center sm:grid sm:grid-cols-[96px_1fr_96px]">
+        <div class="sm:col-start-2">
+          <h2 class="display text-3xl sm:text-4xl">Industries We Serve</h2>
         </div>
         <div class="flex shrink-0 gap-2">
           <button type="button" class="industry-carousel-button" id="industryPrev" aria-label="Previous industries">←</button>
@@ -311,115 +367,119 @@ tailwind.config = {
   </div>
 </section>
 
+<div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+
 <!-- ABOUT -->
-<section id="about" class="relative py-24 md:py-32">
+<section id="about" class="relative py-8 md:py-10">
+  <div class="mx-auto max-w-[1040px] px-5 md:px-10 text-center">
+    <h2 class="display text-4xl md:text-5xl mb-6" data-reveal>About Us</h2>
+    <p class="mx-auto max-w-3xl text-2xl md:text-[30px] font-semibold leading-snug tracking-tight" data-fade>Turnkey processing plants, <span class="text-brand">from design to commissioning.</span></p>
+    <p class="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-ink/70" data-fade>Design, manufacturing, supply and installation under one roof, for edible oil, oleochemical and renewable energy industries.</p>
+
+    <ol class="aflow mt-9" aria-label="What we do under one roof" data-fade>
+      <li class="astep" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><span>Design</span></li>
+      <li class="astep" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h5v17H3z"/><path d="M7 17h2M13 17h2"/></svg><span>Manufacturing</span></li>
+      <li class="astep" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>Supply</span></li>
+      <li class="astep" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3 18l3 3 6.3-6.2a4 4 0 0 0 5.2-5.3l-2.8 2.8-3-.3-.3-3z"/></svg><span>Installation</span></li>
+    </ol>
+
+    <div class="acols mt-9 grid md:grid-cols-2" data-fade>
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight mb-2">Who We Are</h3>
+        <p class="text-[15px] leading-relaxed text-ink/70">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight mb-2">Our Commitment</h3>
+        <p class="text-[15px] leading-relaxed text-ink/70">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
+      </div>
+    </div>
+
+    <div class="mt-9" data-fade><a href="about.html" class="btn btn-dark mag">More about us <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+
+<div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+
+<!-- PROCESS (auto slider) -->
+<section id="process" class="relative bg-paper py-8 md:py-10">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="eyebrow mb-8 flex items-center gap-3"><span class="text-brand">01</span> About us</div>
-    <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end">
-      <div class="lg:col-span-7">
-        <h2 class="display text-4xl md:text-6xl !leading-[1.05]" data-reveal>Turnkey processing plants, <span class="text-brand">from design to commissioning.</span></h2>
-      </div>
-      <div class="lg:col-span-5">
-        <p class="max-w-lg text-[17px] leading-relaxed text-ink/70" data-fade>Design, manufacturing, supply and installation under one roof, for edible oil, oleochemical and renewable energy industries.</p>
-        <div class="mt-9" data-fade><a href="about.html" class="btn btn-dark mag">More about us <span aria-hidden="true">→</span></a></div>
-      </div>
+    <div class="mb-6">
+      <h2 class="display text-5xl md:text-7xl text-center" data-reveal>Our Process</h2>
     </div>
 
-    <div class="mt-14 grid md:grid-cols-3 gap-4">
-      <div data-fade>
-        <a href="service-vegetable-oil-refining.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
-          <span><span class="eyebrow block mb-2 text-brand">01</span><span class="text-xl font-semibold tracking-tight">Edible oil</span></span>
-          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
-        </a>
+    <div class="flex items-center gap-2 md:gap-4" data-fade>
+      <button type="button" class="industry-carousel-button shrink-0 bg-white" id="processPrev" aria-label="Previous step">←</button>
+      <div class="industry-carousel process-carousel min-w-0 flex-1" id="processCards" role="region" aria-roledescription="carousel" aria-label="Our process, eight steps" tabindex="0">
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="01">
+              <span class="display text-6xl text-brand">01</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 16h62v38H38L24 66V54H14z"/><path d="M84 38h22v34h-8v10L86 72H58v-10"/><g class="o"><path class="blink" d="M32 35h.1"/><path class="blink d2" d="M45 35h.1"/><path class="blink d3" d="M58 35h.1"/></g></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Concept &amp; Consultation</h3><p class="text-sm leading-relaxed text-ink/70">Understanding your requirements and providing the best solutions through expert consultation.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="02">
+              <span class="display text-6xl text-brand">02</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M40 24c0-14 40-14 40 0v52c0 14-40 14-40 0z"/><path d="M40 24c0 12 40 12 40 0M80 44h16v20M40 62H24V42"/><path class="o scan" d="M28 24h64"/></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Process Design &amp; Engineering</h3><p class="text-sm leading-relaxed text-ink/70">Advanced process design and 3D modelling for efficient and optimized solutions.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="03">
+              <span class="display text-6xl text-brand">03</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><g class="spin"><path d="M69.0 46.0 L75.8 49.4 L74.8 54.4 L67.2 54.9 L64.6 59.5 L68.1 66.3 L64.4 69.7 L58.0 65.6 L53.1 67.9 L52.0 75.4 L46.9 76.0 L44.1 68.9 L38.9 67.9 L33.6 73.3 L29.1 70.8 L31.0 63.4 L27.4 59.5 L19.9 60.8 L17.8 56.2 L23.6 51.3 L23.0 46.0 L16.2 42.6 L17.2 37.6 L24.8 37.1 L27.4 32.5 L23.9 25.7 L27.6 22.3 L34.0 26.4 L38.9 24.1 L40.0 16.6 L45.1 16.0 L47.9 23.1 L53.1 24.1 L58.4 18.7 L62.9 21.2 L61.0 28.6 L64.6 32.5 L72.1 31.2 L74.2 35.8 L68.4 40.7Z"/><circle cx="46" cy="46" r="9.2"/></g><g class="o rspin"><path d="M102.0 70.0 L107.7 73.2 L106.4 77.9 L99.8 77.5 L96.7 80.9 L97.8 87.4 L93.3 89.3 L89.5 83.9 L84.9 83.6 L80.5 88.5 L76.2 86.2 L78.1 79.9 L75.4 76.1 L68.8 75.7 L68.0 70.9 L74.1 68.4 L75.4 63.9 L71.6 58.5 L74.8 54.9 L80.6 58.1 L84.9 56.4 L86.7 50.0 L91.6 50.3 L92.7 56.8 L96.7 59.1 L102.8 56.6 L105.6 60.5 L101.2 65.4Z"/><circle cx="88" cy="70" r="5.6"/></g></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Equipment Manufacturing</h3><p class="text-sm leading-relaxed text-ink/70">Precision manufacturing of high-quality equipment using modern technology.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="04">
+              <span class="display text-6xl text-brand">04</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 12h52v76H30z"/><path d="M42 30h28M42 46h28M42 62h16"/><g class="seek"><circle class="o" cx="74" cy="56" r="18"/><path class="o" d="M87 69l15 15M66 56l6 6 11-12"/></g></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Quality Inspection</h3><p class="text-sm leading-relaxed text-ink/70">Rigorous quality checks at every stage, with strict adherence to safety and long-term performance.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="05">
+              <span class="display text-6xl text-brand">05</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 30h58v40H14zM72 44h18l14 14v12H72"/><circle cx="32" cy="72" r="7"/><circle cx="88" cy="72" r="7"/><path class="o road" d="M6 88h108"/></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Supply &amp; Logistics</h3><p class="text-sm leading-relaxed text-ink/70">Timely supply and secure delivery of equipment and materials worldwide.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="06">
+              <span class="display text-6xl text-brand">06</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 90V12h72M20 34l22-22M12 90h16"/><g class="bob"><path d="M78 12v30"/><path class="o" d="M62 56l16-14 16 14M60 56h36v24H60z"/></g></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Installation</h3><p class="text-sm leading-relaxed text-ink/70">Expert installation by our skilled team with strict adherence to safety and quality standards.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="07">
+              <span class="display text-6xl text-brand">07</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="42" transform="translate(0 2)"/><path d="M32 68l-5 3M28 45l-6-2M42 27l-3-6M60 20v-5M78 27l3-6M92 45l6-2M88 68l5 3"/><path class="o needle" d="M60 68V30"/><circle class="o" cx="60" cy="68" r="4"/></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Commissioning</h3><p class="text-sm leading-relaxed text-ink/70">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p></div>
+            </div>
+          </div>
+          <div class="industry-card">
+            <div class="industry-card-content" data-watermark="08">
+              <span class="display text-6xl text-brand">08</span>
+              <svg class="pfig" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 58V46c0-40 60-40 60 0v12"/><path d="M30 50h10v24H30c-8 0-8-24 0-24zM90 50H80v24h10c8 0 8-24 0-24zM90 74c0 12-10 14-24 14"/><path class="o blink" d="M54 52v14"/><path class="o blink d2" d="M62 46v26"/><path class="o blink d3" d="M70 54v10"/></svg>
+              <div class="relative z-10"><h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3">Training &amp; After-Sales Support</h3><p class="text-sm leading-relaxed text-ink/70">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p></div>
+            </div>
+          </div>
       </div>
-      <div data-fade>
-        <a href="service-fat-splitting.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
-          <span><span class="eyebrow block mb-2 text-brand">02</span><span class="text-xl font-semibold tracking-tight">Oleochemicals</span></span>
-          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div data-fade>
-        <a href="service-biodiesel.html" class="group flex h-full items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-white p-6 transition-colors duration-300 hover:border-[#001AB2] hover:bg-[#001AB2] hover:text-white">
-          <span><span class="eyebrow block mb-2 text-brand">03</span><span class="text-xl font-semibold tracking-tight">Renewable energy</span></span>
-          <span class="grid h-11 w-11 flex-none place-items-center rounded-full border border-current transition-transform duration-300 group-hover:-rotate-45" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="mt-16 md:mt-24 grid md:grid-cols-2 gap-10">
-      <div data-fade>
-        <div class="rule mb-6"></div>
-        <h3 class="eyebrow mb-4">Who We Are</h3>
-        <p class="max-w-xl text-[16px] leading-[1.7] text-ink/75">With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient and cost-effective process solutions that meet global quality standards.</p>
-      </div>
-      <div data-fade>
-        <div class="rule mb-6"></div>
-        <h3 class="eyebrow mb-4">Our Commitment</h3>
-        <p class="max-w-xl text-[16px] leading-[1.7] text-ink/75">Our commitment to innovation, engineering excellence and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- PROCESS (horizontal) -->
-<section id="process" class="relative bg-white overflow-hidden">
-  <div id="pin" class="md:h-screen flex flex-col justify-center py-24 md:py-0">
-    <div class="mx-auto max-w-[1440px] w-full px-5 md:px-10 mb-10 md:mb-14 grid md:grid-cols-12 gap-6 items-end">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">02</span> Our process</div>
-      <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Eight Steps. Concept to Commissioning.</h2>
-    </div>
-
-    <div id="track" class="flex flex-col md:flex-row gap-5 px-5 md:px-10 will-change-transform">
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">01</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Concept &amp; Consultation</h3><p class="text-ink/70 leading-relaxed">Understanding your requirements and providing the best solutions through expert consultation.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">02</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Process Design &amp; Engineering</h3><p class="text-ink/70 leading-relaxed">Advanced process design and 3D modelling for efficient and optimized solutions.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">03</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Equipment Manufacturing</h3><p class="text-ink/70 leading-relaxed">Precision manufacturing of high-quality equipment using modern technology.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">04</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Quality Inspection</h3><p class="text-ink/70 leading-relaxed">Rigorous quality checks at every stage, with strict adherence to safety and long-term performance.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">05</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Supply &amp; Logistics</h3><p class="text-ink/70 leading-relaxed">Timely supply and secure delivery of equipment and materials worldwide.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">06</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Installation</h3><p class="text-ink/70 leading-relaxed">Expert installation by our skilled team with strict adherence to safety and quality standards.</p></div>
-      </div>
-      <div class="pcard rounded-3xl border border-ink/12 p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-paper">
-        <span class="display text-7xl text-brand">07</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Commissioning</h3><p class="text-ink/70 leading-relaxed">Smooth commissioning and trial runs to ensure plant efficiency and optimal performance.</p></div>
-      </div>
-      <div class="pcard rounded-3xl p-7 flex flex-col justify-between min-h-[300px] md:h-[46vh] bg-[#001AB2] text-white">
-        <span class="display text-7xl text-brand">08</span>
-        <div><h3 class="text-2xl font-semibold tracking-tight mb-3">Training &amp; After-Sales Support</h3><p class="text-white/70 leading-relaxed">Operator training and dedicated after-sales support for maximum plant uptime and customer satisfaction.</p></div>
-      </div>
-    </div>
-
-    <div class="hidden md:block mx-auto max-w-[1440px] w-full px-10 mt-12">
-      <div class="eyebrow mb-4 flex justify-between text-ink/60"><span>Step <b id="pnum" class="text-brand font-medium">01</b> / 08</span><span>Scroll →</span></div>
-      <div class="h-[2px] bg-[#001AB2]/10 relative"><div id="pbar" class="absolute inset-0 bg-brand origin-left" style="transform:scaleX(0)"></div></div>
+      <button type="button" class="industry-carousel-button shrink-0 bg-white" id="processNext" aria-label="Next step">→</button>
     </div>
   </div>
 </section>
+
+<div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
 
 <!-- WHY + STRENGTHS -->
-<section id="why" class="relative py-24 md:py-40">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10 grid md:grid-cols-12 gap-10">
-    <div class="md:col-span-3">
-      <div class="eyebrow flex items-center gap-3"><span class="text-brand">03</span> Why choose UNIMO</div>
-    </div>
-    <div class="md:col-span-9">
-      <h2 class="display text-5xl md:text-7xl lg:text-[96px] mb-16" data-reveal>Built to Run for Decades.</h2>
+<section id="why" class="relative py-8 md:py-10">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10 ">
+    <div>
+      <h2 class="display text-5xl md:text-7xl text-center mb-6" data-reveal>Why Choose UNIMO</h2>
       <ul class="grid sm:grid-cols-2 gap-x-12 text-xl md:text-[22px] font-medium" data-stagger>
         <li class="wrow"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span class="wtext">Complete turnkey solutions</span></li>
         <li class="wrow"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.2 4 5.3"/></svg></span><span class="wtext">Experienced engineering team</span></li>
@@ -434,121 +494,23 @@ tailwind.config = {
   </div>
 </section>
 
-<section id="strengths" class="relative bg-white py-24 md:py-36 overflow-hidden">
+<div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+
+<section id="strengths" class="relative bg-white py-10 md:py-12 overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-10 mb-16">
-      <div class="md:col-span-3 eyebrow flex items-center gap-3"><span class="text-brand">04</span> Our strengths</div>
-      <h2 class="display text-5xl md:text-7xl md:col-span-9" data-reveal>Five Things We Don’t Compromise on.</h2>
+    <div class="mb-8">
+      <h2 class="display text-5xl md:text-7xl text-center" data-reveal>Our Strengths</h2>
     </div>
-    <div id="strengthGrid" class="grid sm:grid-cols-2 md:grid-cols-5 gap-4">
-      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Quality</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Designed and manufactured to international quality standards.</p></div>
-      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Innovation</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Modern process technology for maximum efficiency.</p></div>
-      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Experience</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Extensive expertise in domestic and overseas projects.</p></div>
-      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Customer Satisfaction</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">Dedicated technical support throughout the project lifecycle.</p></div>
-      <div class="scard"><span class="sline"></span><div class="flex items-start justify-between gap-3"><span class="eyebrow text-brand">Complete Responsibility</span><span class="sstar" aria-hidden="true">✦</span></div><p class="stext text-lg leading-snug">From concept to commissioning, under one roof.</p></div>
+    <div id="strengthGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="scard"><span class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9.500 9l1.700 1.700L14.800 7M8.500 14L7 21l5-2.500L17 21l-1.500-7"/></svg></span><h3>Quality</h3><span class="sline" aria-hidden="true"></span><p class="stext">Designed and manufactured to international quality standards.</p></div>
+      <div class="scard"><span class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2V16h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></svg></span><h3>Innovation</h3><span class="sline" aria-hidden="true"></span><p class="stext">Modern process technology for maximum efficiency.</p></div>
+      <div class="scard"><span class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><h3>Experience</h3><span class="sline" aria-hidden="true"></span><p class="stext">Extensive expertise in domestic and overseas projects.</p></div>
+      <div class="scard"><span class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500M9 9.500h.01M15 9.500h.01"/></svg></span><h3>Customer Satisfaction</h3><span class="sline" aria-hidden="true"></span><p class="stext">Dedicated technical support throughout the project lifecycle.</p></div>
+      <div class="scard"><span class="sicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><h3>Complete Responsibility</h3><span class="sline" aria-hidden="true"></span><p class="stext">From concept to commissioning, under one roof.</p></div>
     </div>
   </div>
 </section>
 
-
-<!-- LOCATION -->
-<section id="location" class="relative py-24 md:py-36 border-t border-ink/15 overflow-hidden">
-  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
-    <div class="grid md:grid-cols-12 gap-10 mb-14 md:mb-20">
-      <div class="md:col-span-3">
-        <div class="eyebrow flex items-center gap-3"><span class="text-brand">05</span> Our Location</div>
-      </div>
-      <div class="md:col-span-9">
-        <h2 class="display text-5xl md:text-7xl lg:text-[84px] !leading-[1.02]" data-reveal>
-          Where Engineering Meets Execution.
-        </h2>
-        <p class="mt-6 max-w-2xl text-[17px] md:text-[19px] leading-relaxed text-ink/75" data-fade>
-          Headquartered and manufacturing in Palakkad, Kerala — strategically positioned with comprehensive logistics connectivity to deliver turnkey processing plants worldwide.
-        </p>
-      </div>
-    </div>
-
-    <!-- Location Card + Map Grid -->
-    <div class="flex flex-col gap-6" data-fade>
-      <!-- Left Column: Details & Fast Facts -->
-      <div class="order-2 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center rounded-[28px] bg-[#001AB2] text-white p-8 md:p-10 relative overflow-hidden">
-        <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full border border-white/10 pointer-events-none opacity-40"></div>
-        <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full border border-brand/20 pointer-events-none"></div>
-
-        <div class="lg:col-span-9 grid lg:grid-cols-9 gap-x-10 gap-y-7 relative z-10">
-          <div class="lg:col-span-9 flex items-center justify-between border-b border-white/15 pb-5">
-            <span class="eyebrow text-brand">Works &amp; Headquarters</span>
-            <span class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Operational Facility
-            </span>
-          </div>
-
-          <div class="lg:col-span-4">
-            <h3 class="display text-2xl md:text-3xl text-white mb-2">UNIMO Process Tech Pvt. Ltd.</h3>
-            <p class="text-white/80 text-[16px] md:text-[17px] leading-relaxed">
-              Kizhakkancherry Kavu, Kallekkad,<br>
-              Palakkad, Parali, Kerala 678006, India
-            </p>
-          </div>
-
-          <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <span class="eyebrow text-white/50 block text-[10px] mb-1">State &amp; District</span>
-              <span class="font-medium text-white text-sm">Palakkad, Kerala</span>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <span class="eyebrow text-white/50 block text-[10px] mb-1">Postal Code</span>
-              <span class="font-medium text-white text-sm">678006</span>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <span class="eyebrow text-white/50 block text-[10px] mb-1">Direct Enquiries</span>
-              <a href="mailto:info@unimoprocess.com" class="font-medium text-brand hover:underline text-sm truncate block">info@unimoprocess.com</a>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <span class="eyebrow text-white/50 block text-[10px] mb-1">Working Hours</span>
-              <span class="font-medium text-white text-sm">Mon – Sat: 9am – 6pm</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-3 pt-8 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/15 lg:pl-10 flex flex-wrap lg:flex-col lg:items-stretch items-center gap-3 relative z-10">
-          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="btn btn-light mag">
-            Open in Google Maps <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="btn btn-line border-white/30 text-white hover:text-white mag">
-            Get Directions <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right Column: Interactive Embedded Map -->
-      <div data-map-card class="lg:col-span-7 rounded-[28px] border border-ink/15 bg-white p-3 md:p-4 shadow-sm flex flex-col justify-between min-h-[460px] md:min-h-[520px]">
-        <div class="flex items-center justify-between px-3 py-2 text-xs font-mono text-ink/60 border-b border-ink/10 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
-            <span class="font-medium text-ink">Google Maps · Interactive View</span>
-          </div>
-          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="hover:text-brand transition-colors flex items-center gap-1">
-            <span>View Fullscreen</span>
-            <span>↗</span>
-          </a>
-        </div>
-
-        <div class="relative flex-1 w-full rounded-[20px] overflow-hidden bg-[#001AB2]/5 min-h-[380px]">
-          <iframe
-            title="UNIMO Process Tech Private Limited Google Map"
-            src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-            class="absolute inset-0 w-full h-full border-0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -558,41 +520,52 @@ tailwind.config = {
     <svg id="footGear" viewBox="-300 -300 600 600" class="w-full h-full"></svg>
   </div>
 
-  <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-24 md:pt-40 pb-10">
-    <div class="eyebrow mb-8 text-white/60 flex items-center gap-3"><span class="text-brand">06</span> Contact</div>
-    <h2 class="display text-[13vw] sm:text-[9vw] md:text-[7.4vw] max-w-[16ch]" data-reveal>Your Trusted Partner for Complete Turnkey Process Plants.</h2>
+  <div class="relative mx-auto max-w-[1440px] px-5 md:px-10 pt-10 md:pt-12 pb-8">
+    <h2 class="display text-5xl md:text-7xl text-center" data-reveal>Contact</h2>
 
-    <div class="grid md:grid-cols-12 gap-14 mt-20 md:mt-28">
-      <div class="md:col-span-5 space-y-10" data-fade>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 mt-8 md:mt-10">
+      <div class="space-y-10" data-fade>
         <div>
           <h3 class="eyebrow text-white/50 mb-3">Our Commitment</h3>
           <p class="text-lg leading-relaxed text-white/85 max-w-md">Delivering innovative engineering solutions with uncompromising quality, efficiency and customer satisfaction.</p>
         </div>
-        <div>
+        <div class="grid sm:grid-cols-2 gap-8">
+          <div class="min-w-0">
           <h3 class="eyebrow text-white/50 mb-3">Products &amp; Solutions</h3>
-          <ul class="text-lg text-white/85 space-y-1">
+          <ul class="text-base text-white/85 space-y-2">
             <li>Turnkey projects</li><li>Process equipment</li><li>Engineering services</li><li>Plant modernization</li><li>Technical consultancy</li>
           </ul>
-        </div>
-        <div>
+          </div>
+          <div class="min-w-0">
           <h3 class="eyebrow text-white/50 mb-3">Reach Us</h3>
-          <ul class="text-lg text-white/85 space-y-1">
+          <ul class="text-base text-white/85 space-y-2 break-words">
             <li><a class="navlink inline" href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener">Kizhakkancherry Kavu, Kallekkad, Palakkad, Parali, Kerala 678006</a></li>
             <li><a class="navlink" href="tel:+919159052879">+91 9159052879</a></li>
             <li><a class="navlink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info.unimoprocesstech@gmail.com" target="_blank" rel="noopener noreferrer">info.unimoprocesstech@gmail.com</a></li>
             <!-- <li><a class="navlink" href="https://www.unimoprocess.com" target="_blank" rel="noopener">www.unimoprocess.com</a></li> -->
+            <li class="text-white/60">Mon – Sat: 9am – 6pm</li>
           </ul>
+          </div>
+        </div>
+        <div class="space-y-4 border-t border-white/15 pt-8">
+          <h3 class="eyebrow text-white/50">Tell Us About Your Plant</h3>
+        <p class="text-xl md:text-2xl font-medium leading-snug text-white/90 max-w-lg">Plant type, capacity, location — share your project and our engineers will get back to you.</p>
+        <a href="contact.html#form-section" class="btn btn-light mag">Send an enquiry <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div class="md:col-span-6 md:col-start-7 space-y-6" data-fade>
-        <h3 class="eyebrow text-white/50">Tell Us About Your Plant</h3>
-        <p class="text-2xl md:text-3xl font-medium leading-snug text-white/90 max-w-lg">Plant type, capacity, location — share your project and our engineers will get back to you.</p>
-        <a href="contact.html#form-section" class="btn btn-light mag">Send an enquiry <span aria-hidden="true">→</span></a>
+      <div id="location" class="flex flex-col gap-4" data-fade>
+        <div data-map-card class="relative flex-1 min-h-[360px] overflow-hidden rounded-3xl border border-white/20 bg-white/10">
+          <iframe title="UNIMO Process Tech Private Limited Google Map" src="https://maps.google.com/maps?q=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://maps.app.goo.gl/LqPtYYWmtfFqK1jMA" target="_blank" rel="noopener" class="btn btn-light mag">Open in Google Maps <span aria-hidden="true">↗</span></a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Unimo+Process+Tech+Private+Limited,+Kizhakkancherry+Kavu,+Kallekkad,+Palakkad,+Parali,+Kerala+678006" target="_blank" rel="noopener" class="btn btn-line border-white/30 text-white mag">Get Directions <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
 
-    <div class="mt-24 pt-6 border-t border-white/15 flex gap-3 justify-end text-sm text-white/55">
+    <div class="mt-10 pt-6 border-t border-white/15 flex gap-3 justify-end text-sm text-white/55">
       <a href="#top" class="navlink w-fit">Back to top ↑</a>
     </div>
   </div>
@@ -663,6 +636,39 @@ tailwind.config = {
     document.addEventListener('visibilitychange', scheduleAutoplay);
     updateIndustryButtons();
     scheduleAutoplay();
+  }
+
+  const processCarousel = $('#processCards');
+  if (processCarousel) {
+    const section = $('#process');
+    let timer, paused = false;
+    const move = direction => {
+      const card = $('.industry-card', processCarousel);
+      const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(processCarousel).gap) || 0);
+      const max = processCarousel.scrollWidth - processCarousel.clientWidth;
+      const behavior = reduce ? 'auto' : 'smooth';
+      // wrap around at either end
+      if (direction > 0 && processCarousel.scrollLeft >= max - 1) processCarousel.scrollTo({ left: 0, behavior });
+      else if (direction < 0 && processCarousel.scrollLeft <= 1) processCarousel.scrollTo({ left: max, behavior });
+      else processCarousel.scrollBy({ left: direction * step, behavior });
+    };
+    const play = () => {
+      clearInterval(timer);
+      if (!reduce && !paused) timer = setInterval(() => { if (!document.hidden) move(1); }, 3500);
+    };
+    const setPaused = value => { paused = value; play(); };
+    $('#processPrev').addEventListener('click', () => { move(-1); play(); });
+    $('#processNext').addEventListener('click', () => { move(1); play(); });
+    section.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      move(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    processCarousel.addEventListener('mouseenter', () => setPaused(true));
+    processCarousel.addEventListener('mouseleave', () => setPaused(false));
+    processCarousel.addEventListener('focusin', () => setPaused(true));
+    processCarousel.addEventListener('focusout', () => setPaused(false));
+    play();
   }
 
   /* ---------- gear geometry ---------- */
@@ -854,19 +860,6 @@ tailwind.config = {
       gsap.from(sCards, { opacity: 0, y: 56, duration: .9, stagger: .11, ease: 'power3.out', clearProps: 'transform,opacity' });
       gsap.to(sLines, { scaleX: 1, duration: 1.1, stagger: .11, delay: .3, ease: 'power3.inOut' });
     } });
-
-    // horizontal process
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px)', () => {
-      const track = $('#track');
-      const dist = () => track.scrollWidth - innerWidth + 80;
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#process', start: 'top top', end: () => '+=' + dist(), pin: '#pin', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: s => { gsap.set('#pbar', { scaleX: s.progress }); $('#pnum').textContent = '0' + Math.min(8, Math.round(s.progress * 7) + 1); } } });
-      gsap.from('.pcard', { opacity: 0, y: 60, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#process', start: 'top 70%', once: true } });
-    });
-    mm.add('(max-width: 767px)', () => {
-      gsap.from('.pcard', { opacity: 0, y: 40, duration: .8, stagger: .08, scrollTrigger: { trigger: '#track', start: 'top 85%', once: true } });
-    });
 
     ScrollTrigger.refresh();
   }
