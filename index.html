@@ -226,6 +226,10 @@ tailwind.config = {
   body::after { content:''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; 
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
+  /* office panorama under the hero text and gear, edges melt into the paper */
+  .hero-photo img { display:block; width:100%; height:auto; opacity:.82;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 26%, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 26%, #000 86%, transparent 100%); }
+
   /* blueprint grid in hero */
   #hero::before { content:''; position:absolute; inset:0; pointer-events:none;
     background-image: linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
@@ -312,11 +316,7 @@ tailwind.config = {
 
 <!-- HERO -->
 <section id="hero" class="relative min-h-[100svh] pt-[72px] flex flex-col overflow-hidden">
-  <div class="absolute -right-[22vw] md:-right-[8vw] top-1/2 -translate-y-1/2 w-[92vw] md:w-[min(54vw,780px)] aspect-square opacity-25 md:opacity-100 pointer-events-none" id="heroGearWrap">
-    <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
-  </div>
-
-  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8">
+  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8 lg:py-14">
     <div class="mb-6 flex items-stretch gap-3" data-fade data-hero-fade>
       <span class="w-[3px] shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
       <p class="uppercase font-extrabold leading-[1.2] tracking-[0.01em]" style="font-family:'Montserrat','Roboto',system-ui,sans-serif;color:#124094;font-size:16px">UNIMO Process Tech Pvt. Ltd.</p>
@@ -336,8 +336,15 @@ tailwind.config = {
       <a href="#contact" class="btn btn-dark mag">Start a project <span aria-hidden="true">→</span></a>
       <a href="expertise.html" class="btn btn-line mag">Our expertise</a>
     </div>
+    <!-- gear: stacked under the text on small screens, beside it on large ones -->
+    <div class="relative mx-auto mt-14 w-[72vw] max-w-[420px] aspect-square pointer-events-none lg:absolute lg:mt-0 lg:max-w-none lg:right-20 lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(36vw,500px)]" id="heroGearWrap">
+      <svg id="heroGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
+    </div>
   </div>
 
+  <div class="hero-photo relative mx-auto w-full max-w-[1600px]">
+    <img src="assets/office-front.jpg" width="1600" height="600" alt="UNIMO Process Tech office front">
+  </div>
   </section>
 
 <div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.4.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.4h-3.4l-.5-2.4-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.4-.5v-3.4l2.4-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
