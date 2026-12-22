@@ -299,13 +299,38 @@ tailwind.config = {
 </section>
 
 <section id="overview" class="relative py-12 md:py-16 border-b border-ink/10">
-  <div class="mx-auto max-w-[900px] px-5 md:px-10 text-center">
-    <h2 class="display text-4xl md:text-5xl mb-8" data-reveal>Our Areas of Expertise</h2>
-    <div class="space-y-5 text-base md:text-[17px] leading-relaxed text-ink/75">
-      <p data-fade>At UNIMO PROCESS TECH PVT. LTD., we specialize in the design, engineering and supply of customized industrial process plants and turnkey solutions for the vegetable oil, solvent extraction, biodiesel, herbal extraction and oleochemical industries. We offer integrated processing solutions tailored to meet diverse production requirements, raw material characteristics and customer specifications.</p>
-      <p data-fade>We focus on process efficiency, engineering quality, reliable equipment and customized plant solutions, supported by installation, commissioning and after-sales technical assistance.</p>
-      <p data-fade>Our approach is driven by process efficiency, engineering precision and customer requirements. Whether developing a complete turnkey plant or providing customized processing solutions, we emphasize reliable performance, operational flexibility and quality workmanship.</p>
-      <p data-fade>With engineering expertise and a commitment to customer satisfaction, UNIMO delivers dependable process plant solutions – from initial design and equipment supply to installation, commissioning and after-sales technical support.</p>
+  <style>
+    .ov-card { position:relative; overflow:hidden; padding:2rem 1.75rem 1.75rem; border-radius:20px; background:#fff; border:1px solid rgba(11,22,51,.12); box-shadow:0 12px 32px rgba(11,22,51,.06); transition:translate .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s; }
+    .ov-card:hover { translate:0 -6px; border-color:rgba(249,99,2,.5); box-shadow:0 22px 40px -20px rgba(0,26,178,.4); }
+    .ov-num { position:absolute; top:.6rem; right:1.1rem; font-size:5rem; line-height:1; color:rgba(11,22,51,.06); pointer-events:none; }
+  </style>
+  <div class="mx-auto max-w-[1120px] px-5 md:px-10">
+    <h2 class="display text-4xl md:text-5xl mb-8 text-center" data-reveal>Our Areas of Expertise</h2>
+    <div class="mx-auto max-w-3xl text-center" data-fade>
+      <span class="eyebrow inline-flex items-center gap-3 text-ink/60"><span class="w-8 h-px bg-brand"></span>UNIMO PROCESS TECH PVT. LTD.<span class="w-8 h-px bg-brand"></span></span>
+      <p class="mt-5 text-lg md:text-xl leading-relaxed text-ink/80">We specialize in the design, engineering and supply of customized industrial process plants and turnkey solutions for the vegetable oil, solvent extraction, biodiesel, herbal extraction and oleochemical industries.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-2.5"><span class="px-4 py-2 rounded-full border border-ink/15 bg-white text-sm font-medium">Vegetable Oil</span><span class="px-4 py-2 rounded-full border border-ink/15 bg-white text-sm font-medium">Solvent Extraction</span><span class="px-4 py-2 rounded-full border border-ink/15 bg-white text-sm font-medium">Biodiesel</span><span class="px-4 py-2 rounded-full border border-ink/15 bg-white text-sm font-medium">Herbal Extraction</span><span class="px-4 py-2 rounded-full border border-ink/15 bg-white text-sm font-medium">Oleochemical</span></div>
+      <p class="mt-6 text-base md:text-[17px] leading-relaxed text-ink/65">We offer integrated processing solutions tailored to meet diverse production requirements, raw material characteristics and customer specifications.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      <article class="ov-card" data-fade>
+        <span class="ov-num display" aria-hidden="true">01</span>
+        <h3 class="text-xl font-semibold tracking-tight">Our Focus</h3>
+        <span class="block w-9 h-[3px] rounded bg-brand my-4"></span>
+        <p class="text-[15px] leading-relaxed text-ink/70">We focus on process efficiency, engineering quality, reliable equipment and customized plant solutions, supported by installation, commissioning and after-sales technical assistance.</p>
+      </article>
+      <article class="ov-card" data-fade>
+        <span class="ov-num display" aria-hidden="true">02</span>
+        <h3 class="text-xl font-semibold tracking-tight">Our Approach</h3>
+        <span class="block w-9 h-[3px] rounded bg-brand my-4"></span>
+        <p class="text-[15px] leading-relaxed text-ink/70">Driven by process efficiency, engineering precision and customer requirements. Whether developing a complete turnkey plant or providing customized processing solutions, we emphasize reliable performance, operational flexibility and quality workmanship.</p>
+      </article>
+      <article class="ov-card" data-fade>
+        <span class="ov-num display" aria-hidden="true">03</span>
+        <h3 class="text-xl font-semibold tracking-tight">Our Commitment</h3>
+        <span class="block w-9 h-[3px] rounded bg-brand my-4"></span>
+        <p class="text-[15px] leading-relaxed text-ink/70">With engineering expertise and a commitment to customer satisfaction, UNIMO delivers dependable process plant solutions – from initial design and equipment supply to installation, commissioning and after-sales technical support.</p>
+      </article>
     </div>
   </div>
 </section>
