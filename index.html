@@ -230,6 +230,11 @@ tailwind.config = {
   .hero-photo img { display:block; width:100%; height:auto; opacity:.82;
     -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 26%, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 26%, #000 86%, transparent 100%); }
 
+  /* right-to-left strip above the hero heading */
+  .marquee { display:flex; width:max-content; animation: mq 40s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
   /* blueprint grid in hero */
   #hero::before { content:''; position:absolute; inset:0; pointer-events:none;
     background-image: linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
@@ -316,11 +321,23 @@ tailwind.config = {
 
 <!-- HERO -->
 <section id="hero" class="relative min-h-[100svh] pt-[72px] flex flex-col overflow-hidden">
-  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8 lg:py-14">
-    <div class="mb-6 flex items-stretch gap-3" data-fade data-hero-fade>
-      <span class="w-[3px] shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-      <p class="uppercase font-extrabold leading-[1.2] tracking-[0.01em]" style="font-family:'Montserrat','Roboto',system-ui,sans-serif;color:#124094;font-size:16px">UNIMO Process Tech Pvt. Ltd.</p>
+  <div class="relative border-b border-ink/15 overflow-hidden py-3 bg-white/50" data-fade data-hero-fade>
+    <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
+      <div class="flex items-center gap-8 pr-8" id="mq1">
+        <span>Solvent Extraction</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Edible Oil Refineries</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Oil Milling</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Herbal Extraction</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Acid Oil</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Lecithin</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Biodiesel</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Hydrogenation &amp; Margarine</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Fat Splitting &amp; Distillation</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Castor Oil Derivatives</span><i class="text-brand not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+      </div>
     </div>
+  </div>
+  <div class="relative flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8 lg:py-14">
     <h1 class="display max-w-[18ch]" style="font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05" data-hero>
       Process Engineering &amp; <span class="text-navy">Turnkey Industrial Solutions</span>
     </h1>
@@ -716,6 +733,10 @@ tailwind.config = {
     processCarousel.addEventListener('focusout', () => setPaused(false));
     play();
   }
+
+  // second copy of the marquee items so the loop has no gap
+  const mq = $('.marquee');
+  if (mq) mq.appendChild($('#mq1').cloneNode(true)).removeAttribute('id');
 
   /* ---------- gear geometry ---------- */
   const P = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
