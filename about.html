@@ -160,6 +160,25 @@ tailwind.config = {
   #contact .btn-line { border:1px solid rgba(255,255,255,.3); }
   #contact .btn-line:hover { border-color:#F96302; }
   body:has([data-map-card]:hover) #cursor { opacity:0; }
+
+  /* banner, matching the home page hero */
+  #identity .display { font-stretch:88%; font-weight:700; letter-spacing:-.03em; }
+  #identity .marquee { display:flex; width:max-content; animation:mq 40s linear infinite; }
+  @keyframes mq { to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { #identity .marquee { animation:none; } }
+  #identity::before { content:''; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
+    background-size:72px 72px; background-position:-1px -1px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); }
+  .hero-photo img { display:block; width:100%; opacity:.82;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 18%, rgba(0,0,0,.55) 36%, #000 58%, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 18%, rgba(0,0,0,.55) 36%, #000 58%, #000 86%, transparent 100%); }
+  @media (min-width:1024px) { .hero-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,249,246,.88) 0%, rgba(250,249,246,.82) 34%, rgba(250,249,246,0) 56%); } }
+  #identity .btn { position:relative; display:inline-flex; align-items:center; gap:.6rem; padding:.95rem 1.5rem; border-radius:99px; font-weight:600; font-size:14px; overflow:hidden; isolation:isolate; transition:color .4s; }
+  #identity .btn::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:99px; background:#F96302; transform:translateY(101%); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  #identity .btn:hover::before { transform:translateY(0); }
+  #identity .btn-dark { background:#001AB2; color:#fff; }
+  #identity .btn-line { border:1px solid rgba(11,22,51,.25); }
+  #identity .btn-line:hover { color:#fff; border-color:#F96302; }
 </style>
 <link rel="stylesheet" href="assets/logo-bullet.css">
 <link rel="stylesheet" href="assets/wa-fab.css">
@@ -222,20 +241,52 @@ tailwind.config = {
 <!-- =====================================================================
      2. WHO WE ARE & COMMITMENT (High-Contrast Warm Ivory Editorial Section)
      ===================================================================== -->
-<section id="identity" class="relative overflow-x-clip bg-ivory text-obsidian light-grid pt-32 pb-28 md:pt-36 md:pb-40">
-  <div class="relative max-w-[1440px] mx-auto px-5 md:px-10">
-    <div>
-      <!-- Narrative & Cards -->
-      <div class="lg:w-[64%] space-y-10">
-        <h1 class="sr-only">About UNIMO Process Tech</h1>
-        <!-- Company Overview Card -->
-        <div class="overflow-hidden rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/[0.03] reveal-up">
-          <img src="assets/office-reception.jpg" width="1600" height="900" alt="UNIMO Process Tech reception area" class="block w-full h-auto">
-          <p class="p-8 md:p-12 text-slate-700 text-base md:text-lg leading-relaxed">
-            <span class="text-signal font-bold">UNIMO PROCESS TECH PVT. LTD. (UNIMO)</span> is a leading engineering company specializing in the design, manufacturing, supply, installation, and commissioning of complete turnkey processing plants for the edible oil, oleochemical industries &amp; Renewable Energy Process Technologies. With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient, and cost-effective process solutions that meet global quality standards. Our commitment to innovation, engineering excellence, and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors—delivering superior performance at every operational milestone.
-          </p>
-        </div>
+<section id="identity" class="relative min-h-[100svh] pt-20 flex flex-col overflow-hidden bg-ivory text-obsidian">
+  <div class="relative border-b border-obsidian/15 overflow-hidden py-3 bg-white/50 hero-in">
+    <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
+      <div class="flex items-center gap-8 pr-8" id="aboutMq">
+        <span>Solvent Extraction</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Edible Oil Refineries</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Oil Milling</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Herbal Extraction</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Acid Oil</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Lecithin</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Biodiesel</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Hydrogenation &amp; Margarine</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Fat Splitting &amp; Distillation</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+        <span>Castor Oil Derivatives</span><i class="text-signal not-italic"><span class="logo-bullet" aria-hidden="true"></span></i>
+      </div>
+    </div>
+  </div>
+  <div class="relative z-10 flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8 lg:py-14">
+    <h1 class="display max-w-[18ch] hero-in" style="font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05">
+      About <span class="text-cobalt">UNIMO Process Tech</span>
+    </h1>
+    <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-obsidian/70 hero-in">
+      <span class="text-signal font-bold">UNIMO PROCESS TECH PVT. LTD. (UNIMO)</span> is a leading engineering company specializing in the design, manufacturing, supply, installation, and commissioning of complete turnkey processing plants for the edible oil, oleochemical industries &amp; Renewable Energy Process Technologies. With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient, and cost-effective process solutions that meet global quality standards. Our commitment to innovation, engineering excellence, and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors—delivering superior performance at every operational milestone.
+    </p>
+    <ul class="mt-6 flex max-w-xl flex-wrap gap-2 hero-in">
+      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Edible oil</li>
+      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Oleochemicals</li>
+      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Renewable energy</li>
+    </ul>
+    <div class="mt-10 flex flex-wrap gap-3 hero-in">
+      <a href="contact.html" class="btn btn-dark mag">Start a project <span aria-hidden="true">→</span></a>
+      <a href="expertise.html" class="btn btn-line bg-white/80 mag">Our expertise</a>
+    </div>
+    <!-- gear: stacked under the text on small screens, beside it on large ones -->
+    <div id="aboutGearWrap" class="relative mx-auto mt-14 w-[72vw] max-w-[420px] aspect-square pointer-events-none lg:absolute lg:mt-0 lg:max-w-none lg:right-[calc(50%-46vw)] lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(28vw,360px)]" aria-hidden="true">
+      <svg id="aboutGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
+    </div>
+  </div>
 
+  <div class="hero-photo absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1600px] pointer-events-none">
+    <img src="assets/office-front.jpg" width="1600" height="600" alt="UNIMO Process Tech office front">
+  </div>
+</section>
+
+<section class="relative bg-ivory text-obsidian light-grid py-16 md:py-24">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-10">
         <!-- Complete Turnkey Solutions For Matrix -->
         <div class="p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 reveal-up">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -269,15 +320,6 @@ tailwind.config = {
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Gear, same as the home page hero: below the cards on small screens, sticky on the right on large ones, same right space as the home page -->
-      <div class="lg:absolute lg:inset-y-0 lg:right-[calc(50%-46vw)] lg:w-[min(28vw,360px)] pointer-events-none" aria-hidden="true">
-        <div id="aboutGearWrap" class="mx-auto mt-14 lg:mt-0 lg:sticky lg:top-40 w-[72vw] max-w-[420px] lg:w-full lg:max-w-none aspect-square pointer-events-none">
-          <svg id="aboutGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -622,6 +664,11 @@ tailwind.config = {
       gsap.set(ticker, { x: xPos });
     });
   }
+
+  // Banner: second copy of the marquee items so the loop has no gap, then the intro
+  const mqItems = document.getElementById('aboutMq');
+  if (mqItems) mqItems.parentElement.appendChild(mqItems.cloneNode(true)).removeAttribute('id');
+  if (!prefersReduced) gsap.from('.hero-in', { y: 28, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out' });
 
   // Gear (same geometry as the home page hero gear)
   const gearSvg = document.getElementById('aboutGear');
