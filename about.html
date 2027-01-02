@@ -170,15 +170,14 @@ tailwind.config = {
     background-image:linear-gradient(rgba(11,22,51,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,22,51,.06) 1px, transparent 1px);
     background-size:72px 72px; background-position:-1px -1px;
     -webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 70% 80% at 72% 50%, #000 0%, transparent 75%); }
-  .hero-photo img { display:block; width:100%; opacity:.82;
-    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 18%, rgba(0,0,0,.55) 36%, #000 58%, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.15) 18%, rgba(0,0,0,.55) 36%, #000 58%, #000 86%, transparent 100%); }
-  @media (min-width:1024px) { .hero-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,249,246,.88) 0%, rgba(250,249,246,.82) 34%, rgba(250,249,246,0) 56%); } }
-  #identity .btn { position:relative; display:inline-flex; align-items:center; gap:.6rem; padding:.95rem 1.5rem; border-radius:99px; font-weight:600; font-size:14px; overflow:hidden; isolation:isolate; transition:color .4s; }
-  #identity .btn::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:99px; background:#F96302; transform:translateY(101%); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
-  #identity .btn:hover::before { transform:translateY(0); }
-  #identity .btn-dark { background:#001AB2; color:#fff; }
-  #identity .btn-line { border:1px solid rgba(11,22,51,.25); }
-  #identity .btn-line:hover { color:#fff; border-color:#F96302; }
+  .hero-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 48%; opacity:.82;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 86%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 86%, transparent 100%); }
+  /* paper wash on the left so the banner heading stays readable over the photo */
+  @media (min-width:1024px) { .hero-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(250,249,246,.94) 0%, rgba(250,249,246,.85) 28%, rgba(250,249,246,0) 50%); } }
+  @media (max-width:1023px) { .hero-photo img { opacity:.35; } }
+  /* dot matrix behind the overview text, strongest at the sides */
+  .overview-dots { background-image:radial-gradient(rgba(0,26,178,.28) 1.4px, transparent 1.6px); background-size:22px 22px;
+    -webkit-mask-image:linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); mask-image:linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); }
 </style>
 <link rel="stylesheet" href="assets/logo-bullet.css">
 <link rel="stylesheet" href="assets/wa-fab.css">
@@ -241,7 +240,7 @@ tailwind.config = {
 <!-- =====================================================================
      2. WHO WE ARE & COMMITMENT (High-Contrast Warm Ivory Editorial Section)
      ===================================================================== -->
-<section id="identity" class="relative min-h-[100svh] pt-20 flex flex-col overflow-hidden bg-ivory text-obsidian">
+<section id="identity" class="relative pt-20 flex flex-col overflow-hidden bg-ivory text-obsidian">
   <div class="relative border-b border-obsidian/15 overflow-hidden py-3 bg-white/50 hero-in">
     <div class="marquee display text-[24px] md:text-[28px] whitespace-nowrap">
       <div class="flex items-center gap-8 pr-8" id="aboutMq">
@@ -258,37 +257,35 @@ tailwind.config = {
       </div>
     </div>
   </div>
-  <div class="relative z-10 flex-1 mx-auto w-full max-w-[1440px] px-5 md:px-10 flex flex-col justify-center py-8 lg:py-14">
-    <h1 class="display max-w-[18ch] hero-in" style="font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05">
-      About <span class="text-cobalt">UNIMO Process Tech</span>
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] h-[56svh] min-h-[340px] max-h-[520px] px-5 md:px-10 flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-6">
+    <h1 class="display text-black text-center lg:text-left lg:max-w-[11ch] hero-in" style="font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05">
+      About UNIMO Process Tech
     </h1>
-    <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-obsidian/70 hero-in">
-      <span class="text-signal font-bold">UNIMO PROCESS TECH PVT. LTD. (UNIMO)</span> is a leading engineering company specializing in the design, manufacturing, supply, installation, and commissioning of complete turnkey processing plants for the edible oil, oleochemical industries &amp; Renewable Energy Process Technologies. With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient, and cost-effective process solutions that meet global quality standards. Our commitment to innovation, engineering excellence, and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors—delivering superior performance at every operational milestone.
-    </p>
-    <ul class="mt-6 flex max-w-xl flex-wrap gap-2 hero-in">
-      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Edible oil</li>
-      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Oleochemicals</li>
-      <li class="rounded-full border border-cobalt/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-cobalt">Renewable energy</li>
-    </ul>
-    <div class="mt-10 flex flex-wrap gap-3 hero-in">
-      <a href="contact.html" class="btn btn-dark mag">Start a project <span aria-hidden="true">→</span></a>
-      <a href="expertise.html" class="btn btn-line bg-white/80 mag">Our expertise</a>
-    </div>
-    <!-- gear: stacked under the text on small screens, beside it on large ones -->
-    <div id="aboutGearWrap" class="relative mx-auto mt-14 w-[72vw] max-w-[420px] aspect-square pointer-events-none lg:absolute lg:mt-0 lg:max-w-none lg:right-[calc(50%-46vw)] lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(28vw,360px)]" aria-hidden="true">
+    <!-- gear: centred on small screens, on the right on large ones (same right space as the home page) -->
+    <div id="aboutGearWrap" class="relative mx-auto w-[64vw] max-w-[300px] aspect-square pointer-events-none lg:absolute lg:mt-0 lg:max-w-none lg:right-[calc(50%-46vw)] lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(28vw,360px)]" aria-hidden="true">
       <svg id="aboutGear" viewBox="-300 -300 600 600" class="w-full h-full overflow-visible"></svg>
     </div>
   </div>
 
-  <div class="hero-photo absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1600px] pointer-events-none">
-    <img src="assets/office-front.jpg" width="1600" height="600" alt="UNIMO Process Tech office front">
+  <div class="hero-photo absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1600px] h-[56svh] min-h-[340px] max-h-[520px] pointer-events-none">
+    <img src="assets/office-reception.jpg" width="1600" height="900" alt="UNIMO Process Tech reception area">
   </div>
 </section>
 
-<section class="relative bg-ivory text-obsidian light-grid py-16 md:py-24">
+<section id="overview" class="relative bg-ivory text-obsidian py-12 md:py-16">
+  <!-- Company overview: full width, patterned, no fill -->
+  <div class="relative overflow-hidden pt-6 pb-16 md:pb-24">
+    <div class="overview-dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <img src="assets/logo-ring.svg" alt="" aria-hidden="true" class="absolute -left-24 -top-16 w-64 md:w-96 opacity-[.08] rotate-180 pointer-events-none">
+    <img src="assets/logo-ring.svg" alt="" aria-hidden="true" class="absolute -right-24 -bottom-16 w-64 md:w-96 opacity-[.08] pointer-events-none">
+    <p class="relative mx-auto max-w-[1440px] px-5 md:px-10 text-lg md:text-2xl font-light leading-[1.9] md:leading-[1.9] text-obsidian md:text-justify md:[text-align-last:center]">
+      <span class="font-bold text-signal">UNIMO PROCESS TECH PVT. LTD. (UNIMO)</span> is a leading engineering company specializing in the design, manufacturing, supply, installation, and commissioning of complete turnkey processing plants for the edible oil, oleochemical industries &amp; Renewable Energy Process Technologies. With extensive experience in both domestic and international markets, UNIMO has established itself as a trusted partner by delivering technologically advanced, energy-efficient, and cost-effective process solutions that meet global quality standards. Our commitment to innovation, engineering excellence, and customer satisfaction has enabled us to successfully execute projects across diverse industrial sectors—delivering superior performance at every operational milestone.
+    </p>
+  </div>
+
   <div class="max-w-[1440px] mx-auto px-5 md:px-10">
         <!-- Complete Turnkey Solutions For Matrix -->
-        <div class="p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90 reveal-up">
+        <div class="p-8 md:p-10 rounded-3xl bg-white border border-slate-200/90">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <span class="font-mono text-xs uppercase tracking-widest text-signal font-bold">Core Turnkey Domains</span>
